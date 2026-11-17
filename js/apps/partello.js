@@ -282,15 +282,11 @@ export function partello(etape, ctx) {
     const ligne = h(`<div class="fiche-champ ${etat.ok ? "ok" : ""} ${bonus ? "bonus" : ""}" data-id="${champ.id}">
       <label class="fiche-lib"><span class="fiche-num">${bonus ? ico("star") : num}</span>${T(champ.libelle)}</label>
       <div class="fiche-ligne">
-        <input class="champ" type="text" autocomplete="off" spellcheck="false" placeholder="${esc(champ.exemple || "")}" value="${esc(etat.v || "")}" aria-label="${esc(champ.libelle)}">
+        <input class="champ" type="text" autocomplete="off" spellcheck="false" ${champ.exemple ? `placeholder="${esc(champ.exemple)}"` : ""} value="${esc(etat.v || "")}" aria-label="${esc(champ.libelle)}">
         <span class="fiche-marque" aria-hidden="true">${etat.ok ? ico("check") : ""}</span>
       </div>
-      <button class="fiche-indice-btn" type="button">${ico("hint")} Indice</button>
-      <p class="fiche-indice" hidden>${T(champ.indice)}</p>
     </div>`);
     const input = ligne.querySelector("input"), marque = ligne.querySelector(".fiche-marque");
-    const indiceBtn = ligne.querySelector(".fiche-indice-btn"), indice = ligne.querySelector(".fiche-indice");
-    indiceBtn.addEventListener("click", () => { indice.hidden = !indice.hidden; indiceBtn.classList.toggle("ouvert", !indice.hidden); });
 
     function valider() {
       const v = input.value.trim();
@@ -304,7 +300,9 @@ export function partello(etape, ctx) {
         ligne.classList.add("ok"); ligne.classList.remove("ko");
         if (!e.dejaOk) { e.dejaOk = true; etincelles(marque, 6); son("ok"); }
       } else {
-        e.ok = false; e.rate = true;
+        if (!e.ok && e.dernierFaux === v) { ctx.sauverData(); return; }   // déjà signalé
+        e.ok = false; e.rate = true; e.dernierFaux = v;
+        son("ko");
         marque.innerHTML = "";
         ligne.classList.add("ko"); ligne.classList.remove("ok");
       }

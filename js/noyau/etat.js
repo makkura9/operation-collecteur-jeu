@@ -1,4 +1,4 @@
-// Progression du binôme, mémorisée dans le navigateur uniquement (aucune donnée n'est envoyée).
+// Progression de l'élève, mémorisée dans le navigateur uniquement (aucune donnée n'est envoyée).
 //
 // Trois espaces :
 //  - « oc2.etat » (localStorage) : dossiers ouverts et clos, étapes réussies, scores, nom de code ;
@@ -16,7 +16,8 @@ const CLE_OUVERTURES = "oc2.ouvertures";
 const CLE_MAITRE = "oc2.maitre";
 const VERSION = 1;
 
-const vide = () => ({ v: VERSION, equipe: "", son: false, d: {} });
+// Les sons sont actifs par défaut ; « sonChoisi » retient que l'élève a lui-même tranché.
+const vide = () => ({ v: VERSION, equipe: "", son: true, sonChoisi: false, d: {} });
 
 let parOnglet = false;
 let etat = vide();
@@ -44,6 +45,8 @@ export const Etat = {
     parOnglet = Boolean(config && config.ouverture_par_onglet);
     const sauve = lire("localStorage", CLE);
     etat = sauve && sauve.v === VERSION && sauve.d ? { ...vide(), ...sauve } : vide();
+    // Ancien réglage « sons coupés par défaut » : tant que personne n'a choisi, on les active.
+    if (!etat.sonChoisi) etat.son = true;
     ouverturesOnglet = lire("sessionStorage", CLE_OUVERTURES) || {};
   },
 
@@ -66,7 +69,7 @@ export const Etat = {
   set equipe(nom) { etat.equipe = String(nom || "").trim().slice(0, 30); this.sauver(); },
 
   get son() { return Boolean(etat.son); },
-  set son(actif) { etat.son = Boolean(actif); this.sauver(); },
+  set son(actif) { etat.son = Boolean(actif); etat.sonChoisi = true; this.sauver(); },
 
   /** Fiche de progression d'un dossier (créée à la demande). */
   dossier(n) {
@@ -131,7 +134,7 @@ export const Etat = {
     return Object.keys(etat.d).filter((n) => etat.d[n] && etat.d[n].clos).length;
   },
 
-  /** Bouton « Nouveau binôme » : efface tout ce qui a été mémorisé sur cet ordinateur. */
+  /** Bouton « Nouvel élève » : efface tout ce qui a été mémorisé sur cet ordinateur. */
   reinitialiser() {
     etat = vide();
     ouverturesOnglet = {};

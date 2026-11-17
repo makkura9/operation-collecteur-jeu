@@ -67,7 +67,7 @@ export function ecranQG() {
   el.appendChild(parcours.el);
 
   el.appendChild(h(`<div class="hub-foot">
-    <button class="link-btn danger" type="button" data-act="reset">Nouveau binôme : effacer la progression</button>
+    <button class="link-btn danger" type="button" data-act="reset">Nouvel élève : effacer la progression</button>
   </div>`));
   el.querySelector('[data-act="reset"]').addEventListener("click", reinitialiser);
 

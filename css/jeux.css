@@ -164,3 +164,12 @@
   .opt { font-size: 17px; }
   .scard { font-size: 20px; min-height: 140px; }
 }
+
+/* Code de sortie refusé tant que des pièces restent à faire */
+.sortie-verrou { display: flex; align-items: center; gap: 12px; max-width: 460px; margin: 18px auto 14px; padding: 14px 16px; border-radius: 16px; background: var(--mid-bg); color: var(--mid-ink); text-align: left; font-weight: 600; }
+.sortie-verrou .ico { width: 26px; height: 26px; flex: none; }
+.sortie-etape > .btn.big { max-width: 460px; }
+
+/* Bouton son dans la barre d'une étape */
+.e-top .btn-son { width: 40px; height: 40px; border-radius: 12px; }
+.e-top .btn-son .ico { width: 20px; height: 20px; }

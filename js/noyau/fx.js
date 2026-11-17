@@ -157,37 +157,86 @@ export function confettis(quantite = 110) {
   })(dernier);
 }
 
-/* ---------- Petits sons (désactivés par défaut) ---------- */
+/* ---------- Sons de l'interface ----------
+   Fabriqués par le navigateur (aucun fichier), actifs par défaut ; le bouton haut-parleur les
+   coupe (accueil, QG, dossier, étape, bilan). Le volume reste discret : 12 postes dans une salle. */
 let audioCtx = null;
+let dernierGrosSon = 0;   // pour ne pas empiler le « changement d'écran » sur un son important
 
 function note(frequence, debut, duree, type = "sine", volume = 0.12) {
+  const t0 = audioCtx.currentTime + debut;
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   osc.type = type;
-  osc.frequency.setValueAtTime(frequence, audioCtx.currentTime + debut);
-  gain.gain.setValueAtTime(0.0001, audioCtx.currentTime + debut);
-  gain.gain.exponentialRampToValueAtTime(volume, audioCtx.currentTime + debut + 0.015);
-  gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + debut + duree);
+  osc.frequency.setValueAtTime(frequence, t0);
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(volume, t0 + 0.012);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duree);
   osc.connect(gain).connect(audioCtx.destination);
-  osc.start(audioCtx.currentTime + debut);
-  osc.stop(audioCtx.currentTime + debut + duree + 0.02);
+  osc.start(t0);
+  osc.stop(t0 + duree + 0.02);
+}
+
+/** Une note qui glisse d'une fréquence à l'autre (effets « pop », « souffle »…). */
+function glisse(f1, f2, debut, duree, type = "sine", volume = 0.08) {
+  const t0 = audioCtx.currentTime + debut;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(f1, t0);
+  osc.frequency.exponentialRampToValueAtTime(f2, t0 + duree);
+  gain.gain.setValueAtTime(0.0001, t0);
+  gain.gain.exponentialRampToValueAtTime(volume, t0 + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duree);
+  osc.connect(gain).connect(audioCtx.destination);
+  osc.start(t0);
+  osc.stop(t0 + duree + 0.02);
 }
 
 const PARTITIONS = {
+  // Interface
+  clic: () => { note(1320, 0, 0.035, "triangle", 0.05); },
+  page: () => { glisse(260, 620, 0, 0.16, "sine", 0.05); },
+  pop: () => { glisse(420, 880, 0, 0.09, "sine", 0.09); },
+  ferme: () => { glisse(760, 360, 0, 0.09, "sine", 0.07); },
+  notif: () => { note(988, 0, 0.09, "sine", 0.07); note(1319, 0.08, 0.14, "sine", 0.07); },
+  blip: () => { note(1047, 0, 0.07, "sine", 0.07); note(1568, 0.06, 0.1, "sine", 0.05); },
+  // Réponses
   ok: () => { note(660, 0, 0.12); note(990, 0.09, 0.18); },
   ko: () => { note(220, 0, 0.16, "triangle"); note(175, 0.1, 0.22, "triangle"); },
-  clic: () => { note(520, 0, 0.05, "square", 0.04); },
+  // Bilans d'étape et grands moments
+  succes: () => { [523, 659, 784].forEach((f, i) => note(f, i * 0.08, 0.18, "sine", 0.1)); },
+  mid: () => { note(523, 0, 0.14, "sine", 0.09); note(587, 0.11, 0.2, "sine", 0.09); },
+  rate: () => { note(330, 0, 0.14, "triangle", 0.1); note(262, 0.12, 0.24, "triangle", 0.1); },
   tampon: () => { note(90, 0, 0.2, "sawtooth", 0.2); note(60, 0.02, 0.26, "square", 0.12); },
   gagne: () => { [523, 659, 784, 1047].forEach((f, i) => note(f, i * 0.1, 0.22)); },
   ouvre: () => { note(330, 0, 0.1, "triangle"); note(440, 0.08, 0.1, "triangle"); note(660, 0.16, 0.25, "triangle"); },
 };
+const PETITS = new Set(["clic", "page", "pop", "ferme", "notif", "blip"]);
 
-/** Joue un petit son, si le binôme a activé les sons. */
+/** Joue un petit son (si les sons sont actifs). « page » s'efface derrière un son important. */
 export function son(nom) {
   if (!Etat.son || !PARTITIONS[nom]) return;
+  const maintenant = performance.now();
+  if (nom === "page" && maintenant - dernierGrosSon < 350) return;
+  if (!PETITS.has(nom)) dernierGrosSon = maintenant;
   try {
     audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
     if (audioCtx.state === "suspended") audioCtx.resume();
     PARTITIONS[nom]();
   } catch (erreur) { /* pas de son sur cet appareil : sans importance */ }
+}
+
+/* Un « clic » discret pour tout élément d'interface activé (souris, doigt ou clavier). Les
+   éléments qui jouent déjà leur propre son de réponse (bonne / mauvaise) sont exclus. */
+const CLIQUABLES = 'button, a[href], [role="button"], summary, select, input[type="checkbox"], input[type="radio"], label.quiz-opt, label.fiche-reseau';
+const DEJA_SONORES = '.opt, .chip, .cat, .scan-chip, .histo-ligne, .jr-clic, .cr-dec-ligne, .m-item, .refl, .frise-boutons, .ligne-cliquable, [data-son="0"]';
+
+export function activerSonsInterface() {
+  document.addEventListener("click", (e) => {
+    const cible = e.target.closest && e.target.closest(CLIQUABLES);
+    if (!cible || cible.closest(DEJA_SONORES)) return;
+    if (cible.disabled || cible.getAttribute("aria-disabled") === "true") return;
+    son("clic");
+  }, true);
 }

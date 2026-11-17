@@ -110,8 +110,7 @@ export function quiz(etape, ctx) {
       <div class="certif-form carte sombre">
         <h2>${ico("medal")} Votre certificat</h2>
         <p class="syn-consigne">${T(c.consigne)}</p>
-        <label class="libelle" for="cert-1">Prénom de l’analyste 1</label><input id="cert-1" class="champ" type="text" maxlength="40" autocomplete="off" spellcheck="false">
-        <label class="libelle" for="cert-2">Prénom de l’analyste 2 (facultatif)</label><input id="cert-2" class="champ" type="text" maxlength="40" autocomplete="off" spellcheck="false">
+        <label class="libelle" for="cert-1">Votre prénom</label><input id="cert-1" class="champ" type="text" maxlength="40" autocomplete="off" spellcheck="false">
         <div class="syn-actions"><button type="button" class="btn primary" id="cert-print">${ico("print")} Imprimer le certificat</button></div>
         <p class="note">${ico("lock")} ${T(c.confidentialite)}</p>
         <p class="message-code" id="cert-msg" role="status"></p>
@@ -126,7 +125,7 @@ export function quiz(etape, ctx) {
       <p class="certif-org">${T(c.organisme)}</p>
       <p class="certif-formule">${T(c.formule)}</p>
       <p class="certif-noms" id="certif-noms"> </p>
-      <p class="certif-texte" id="certif-texte">${T(c.texte_deux)}</p>
+      <p class="certif-texte">${T(c.texte_un)}</p>
       <ul class="certif-comps">${comps.map((x) => `<li>${T(x)}</li>`).join("")}</ul>
       <div class="certif-bas">
         <p class="certif-date">Délivré le<br><strong>${new Date().toLocaleDateString("fr-CH", { day: "numeric", month: "long", year: "numeric" })}</strong></p>
@@ -137,24 +136,22 @@ export function quiz(etape, ctx) {
     </article>`);
     wrap.querySelector(".certif-apercu").appendChild(apercu);
 
-    const champs = [wrap.querySelector("#cert-1"), wrap.querySelector("#cert-2")];
-    const noms = () => champs.map((ch) => ch.value.trim().slice(0, 40)).filter(Boolean);
+    const champ = wrap.querySelector("#cert-1");
+    const prenom = () => champ.value.trim().slice(0, 40);
     const maj = () => {
-      const liste = noms();
-      apercu.querySelector("#certif-noms").textContent = liste.join(" et ") || " ";
-      apercu.querySelector("#certif-texte").textContent = T(liste.length === 1 ? c.texte_un : c.texte_deux);
+      apercu.querySelector("#certif-noms").textContent = prenom() || " ";
       wrap.querySelector("#cert-msg").textContent = "";
     };
-    champs.forEach((ch) => ch.addEventListener("input", maj));
+    champ.addEventListener("input", maj);
     maj();
 
     wrap.querySelector("#cert-print").addEventListener("click", () => {
-      if (!noms().length) { const m = wrap.querySelector("#cert-msg"); m.className = "message-code erreur"; m.textContent = "Saisissez au moins un prénom."; champs[0].focus(); return; }
-      imprimerCertificat(c, noms(), comps);
+      if (!prenom()) { const m = wrap.querySelector("#cert-msg"); m.className = "message-code erreur"; m.textContent = "Saisissez d’abord votre prénom."; champ.focus(); return; }
+      imprimerCertificat(c, prenom(), comps);
       window.print();
     });
-    // Les prénoms disparaissent en quittant la page.
-    if (ctx.auNettoyage) ctx.auNettoyage(() => { champs.forEach((ch) => { ch.value = ""; }); });
+    // Le prénom disparaît en quittant la page.
+    if (ctx.auNettoyage) ctx.auNettoyage(() => { champ.value = ""; });
     return wrap;
   }
 
@@ -162,7 +159,7 @@ export function quiz(etape, ctx) {
   return el;
 }
 
-function imprimerCertificat(c, noms, comps) {
+function imprimerCertificat(c, prenom, comps) {
   const date = new Date().toLocaleDateString("fr-CH", { day: "numeric", month: "long", year: "numeric" });
   document.getElementById("print-sheet").innerHTML = `
     <article class="pc">
@@ -171,8 +168,8 @@ function imprimerCertificat(c, noms, comps) {
       <h1 class="pc-titre">${esc(c.titre)}</h1>
       <p class="pc-org">${esc(c.organisme)}</p>
       <p class="pc-formule">${esc(c.formule)}</p>
-      <p class="pc-noms">${esc(noms.join(" et "))}</p>
-      <p class="pc-texte">${esc(noms.length === 1 ? c.texte_un : c.texte_deux)}</p>
+      <p class="pc-noms">${esc(prenom)}</p>
+      <p class="pc-texte">${esc(c.texte_un)}</p>
       <ul class="pc-comps">${comps.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <div class="pc-bas">
         <p class="pc-date">Délivré le<br><strong>${date}</strong></p>

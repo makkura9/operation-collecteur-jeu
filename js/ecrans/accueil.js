@@ -1,4 +1,4 @@
-// Écran d'accueil : logo, nom de code du binôme, entrée au QG.
+// Écran d'accueil : logo, nom de code de l'analyste, entrée au QG.
 
 import { h, ico, T, esc } from "../noyau/outils.js";
 import { Etat } from "../noyau/etat.js";
@@ -21,10 +21,10 @@ export function ecranAccueil() {
     <p class="tagline">Six dossiers pour démasquer un escroc… et apprendre à vous protéger.</p>
     <div class="home-iris"></div>
     <form class="label-card start" novalidate>
-      <div class="lc-row"><span>Équipe d’analystes</span><span>6 dossiers · Cellule ARGOS</span></div>
-      <label class="libelle" for="equipe">Votre nom de code (binôme)</label>
+      <div class="lc-row"><span>Fiche d’analyste</span><span>6 dossiers · Cellule ARGOS</span></div>
+      <label class="libelle" for="equipe">Votre nom de code</label>
       <input id="equipe" class="champ" name="equipe" type="text" maxlength="30" autocomplete="off"
-        placeholder="Ex. Duo Faucon" value="${esc(Etat.equipe)}">
+        placeholder="Ex. Faucon" value="${esc(Etat.equipe)}">
       <button class="btn primary big" type="submit">${commence ? "Reprendre l’enquête" : "Entrer au QG"} ${ico("next")}</button>
       ${clos ? `<p class="lc-prog">${ico("stamp", "star")} ${clos} dossier${clos > 1 ? "s" : ""} clos sur ${DOSSIERS.length}</p>` : ""}
       <div class="barcode" aria-hidden="true"></div>
@@ -37,7 +37,7 @@ export function ecranAccueil() {
 
   el.querySelector(".home-top-son").appendChild(boutonSon());
   el.querySelector(".home-iris").appendChild(bulle(
-    "Bonjour, analystes. Je suis <b>Iris</b>, la sonde de la Cellule. Je vous accompagne dossier après dossier. Prêts&nbsp;?"));
+    "Bonjour, analyste. Je suis <b>Iris</b>, la sonde de la Cellule. Je vous accompagne dossier après dossier. On y va&nbsp;?"));
 
   el.querySelector("form").addEventListener("submit", (e) => {
     e.preventDefault();

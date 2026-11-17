@@ -10,6 +10,7 @@ import { montrerEcran, auNettoyage as auNettoyageEcran, allerA } from "../main.j
 import { activites } from "./activites.js";
 import { apps } from "../apps/index.js";
 import { formulaireSortie } from "./sortie.js";
+import { boutonSon } from "../ecrans/commun.js";
 import { etoilesDossier } from "./score.js";
 import { etoilesHtml } from "../noyau/outils.js";
 
@@ -39,12 +40,14 @@ export function ouvrirEtape(dossier, etape) {
       <a class="icon-btn" href="#/d/${dossier.id}" aria-label="Revenir au dossier">${ico("back")}</a>
       <span class="e-fil"><span class="e-fil-k">Dossier ${dossier.n}</span><span class="e-fil-t">${T(etape.titre || "Étape")}</span></span>
       <div class="e-score" aria-label="Bonnes réponses du premier coup" hidden>${ico("check")}<b>0</b></div>
+      <span class="e-son"></span>
     </header>
     <div class="e-body"></div>
     <div class="m-bar" hidden></div></section>`);
   const corps = el.querySelector(".e-body");
   const bar = el.querySelector(".m-bar");
   const scoreChip = el.querySelector(".e-score"), scoreB = scoreChip.querySelector("b");
+  el.querySelector(".e-son").replaceWith(boutonSon());
 
   const ctx = {
     dossier, etape, data: fiche.data,
@@ -111,7 +114,8 @@ export function ouvrirEtape(dossier, etape) {
       genre = total === 0 ? "ok" : gagnes === total ? "ok" : gagnes >= total / 2 ? "mid" : "ko";
       titre = total === 0 ? "Pièce étudiée" : gagnes === total ? "Sans faute !" : `${gagnes} / ${total} du premier coup`;
     }
-    if (genre === "ok") son("ok");
+    // Petit jingle de bilan, juste après le son de la dernière réponse.
+    setTimeout(() => son(genre === "ok" ? "succes" : genre === "mid" ? "mid" : "rate"), 260);
 
     const pepite = etape.pepite ? `<p class="bar-pepite"><span class="bar-iris">${ico("iris")}</span>${T(etape.pepite)}</p>` : "";
     const btnSuivant = suivante
@@ -138,12 +142,13 @@ export function ouvrirEtape(dossier, etape) {
     corps.appendChild(h(`<div class="outro">
       <div class="stamp pop"><span class="stamp-k">Dossier ${dossier.n}</span>${etoilesHtmlLocal(stars)}<span class="stamp-t">Clos</span></div>
       <p class="outro-t">${T(dossier.titre)}</p>
-      <p class="outro-x">Dossier clos, analystes. Votre tampon est validé.</p>
+      <p class="outro-x">Dossier clos, analyste. Votre tampon est validé.</p>
       <div class="outro-actions">
         <a class="btn primary big" href="#/d/${dossier.id}">Voir le mémo du dossier ${ico("next")}</a>
         <a class="btn ghost" href="#/qg">${ico("map")} Retour au QG</a>
       </div></div>`));
-    son("tampon");
+    // Le tampon a déjà claqué à la validation du code : on enchaîne sur la fanfare.
+    setTimeout(() => son("gagne"), 420);
     if (!reduit) setTimeout(() => confettis(90), 350);
     window.scrollTo(0, 0);
   }

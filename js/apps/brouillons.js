@@ -29,7 +29,7 @@ export function brouillons(etape, ctx) {
       "Oui compte ok. C’est quand le virement ? Les 500 c’est sûr ?", "clair", null),
     carte("Message chiffré 2 (12 fragments)", "20 février 2027", "Dossier Brouillons — non envoyé",
       d.cesar.fragments.filter((f) => !f.copie_de).map((f) => `[${f.numero}] ${f.chiffre}`).join("\n"), "chiffre",
-      "Découpé en 12 fragments chiffrés par décalage (César). Chaque binôme traite SON numéro, puis la classe remet les fragments dans l’ordre. Les numéros ne donnent pas l’ordre du message."),
+      "Découpé en 12 fragments chiffrés par décalage (César). Chaque analyste traite SON numéro, puis la classe remet les fragments dans l’ordre. Les numéros ne donnent pas l’ordre du message."),
     carte("Message chiffré 3", "27 février 2027", "Dossier Brouillons — non envoyé", d.vigenere.chiffre, "chiffre",
       "Chiffré avec Vigenère. " + d.vigenere.indice + " Utilisez le déchiffreur de Vigenère."),
     carte("Réponse de Kenzo", "27 février 2027", "Dossier Brouillons — non envoyé",

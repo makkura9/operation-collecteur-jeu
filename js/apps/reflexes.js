@@ -1,4 +1,4 @@
-// Dossier 6 — Vos cinq réflexes : le binôme choisit les 5 réflexes de sécurité qu'il emporte.
+// Dossier 6 — Vos cinq réflexes : l'élève choisit les 5 réflexes de sécurité qu'il emporte.
 // Ils apparaissent sur le certificat. (Il n'y a pas de « mauvaise » réponse : ce sont des engagements.)
 
 import { h, ico, T } from "../noyau/outils.js";

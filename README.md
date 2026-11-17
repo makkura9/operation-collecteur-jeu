@@ -1,14 +1,14 @@
 # Opération Collecteur — édition « jeu »
 
 Site pédagogique fictif pour apprendre la sécurité informatique **par l’enquête**.
-Les élèves, en binôme, mènent six dossiers pour démasquer un escroc (« le Collecteur »)
-et, chemin faisant, découvrent les bons réflexes : traces publiques, hameçonnage, mots de
+Chaque élève, en solo, mène six dossiers pour démasquer un escroc (« le Collecteur »)
+et, chemin faisant, découvre les bons réflexes : traces publiques, hameçonnage, mots de
 passe, chiffrement, réseaux et arnaques.
 
 Cette version reprend tout le contenu et le scénario de la première (mêmes personnages,
 mêmes données, mêmes codes), mais avec une **refonte graphique et ludique** dans l’esprit du
-site « Requête Express » : une carte de progression animée, la sonde **Iris** qui guide le
-binôme, des mini-jeux, un score « du premier coup », des étoiles, des tampons, et une
+site « Requête Express » : une carte de progression animée, la sonde **Iris** qui guide
+l’élève, des mini-jeux, un score « du premier coup », des étoiles, des tampons, et une
 synthèse et un certificat à imprimer.
 
 > Environnement pédagogique fictif — toute ressemblance avec des personnes ou des services
@@ -17,9 +17,9 @@ synthèse et un certificat à imprimer.
 
 ## Les six dossiers
 
-| Dossier | Notion | Ce que fait le binôme |
+| Dossier | Notion | Ce que fait l’élève |
 |---|---|---|
-| 1 · Ce que Robin montre au monde | Traces publiques (OSINT) | Explore **Partello**, remplit une **fiche cible** (10 champs) |
+| 1 · Ce que Robin montre au monde | Traces publiques (OSINT) | Explore **Partello**, remplit une **fiche cible** (10 champs, sans indice) |
 | 2 · La boîte de Robin | Hameçonnage, lire un domaine | **Scanner d’adresses**, tri des **25 messages**, clic fatal dans l’historique |
 | 3 · Le maillon le plus faible | Fuite, mots de passe | Machine à **empreintes**, **craquage** de la fuite, dictionnaire sur mesure, banc d’essai |
 | 4 · Les brouillons du Collecteur | Chiffrement | **Base64**, **roue de César** (puzzle de classe), **Vigenère**, analyseur de fréquences |
@@ -27,28 +27,42 @@ synthèse et un certificat à imprimer.
 | 6 · Sauver le voyage | La chaîne de sécurité | **Frise**, failles & parades, dénouement, 5 réflexes, **quiz** final, **certificat** |
 
 Chaque dossier s’ouvre avec un **code d’entrée** remis par l’enseignant, et se clôt avec un
-**code de sortie** que les élèves trouvent en menant l’enquête. Ces codes sont **inchangés**
+**code de sortie** que l’élève trouve en menant l’enquête.
+
+**Progression pas à pas** : dans un dossier, une étape ne s’ouvre que lorsque la précédente est
+terminée (les étapes déjà faites restent consultables). Le code de sortie — et, au dossier 6, le
+quiz — n’est accepté qu’une fois toutes les pièces du dossier menées : impossible de sauter
+directement à la fin. Quelques étapes « outil » demandent une vraie réussite pour avancer : la
+bonne ligne de la roue de César, le message de Vigenère déchiffré, tous les signaux d’alerte
+repérés au dénouement. Ces codes sont **inchangés**
 par rapport à la première version (`data/codes.json` n’a pas été modifié) : les codes que vous
-utilisiez déjà fonctionnent toujours. Le **code maître** ouvre tous les dossiers pour l’onglet
-courant (projection en classe, ou poste dont le navigateur ne mémorise rien).
+utilisiez déjà fonctionnent toujours. Le **code maître** ouvre tous les dossiers **et toutes les étapes** pour
+l’onglet courant (projection en classe, ou poste dont le navigateur ne mémorise rien).
 
 ## En classe
 
 - **Faire venir les élèves** : sur l’accueil, « Afficher le QR code du site » projette un grand
   QR code.
-- **Nom de code** : chaque binôme saisit un nom d’équipe (apparaît sur la synthèse et le
-  certificat).
-- **Son** : les petits sons de l’interface sont **coupés par défaut** ; le bouton haut-parleur
-  (en haut de l’accueil et du QG) les active.
+- **Nom de code** : chaque élève saisit un nom de code (il apparaît sur la synthèse) ; le
+  certificat porte son prénom.
+- **Son** : les sons de l’interface (clics, fenêtres, bonnes et mauvaises réponses, tampons,
+  fanfares) sont **actifs par défaut**. Le bouton haut-parleur, présent en haut de chaque écran,
+  les coupe ; le choix est mémorisé sur l’ordinateur. Des écouteurs sont conseillés.
+- **Dossier 5, niveau 3** : le temps de lecture des enveloppes est multiplié par 1,5, puis
+  augmenté de 50 % à chaque nouvelle tentative. Une case « sans chronomètre » reste disponible.
 - **Progression** : enregistrée dans le navigateur de l’ordinateur (`localStorage`). Le bouton
-  « Nouveau binôme » (au QG) l’efface. Si le navigateur refuse de mémoriser (navigation privée),
+  « Nouvel élève » (au QG) l’efface. Si le navigateur refuse de mémoriser (navigation privée),
   le site fonctionne quand même, mais le code d’entrée est redemandé et les tampons ne sont pas
   conservés.
-- **Un ordinateur partagé par plusieurs binômes successifs dans la journée ?** Mettez
+- **Un ordinateur partagé par plusieurs élèves successifs dans la journée ?** Mettez
   `"ouverture_par_onglet": true` dans `data/config.json` : le code d’entrée est alors redemandé
   dans chaque nouvel onglet.
 - **Synthèse & certificat** : imprimables depuis le bilan et la fin du dossier 6. Sur téléphone,
   la fenêtre d’impression permet d’« enregistrer au format PDF ».
+
+> **À savoir** : l’enregistrement audio du briefing du dossier 4 dit encore « chaque binôme
+> déchiffrant un fragment » (le texte affiché sous le lecteur, lui, a été corrigé). Il suffit de
+> préciser à l’oral que chacun déchiffre son propre fragment.
 
 ## Mettre le site en ligne (GitHub Pages)
 

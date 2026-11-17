@@ -1,9 +1,10 @@
 // Dossier 4 — les trois outils de déchiffrement : décodeur Base64, roue de César, Vigenère.
 // Le texte des brouillons vient de data/chiffrement.json. On ne donne jamais la solution :
-// les outils aident à lire, c'est au binôme de reconnaître le français.
+// les outils aident à lire, c'est à l'élève de reconnaître le français.
 
 import { h, ico, T, esc, melanger } from "../noyau/outils.js";
 import { D } from "../noyau/donnees.js";
+import { controle } from "../noyau/codes.js";
 import { bulle, toast } from "../noyau/ui.js";
 import { etincelles, son } from "../noyau/fx.js";
 import { cesar, tousLesDecalages, vigenere, majuscules, base64Decode, base64Encode, frequences, FREQUENCES_FR } from "./crypto.js";
@@ -49,38 +50,57 @@ export function base64(etape, ctx) {
 }
 
 /* ================= Roue de César ================= */
+// Empreintes de contrôle du texte clair de chaque fragment (jamais le texte lui-même) : on vérifie
+// que la ligne cliquée est bien la bonne, sans que la réponse soit lisible dans le code du site.
+const CONTROLE_CESAR = {
+  1: "5ee42fe06667ddca8984723307039501fef9c2a18fc7475cdcb86277530bbfbd",
+  2: "64c53486711b0f4b78f7a58dc147925053e7e30f035111436e103a9603bbb1c9",
+  3: "a4dd7f7f2ab7aac08d285fb9c30d62cbb0ac140dba8b73aa367d91425fd8c215",
+  4: "69517e618f8120b5d0213788e51eb5e2f634985b5632f9c400fba8939ba37abc",
+  5: "c2dec53528ce374e24537ce3c2497e623a9fc1cb817d21fee807debf7678e706",
+  6: "5261b8ed63604041c126bea12157a544542e4a6446ecad71408de09b971c8ffc",
+  7: "fe46706ef4f4533cb4e27d1ebfe36c4842eeeb63cebabfe885f4f4fe21b31074",
+  8: "e4d278d76a95f0aa499d8b4afa12fdda2a0ca4f400228efd13a4f011dcbb2e5b",
+  9: "7f8489175002c59652a0fd5d77e17f0cdd558921463cca655493aee1da2db2f3",
+  10: "27d42846eabe8c7a6dff6fbdd2f36b1ffefc43bd91677cbdb8f29736e350bf1b",
+  11: "800584825b9b6d17fd7a7370a95189ea0740ec3db3ae06aebf252446e709d8b5",
+  12: "9686cbbe49e2bd16de2836d49930d660c1bfc2d1ffca48040e3ea1b10dcef328",
+};
+
 export function cesar_app(etape, ctx) {
   const data = D.chiffrement.cesar;
   const el = h(`<div class="cr">
     <div class="cr-bulle"></div>
     <div class="cr-outil">
-      <p class="cr-consigne">Le message est en <b>${data.nombre_fragments} fragments</b>. Chargez le vôtre par votre numéro de binôme (ou collez un texte), puis lisez les 25 décalages&nbsp;: cherchez la ligne en français.</p>
+      <p class="cr-consigne">Le message est en <b>${data.nombre_fragments} fragments</b>. Chargez le vôtre avec votre numéro, puis lisez les 25 décalages&nbsp;: cliquez la ligne écrite en français.</p>
       <div class="cr-ligne-frag">
-        <label class="libelle" for="cz-num">Numéro de binôme</label>
+        <label class="libelle" for="cz-num">Votre numéro</label>
         <input id="cz-num" class="champ cr-num" type="number" min="1" max="${data.fragments.length}" value="1">
         <button class="btn couleur small" type="button" id="cz-charger">Charger mon fragment</button>
       </div>
       <p class="cr-info" id="cz-info"></p>
       <label class="libelle" for="cz-in">Texte chiffré</label>
-      <textarea id="cz-in" class="champ mono cr-aire" spellcheck="false"></textarea>
+      <textarea id="cz-in" class="champ mono cr-aire" spellcheck="false" readonly placeholder="Chargez d’abord votre fragment."></textarea>
       <p class="cr-sous-titre">Les 25 décalages</p>
-      <p class="note">Cliquez la ligne qui donne du français : c’est le bon décalage.</p>
       <div class="cr-decalages" id="cz-dec"></div>
+      <p class="mini-fb" id="cz-fb" aria-live="polite"></p>
     </div>
     <div class="cr-fin"></div>
   </div>`);
   el.querySelector(".cr-bulle").appendChild(bulle("25 décalages possibles, pas un de plus. On les essaie tous : c’est la force brute. La classe remettra ensuite les fragments dans l’ordre.", "compacte"));
-  const num = el.querySelector("#cz-num"), inp = el.querySelector("#cz-in"), info = el.querySelector("#cz-info"), decEl = el.querySelector("#cz-dec"), fin = el.querySelector(".cr-fin");
-  let charge = false;
+  const num = el.querySelector("#cz-num"), inp = el.querySelector("#cz-in"), info = el.querySelector("#cz-info");
+  const decEl = el.querySelector("#cz-dec"), fb = el.querySelector("#cz-fb"), fin = el.querySelector(".cr-fin");
+  let reference = null, trouve = false, rate = false;
 
   el.querySelector("#cz-charger").addEventListener("click", () => {
     const n = parseInt(num.value, 10);
     const frag = data.fragments.find((f) => f.numero === n);
     if (!frag) { info.textContent = `Numéro inconnu (1 à ${data.fragments.length}).`; return; }
+    reference = frag.copie_de || frag.numero;
+    trouve = false; rate = false; fin.innerHTML = ""; fb.className = "mini-fb"; fb.textContent = "";
     inp.value = frag.chiffre;
     info.textContent = frag.copie_de ? `Fragment ${n} (copie de contrôle du fragment ${frag.copie_de}).` : `Fragment ${n} chargé. Trouvez le bon décalage ci-dessous.`;
     afficher();
-    if (!charge) { charge = true; montrerFin(); }
   });
 
   function afficher() {
@@ -89,21 +109,34 @@ export function cesar_app(etape, ctx) {
     if (!texte.trim()) return;
     for (const { decalage, texte: res } of tousLesDecalages(texte)) {
       const ligne = h(`<button class="cr-dec-ligne" type="button"><span class="cr-dec-n">+${decalage}</span><span class="cr-dec-t mono">${esc(res)}</span></button>`);
-      ligne.addEventListener("click", () => {
-        decEl.querySelectorAll(".cr-dec-ligne").forEach((l) => l.classList.remove("choisi"));
-        ligne.classList.add("choisi");
-        son("clic");
-      });
+      ligne.addEventListener("click", () => choisir(ligne, res));
       decEl.appendChild(ligne);
     }
   }
-  inp.addEventListener("input", afficher);
 
-  function montrerFin() {
-    fin.innerHTML = "";
-    const b = h(`<button class="btn primary big" type="button">${ico("check")} J’ai déchiffré mon fragment ${ico("next")}</button>`);
-    b.addEventListener("click", () => ctx.termine(true, "Chaque fragment déchiffré est un morceau du message. Mis bout à bout, ils donnent la clé du dernier message — chiffré, lui, en Vigenère."));
-    fin.appendChild(b);
+  function choisir(ligne, texte) {
+    if (trouve || !reference) return;
+    if (controle(texte, CONTROLE_CESAR[reference])) {
+      trouve = true;
+      ligne.classList.add("ok");
+      decEl.querySelectorAll(".cr-dec-ligne").forEach((l) => { if (l !== ligne) l.classList.add("estompe"); });
+      etincelles(ligne, 10); son("ok");
+      fb.className = "mini-fb ok";
+      fb.innerHTML = `${ico("check")}<span><b>Fragment déchiffré !</b> Notez-le : la classe en aura besoin pour reconstituer le message.</span>`;
+      const b = h(`<button class="btn primary big" type="button">${ico("check")} Continuer ${ico("next")}</button>`);
+      b.addEventListener("click", () => {
+        ctx.marque(etape.notion, !rate);
+        ctx.termine(true, "Chaque fragment déchiffré est un morceau du message. Mis bout à bout, ils donnent la clé du dernier message — chiffré, lui, en Vigenère.");
+      });
+      fin.replaceChildren(b);
+    } else {
+      rate = true;
+      ligne.classList.add("ko");
+      setTimeout(() => ligne.classList.remove("ko"), 600);
+      son("ko");
+      fb.className = "mini-fb ko";
+      fb.innerHTML = `${ico("x")}<span>Ce n’est pas du français lisible. Cherchez encore.</span>`;
+    }
   }
   return el;
 }

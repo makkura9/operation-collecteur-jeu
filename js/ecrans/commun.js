@@ -6,7 +6,7 @@ import { son } from "../noyau/fx.js";
 
 /** Bouton haut-parleur : active/coupe les petits sons de l'interface. */
 export function boutonSon() {
-  const b = h(`<button class="icon-btn" type="button"></button>`);
+  const b = h(`<button class="icon-btn btn-son" type="button" data-son="0"></button>`);
   const maj = () => {
     const actif = Etat.son;
     b.innerHTML = ico(actif ? "sound" : "mute");

@@ -1,6 +1,7 @@
 // Dossier 5 — niveau 5 (« Contre-attaque ») et bonus (« Le cadenas trompeur »). Portés.
 
 import { creerFauxNavigateur } from "./faux-navigateur.js";
+import { son } from "../noyau/fx.js";
 
 /* ---------------- Niveau 5 : Contre-attaque ---------------- */
 export function niveau5(jeu, termine) {
@@ -70,6 +71,7 @@ export function niveau5(jeu, termine) {
     const arretee = indexBlocage !== -1;
     const pieges = cartes.filter((cd) => !cd.bonne).length;
     const reussi = arretee && pieges === 0;
+    son(reussi ? "succes" : arretee ? "mid" : "rate");
     zone.append(creer("p", { class: arretee ? "bon" : "mauvais", texte: arretee ? `Attaque arrêtée à l'étape ${indexBlocage + 1} sur ${n.etapes.length}.` : "L'attaque a réussi jusqu'au bout : vos cartes n'ont rien empêché." }));
     if (arretee && pieges) {
       const constat = pieges > 1 ? `Mais ${pieges} de vos cartes ne servent à rien ici.` : "Mais l'une de vos cartes ne sert à rien ici.";
@@ -133,6 +135,7 @@ export function bonus(jeu, termine) {
     for (const [a, caseA, retour] of cases) { const juste = caseA.checked === a.vrai; if (juste) justes++; retour.textContent = (juste ? "✓ " : "✗ ") + typographie(a.explication); retour.className = "retour-aff " + (juste ? "bon" : "mauvais"); }
     zone.textContent = "";
     zone.append(creer("p", { class: "score-jeu", texte: `Affirmations bien jugées : ${justes} sur ${cases.length}.` }));
+    son(justes === cases.length ? "succes" : "ko");
     if (justes === cases.length) { if (marque) marque(true); zone.append(boiteNotion(n.notion, termine)); }
     else zone.append(creer("p", { texte: "Relisez les explications, corrigez vos choix et vérifiez à nouveau." }));
     zone.focus();

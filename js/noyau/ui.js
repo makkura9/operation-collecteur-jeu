@@ -3,15 +3,17 @@
 
 import { h, T, ico, esc, reduit } from "./outils.js";
 import { RACINE, image } from "./donnees.js";
+import { son } from "./fx.js";
 
 /* ---------- Boîte de dialogue (confirmation, QR code, indice…) ---------- */
 export function modale(html, { classe = "", surFermeture = null } = {}) {
   const d = h(`<dialog class="modal ${classe}"><div class="modal-in">${html}</div></dialog>`);
   document.body.appendChild(d);
-  d.addEventListener("close", () => { d.remove(); if (surFermeture) surFermeture(); });
+  d.addEventListener("close", () => { son("ferme"); d.remove(); if (surFermeture) surFermeture(); });
   d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
   d.querySelectorAll("[data-close]").forEach((b) => b.addEventListener("click", () => d.close()));
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  son("pop");
   return d;
 }
 
@@ -26,10 +28,11 @@ export function fenetre(titre, contenu, { icone = "folder", classe = "", surFerm
     <div class="fenetre-corps"></div></div></dialog>`);
   d.querySelector(".fenetre-corps").appendChild(contenu);
   document.body.appendChild(d);
-  d.addEventListener("close", () => { d.remove(); if (surFermeture) surFermeture(); });
+  d.addEventListener("close", () => { son("ferme"); d.remove(); if (surFermeture) surFermeture(); });
   d.addEventListener("click", (e) => { if (e.target === d) d.close(); });
   d.querySelector("[data-close]").addEventListener("click", () => d.close());
   if (d.showModal) d.showModal(); else d.setAttribute("open", "");
+  son("pop");
   return d;
 }
 
@@ -42,6 +45,7 @@ export function toast(html, type = "") {
   const hote = document.querySelector("dialog[open]:last-of-type") || document.body;
   hote.appendChild(t);
   toastCourant = t;
+  if (!type) son("notif");
   setTimeout(() => { t.classList.add("sort"); setTimeout(() => t.remove(), 320); }, 3200);
   return t;
 }

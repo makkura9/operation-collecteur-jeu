@@ -16,10 +16,6 @@ export function denouement(etape, ctx) {
     el.appendChild(h(`<div class="deno-verrou carte sombre"><div class="verrou-cadenas" style="--c:var(--c)">${ico("padlock")}</div>
       <h2>Dénouement verrouillé</h2><p>${T(d.verrou)}</p>
       <a class="btn couleur" href="#/d/synthese/frise">Aller à la frise ${ico("next")}</a></div>`));
-    // Permet quand même de continuer le parcours (étape marquée faite) sans forcer.
-    const b = h(`<button class="btn ghost" type="button">Revenir plus tard</button>`);
-    b.addEventListener("click", () => ctx.termine(true, "Reconstituez d’abord la frise pour débloquer le dénouement."));
-    el.appendChild(b);
     return el;
   }
 
@@ -37,17 +33,20 @@ export function denouement(etape, ctx) {
   // Recrutement de Kenzo
   el.appendChild(blocRecrutement(D.kenzo, d.signaux));
 
-  // Chasse aux signaux (pick)
-  el.appendChild(chasseSignaux(d.signaux, etape, ctx));
+  // Chasse aux signaux (pick) : elle doit être terminée pour passer à la suite.
+  const fin = h(`<div class="deno-fin"><p class="note deno-fin-attente">${ico("padlock")} Repérez tous les signaux d’alerte pour passer à la suite.</p></div>`);
+  const suite = h(`<button class="btn primary big" type="button" hidden>${ico("next")} Passer aux réflexes</button>`);
+  suite.addEventListener("click", () => ctx.termine(null, T(d.fin)));
+  fin.appendChild(suite);
+  el.appendChild(chasseSignaux(d.signaux, etape, ctx, () => {
+    fin.querySelector(".deno-fin-attente").hidden = true;
+    suite.hidden = false;
+  }));
 
   // Loi + victime + dernier message
   el.appendChild(blocInfos(d));
   el.appendChild(blocDernier(d.dernier_message));
 
-  const fin = h(`<div class="deno-fin"></div>`);
-  const b = h(`<button class="btn primary big" type="button">${ico("next")} Passer aux réflexes</button>`);
-  b.addEventListener("click", () => ctx.termine(null, T(d.fin)));
-  fin.appendChild(b);
   el.appendChild(fin);
 
   // Arrête l'audio en quittant l'étape.
@@ -76,7 +75,7 @@ function blocRecrutement(kenzo, signaux) {
   return sec;
 }
 
-function chasseSignaux(signaux, etape, ctx) {
+function chasseSignaux(signaux, etape, ctx, surFini) {
   const sec = h(`<section class="carte sombre"><h2>${ico("loupe")} ${T(signaux.titre)}</h2><p class="syn-consigne">${T(signaux.consigne)} Trouvez-les tous (plus deux intrus).</p></section>`);
   const options = signaux.liste.map((s) => ({ t: s.nom, ok: true, fb: s.texte }))
     .concat([{ t: "Une offre affichée publiquement", ok: false, fb: "Être public n’est pas en soi un signal : c’est le contenu qui alerte." },
@@ -93,7 +92,13 @@ function chasseSignaux(signaux, etape, ctx) {
       if (o.ok) {
         trouves++; b.classList.add("is-ok"); comp.querySelector("b").textContent = trouves; etincelles(b, 8); son("ok");
         fb.className = "mini-fb ok"; fb.innerHTML = `${ico("check")}<span><b>${T(o.t)}.</b> ${T(o.fb)}</span>`;
-        if (trouves === besoin) { for (let i = 0; i < besoin; i++) ctx.marque(etape.notion, i >= faux); }
+        if (trouves === besoin) {
+          for (let i = 0; i < besoin; i++) ctx.marque(etape.notion, i >= faux);
+          chips.classList.add("done");
+          chips.querySelectorAll("button").forEach((x) => { x.disabled = true; });
+          son("gagne");
+          if (surFini) surFini();
+        }
       } else { faux++; b.classList.add("is-ko"); son("ko"); fb.className = "mini-fb ko"; fb.innerHTML = `${ico("x")}<span>${T(o.fb)}</span>`; }
     });
     chips.appendChild(b);

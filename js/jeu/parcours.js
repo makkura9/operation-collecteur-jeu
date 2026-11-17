@@ -5,6 +5,7 @@
 // `position` mémorise où était Iris, pour l'animer jusqu'à la station courante au retour.
 
 import { h, ico, T, reduit, etoilesHtml } from "../noyau/outils.js";
+import { son } from "../noyau/fx.js";
 
 /**
  * @param {Array} stations  descripteurs { kicker, titre, sous, icone, couleur, etat, stars,
@@ -12,7 +13,7 @@ import { h, ico, T, reduit, etoilesHtml } from "../noyau/outils.js";
  * @param {Object} options  { position: {get,set}, aria }
  * @returns {{ el, relayout, detruire }}
  */
-export function construireParcours(stations, { position = null, aria = "Parcours" } = {}) {
+export function construireParcours(stations, { position = null, aria = "Parcours", surBloque = null } = {}) {
   const courant = stations.findIndex((s) => s.etat === "courant" || s.etat === "ouvert" || s.etat === "verrouille");
   const idxCourant = courant < 0 ? stations.length : courant;
 
@@ -31,7 +32,10 @@ export function construireParcours(stations, { position = null, aria = "Parcours
     const info = `<span class="st-info"><span class="st-k">${T(s.kicker)}</span>` +
       `<span class="st-t">${T(s.titre)}</span>` +
       (s.sous ? `<span class="st-s">${T(s.sous)}</span>` : "") + bas + "</span>";
-    const corps = `<a class="st-btn" href="${s.href}">${node}${info}</a>`;
+    // Station bloquée (étape pas encore débloquée) : un bouton qui explique, pas un lien.
+    const corps = s.bloque
+      ? `<button class="st-btn" type="button" data-bloque aria-disabled="true">${node}${info}</button>`
+      : `<a class="st-btn" href="${s.href}">${node}${info}</a>`;
     return `<li class="${classe}" style="--c:${s.couleur || "#FFD23F"}">${corps}</li>`;
   }).join("");
 
@@ -39,6 +43,8 @@ export function construireParcours(stations, { position = null, aria = "Parcours
     <svg class="route-svg" aria-hidden="true"><path class="r-bg"/><path class="r-done"/></svg>
     <ol class="stations">${li}</ol>
     <div class="parcours-marker" aria-hidden="true">${ico("iris")}</div></div>`);
+
+  el.querySelectorAll("[data-bloque]").forEach((b) => b.addEventListener("click", () => { if (surBloque) surBloque(); }));
 
   const svg = el.querySelector(".route-svg");
   const bg = el.querySelector(".r-bg"), done = el.querySelector(".r-done"), marqueur = el.querySelector(".parcours-marker");
@@ -86,6 +92,7 @@ export function construireParcours(stations, { position = null, aria = "Parcours
           done.style.strokeDashoffset = total - l;
         }
         if (t < 1) raf = requestAnimationFrame(etape);
+        else son("blip");
       });
     }
     if (position) position.set(idxCourant);

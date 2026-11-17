@@ -174,6 +174,7 @@ export function reseau(etape, ctxEtape) {
     get noeudsParId() { return noeudsParId; },
     creer, melanger, typographie: typo, construireCarte, enteteNiveau, enteteBonus, boiteNotion,
     svg, panneau, annoncer, ramenerCarte, animationsReduites: reduit,
+    memoire: ctxEtape.data, sauver: () => ctxEtape.sauverData(),
     marque: () => { /* remplacé ci-dessous */ },
     setNettoyage: (fn) => { nettoyage = fn; },
     finJeu: () => { if (nettoyage) { nettoyage(); nettoyage = null; } finir(); },
@@ -208,7 +209,7 @@ export function reseau(etape, ctxEtape) {
     const c = panneau(); c.textContent = "";
     c.append(
       creer("h2", { texte: "Reconstitution terminée" }),
-      creer("p", { texte: "Bravo, analystes. Vous avez rejoué toute l'attaque : le faux réseau, l'ordinateur au milieu, la facture modifiée en route… et les parades qui l'auraient arrêtée." }),
+      creer("p", { texte: "Bravo, analyste. Vous avez rejoué toute l'attaque : le faux réseau, l'ordinateur au milieu, la facture modifiée en route… et les parades qui l'auraient arrêtée." }),
     );
     const b = creer("button", { type: "button", class: "btn primary big", texte: "Continuer →" });
     b.addEventListener("click", () => {
@@ -232,7 +233,7 @@ export function reseau(etape, ctxEtape) {
     const c = panneau(); c.textContent = "";
     const nom = ORDRE[index] === "bonus" ? "le bonus" : `le niveau ${index + 1}`;
     c.append(
-      creer("h2", { texte: "Bon retour, analystes" }),
+      creer("h2", { texte: "Bon retour, analyste" }),
       creer("p", { texte: `Vous en étiez à ${nom}.` }),
       creer("div", { class: "barre-boutons" }, [
         creer("button", { type: "button", class: "btn couleur", texte: "Reprendre", onclick: () => lancer(index) }),

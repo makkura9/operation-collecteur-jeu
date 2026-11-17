@@ -447,3 +447,8 @@
 .fq-texte { height: 7px; background: var(--c); border-radius: 3px; min-width: 1px; }
 .fq-ref { height: 5px; background: rgba(255,255,255,.3); border-radius: 3px; min-width: 1px; }
 .fq-val { flex: none; width: 48px; text-align: right; font: 500 11px var(--f-mono); color: var(--mute); }
+
+/* Roue de César : la bonne ligne est validée */
+.cr-dec-ligne.ok { background: rgba(44, 203, 131, .18); box-shadow: inset 0 0 0 2px var(--ok); }
+.cr-dec-ligne.ko { background: rgba(255, 107, 94, .16); animation: shake .4s ease; }
+.cr-dec-ligne.estompe { opacity: .35; }

@@ -31,8 +31,8 @@ export function ecranBilan() {
     <div class="b-head"></div>
     <div class="ticket">
       <div class="lc-row"><span>Rapport d’enquête</span><span>${T(SITE.organisme)}</span></div>
-      <label class="tk-nom"><span>Équipe</span>
-        <input type="text" maxlength="30" placeholder="Votre nom de code" value="${esc(Etat.equipe)}" aria-label="Nom de code de l’équipe"></label>
+      <label class="tk-nom"><span>Analyste</span>
+        <input type="text" maxlength="30" placeholder="Votre nom de code" value="${esc(Etat.equipe)}" aria-label="Votre nom de code"></label>
       <p class="tk-rang">${clos ? T(rang(total)) : "Aucun dossier clos pour l’instant"}</p>
       <div class="tk-big">
         <div><b>${total}</b><span>étoiles sur ${maxEtoiles()}</span></div>
@@ -44,7 +44,7 @@ export function ecranBilan() {
     </div>
     ${revoir.length
       ? `<div class="revoir-card"><h2>${ico("bulb")} À revoir en priorité</h2><ul>${revoir.map((k) => `<li>${T(NOTIONS[k].t)}</li>`).join("")}</ul></div>`
-      : clos ? `<div class="revoir-card bravo"><h2>${ico("check")} Rien à revoir&nbsp;!</h2><p>Tout était juste du premier coup. Chapeau, analystes.</p></div>` : ""}
+      : clos ? `<div class="revoir-card bravo"><h2>${ico("check")} Rien à revoir&nbsp;!</h2><p>Tout était juste du premier coup. Chapeau, analyste.</p></div>` : ""}
     <button class="btn primary big" type="button" data-act="print">${ico("print")} Imprimer ma synthèse</button>
     <p class="note">Pas d’imprimante ? Choisissez « Enregistrer au format PDF » dans la fenêtre d’impression.</p>
     <div class="b-certif"></div>
@@ -112,7 +112,7 @@ function construireSynthese() {
           <h1>Opération Collecteur</h1>
           <p class="ps-sub">Rapport d’enquête &amp; mémo de sécurité</p>
           <dl class="ps-meta">
-            <div><dt>Équipe</dt><dd>${Etat.equipe ? esc(Etat.equipe) : '<span class="ps-blank"></span>'}</dd></div>
+            <div><dt>Analyste</dt><dd>${Etat.equipe ? esc(Etat.equipe) : '<span class="ps-blank"></span>'}</dd></div>
             <div><dt>Date</dt><dd>${date}</dd></div>
             <div><dt>Résultat</dt><dd>${clos ? `${total} étoiles sur ${maxEtoiles()} · ${clos} dossier(s) clos` : "enquête en cours"}</dd></div>
             ${clos ? `<div><dt>Grade</dt><dd>${esc(rang(total))}</dd></div>` : ""}

@@ -45,3 +45,30 @@ export function notionsARevoir() {
   }
   return sortie;
 }
+
+/* ---------- Progression pas à pas dans un dossier ----------
+   Une étape ne s'ouvre que si toutes les précédentes sont terminées. Le code de sortie (et le
+   quiz du dossier 6) n'est donc accessible qu'une fois tout le dossier mené. Seul le code maître
+   de l'enseignant lève cette règle (projection en classe, poste qui ne mémorise rien). */
+
+/** Une étape est-elle terminée ? (Le code de sortie compte comme fait dès que le dossier est clos.) */
+export function etapeFaite(dossier, etape) {
+  if (etape.type === "sortie") return Etat.estClos(dossier.n);
+  return Boolean(Etat.etape(dossier.n, etape.id).fait);
+}
+
+/** Indice de la première étape non terminée (= longueur du parcours si tout est fait). */
+export function indexPremiereNonFaite(dossier) {
+  const i = dossier.etapes.findIndex((e) => !etapeFaite(dossier, e));
+  return i < 0 ? dossier.etapes.length : i;
+}
+
+/** L'étape d'indice `index` peut-elle être ouverte ? (déjà faite, ou la prochaine à faire) */
+export function etapeAccessible(dossier, index) {
+  return Etat.estMaitre() || index <= indexPremiereNonFaite(dossier);
+}
+
+/** Toutes les étapes avant le code de sortie sont-elles terminées ? */
+export function piecesTerminees(dossier) {
+  return Etat.estMaitre() || dossier.etapes.every((e) => e.type === "sortie" || etapeFaite(dossier, e));
+}

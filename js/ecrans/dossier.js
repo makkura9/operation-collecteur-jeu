@@ -8,8 +8,8 @@ import { montrerEcran, auNettoyage, allerA } from "../main.js";
 import { construireParcours } from "../jeu/parcours.js";
 import { ecranVerrou } from "../jeu/verrou.js";
 import { ouvrirEtape } from "../jeu/etape.js";
-import { etoilesDossier, bilanDossier } from "../jeu/score.js";
-import { lecteurAudio, cliche } from "../noyau/ui.js";
+import { etoilesDossier, bilanDossier, etapeFaite, indexPremiereNonFaite, etapeAccessible } from "../jeu/score.js";
+import { lecteurAudio, cliche, toast } from "../noyau/ui.js";
 import { son } from "../noyau/fx.js";
 import { boutonSon } from "./commun.js";
 
@@ -22,49 +22,55 @@ export function ecranDossier(dossier, etapeId) {
     return;
   }
 
-  // Étape précise demandée dans l'URL.
+  // Étape précise demandée dans l'URL : seulement si les étapes précédentes sont terminées.
   if (etapeId) {
-    const etape = dossier.etapes.find((e) => e.id === etapeId);
-    if (etape) { ouvrirEtape(dossier, etape); return; }
+    const index = dossier.etapes.findIndex((e) => e.id === etapeId);
+    if (index >= 0) {
+      if (etapeAccessible(dossier, index)) { ouvrirEtape(dossier, dossier.etapes[index]); return; }
+      // Étape encore verrouillée : retour au carnet, sans laisser l'adresse interdite dans l'historique.
+      history.replaceState(null, "", `#/d/${dossier.id}`);
+      carnetDossier(dossier);
+      prevenirVerrou(dossier);
+      return;
+    }
   }
 
   carnetDossier(dossier);
+}
+
+/** Message d'Iris quand on tente d'ouvrir une étape pas encore débloquée. */
+function prevenirVerrou(dossier) {
+  const suivante = dossier.etapes[indexPremiereNonFaite(dossier)];
+  son("ko");
+  toast(`${ico("padlock")}<span>Étape verrouillée : terminez d’abord « ${T(suivante ? suivante.titre || "l’étape en cours" : "l’étape en cours")} ».</span>`);
 }
 
 function carnetDossier(dossier) {
   const clos = Etat.estClos(dossier.n);
   const briefLu = Etat.dossier(dossier.n).brief;
 
-  const stations = dossier.etapes.map((et, i) => {
+  // Parcours pas à pas : les étapes faites restent ouvertes (« Revoir »), la suivante est
+  // « courante », toutes les autres sont verrouillées tant que la précédente n'est pas finie.
+  const prochaine = indexPremiereNonFaite(dossier);
+  const maitre = Etat.estMaitre();
+  const liste = dossier.etapes.map((et, i) => {
     const f = Etat.etape(dossier.n, et.id);
     const estSortie = et.type === "sortie";
-    let etat;
-    if (f.fait || (estSortie && clos)) etat = "clos";
-    else etat = "courant";
-    // La première étape non faite devient « courante » ; les suivantes restent « à faire ».
-    return { f, et, etat };
-  });
-  // Marque comme « ouvert » (à faire) tout ce qui suit la première étape non terminée.
-  let trouveCourant = false;
-  const liste = stations.map(({ f, et }, i) => {
-    const estSortie = et.type === "sortie";
-    const faite = f.fait || (estSortie && clos);
-    let etat;
-    if (faite) etat = "clos";
-    else if (!trouveCourant) { etat = "courant"; trouveCourant = true; }
-    else etat = "ouvert";
-    const typeLabel = etiquetteType(et);
+    const faite = etapeFaite(dossier, et);
+    const bloque = !faite && i > prochaine && !maitre;
+    const etat = faite ? "clos" : i === prochaine ? "courant" : bloque ? "verrouille" : "ouvert";
     return {
-      kicker: `Étape ${i + 1} · ${typeLabel}`,
+      kicker: `Étape ${i + 1} · ${etiquetteType(et)}`,
       titre: et.titre || (estSortie ? "Code de sortie" : "Question"),
-      sous: faite ? null : (et.consigneCourte || null),
+      sous: null,
       icone: iconeEtape(et),
       couleur: dossier.couleur,
       etat,
+      bloque,
       stars: null,
       scoreTexte: faite && f.t ? `${f.e} / ${f.t}` : null,
       href: `#/d/${dossier.id}/${et.id}`,
-      cta: faite ? "Revoir" : estSortie ? "Saisir le code" : "Ouvrir",
+      cta: faite ? "Revoir" : bloque ? "Verrouillée" : estSortie ? "Saisir le code" : "Ouvrir",
     };
   });
 
@@ -101,7 +107,7 @@ function carnetDossier(dossier) {
   el.querySelector(".d-briefing").appendChild(briefing(dossier));
 
   // Parcours des étapes
-  const parcours = construireParcours(liste, { position: positionRef(dossier.n), aria: `Étapes du dossier ${dossier.n}` });
+  const parcours = construireParcours(liste, { position: positionRef(dossier.n), aria: `Étapes du dossier ${dossier.n}`, surBloque: () => prevenirVerrou(dossier) });
   el.querySelector(".d-parcours").appendChild(parcours.el);
   auNettoyage(parcours.detruire);
 

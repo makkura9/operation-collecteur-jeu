@@ -68,6 +68,7 @@ export function frise(etape, ctx) {
         poignee.removeEventListener("pointerup", fin);
         poignee.removeEventListener("pointercancel", fin);
         li.classList.remove("en-deplacement");
+        son("clic");
         effacerMarques(); sauver();
       };
       poignee.addEventListener("pointermove", suivre);

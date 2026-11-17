@@ -36,7 +36,7 @@ export function messagerie(etape, ctx) {
     if (ok >= mails.length) {
       const b = h(`<button class="btn primary big" type="button">${ico("check")} Clore le tri des messages</button>`);
       b.addEventListener("click", terminer);
-      fin.append(h(`<p class="mm-fin-ok">Les 25 messages sont classés&nbsp;! Beau travail, analystes.</p>`), b);
+      fin.append(h(`<p class="mm-fin-ok">Les 25 messages sont classés&nbsp;! Beau travail, analyste.</p>`), b);
     }
   }
 
@@ -58,7 +58,7 @@ export function messagerie(etape, ctx) {
   }
 
   function libelleCat(catReelle, et) {
-    // Montre la catégorie que le binôme a (bien) choisie, pas forcément la « vraie » officielle.
+    // Montre la catégorie que l'élève a (bien) choisie, pas forcément la « vraie » officielle.
     const c = categories.find((x) => x.id === et.cat) || categories.find((x) => x.id === catReelle);
     return c ? c.texte : "classé";
   }

@@ -2,7 +2,7 @@
 
 import { chargerDonnees } from "./noyau/donnees.js";
 import { Etat } from "./noyau/etat.js";
-import { fond } from "./noyau/fx.js";
+import { fond, son, activerSonsInterface } from "./noyau/fx.js";
 import { dossierN } from "./contenu.js";
 import { ecranAccueil } from "./ecrans/accueil.js";
 import { ecranQG } from "./ecrans/qg.js";
@@ -11,6 +11,7 @@ import { ecranBilan } from "./ecrans/bilan.js";
 
 const app = document.getElementById("app");
 let nettoyages = [];        // à exécuter en quittant un écran
+let premierEcran = true;    // pas de son au tout premier affichage
 
 /** Affiche un écran : nettoie le précédent, vide #app, pose le nouveau, remonte en haut. */
 export function montrerEcran(el, nom) {
@@ -18,6 +19,8 @@ export function montrerEcran(el, nom) {
   nettoyages = [];
   app.innerHTML = "";
   app.appendChild(el);
+  if (!premierEcran) son("page");
+  premierEcran = false;
   document.body.setAttribute("data-screen", nom);
   document.body.classList.toggle("large", nom === "etape-large" || el.classList.contains("large-ok"));
   window.scrollTo(0, 0);
@@ -67,6 +70,7 @@ async function demarrer() {
   const { D } = await import("./noyau/donnees.js");
   Etat.configurer(D.config);
   fond(document.getElementById("bg"));
+  activerSonsInterface();
   window.addEventListener("hashchange", router);
   router();
 }

@@ -65,7 +65,7 @@ export function sortieSensibleCasse(numero) {
 }
 
 /* ---------- Empreintes de contrôle des jeux ----------
-   Certaines étapes vérifient une réponse que le binôme doit trouver seul (une date déduite, un
+   Certaines étapes vérifient une réponse que l'élève doit trouver seul (une date déduite, un
    message déchiffré, une clé…). Pour que la réponse ne soit pas lisible dans le code du site,
    js/contenu.js n'en garde que l'empreinte. Elles se recalculent avec outils/empreintes.mjs. */
 

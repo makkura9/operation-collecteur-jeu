@@ -1,11 +1,17 @@
 // Dossier 5 — niveaux 3 et 4 du jeu réseau. Pilotés par reseau.js (le « jeu » fournit les aides).
 // Portés de la première version.
 
+import { son } from "../noyau/fx.js";
+
 /* ---------------- Niveau 3 : Au milieu (prévoir, puis voir) ---------------- */
 export function niveau3(jeu, termine) {
   const { donnees, noeudsParId, creer, typographie, construireCarte, svg, panneau, enteteNiveau, boiteNotion, setNettoyage, animationsReduites, marque } = jeu;
   const n = donnees.niveaux.n3;
   const SEUIL_TRI = 0.75, FAUSSES_ALERTES_MAX = 1;
+  // Temps de lecture : × 1,5 dès la première partie, puis + 50 % à chaque nouvelle tentative
+  // (le nombre de tentatives est mémorisé, il survit à un rechargement de la page).
+  const memoire = jeu.memoire || {};
+  const facteurTemps = () => 1.5 * Math.pow(1.5, Math.max(0, (memoire.n3tentatives || 1) - 1));
 
   const carte = construireCarte(svg(), donnees, { attaque: true });
   carte.definirDescription("Tout le trafic du téléphone de Robin passe par l'ordinateur du Collecteur.");
@@ -41,7 +47,16 @@ export function niveau3(jeu, termine) {
     minuteur = setTimeout(aLaFin, duree);
     return barre;
   }
-  function lancerPartie() { index = 0; bonsTri = 0; factureAttrapee = false; faussesAlertes = 0; commencer.disabled = true; sansChrono.disabled = true; zone.textContent = ""; prevision(); }
+  function lancerPartie() {
+    memoire.n3tentatives = (memoire.n3tentatives || 0) + 1;
+    if (jeu.sauver) jeu.sauver();
+    index = 0; bonsTri = 0; factureAttrapee = false; faussesAlertes = 0;
+    commencer.disabled = true; sansChrono.disabled = true; zone.textContent = "";
+    if (memoire.n3tentatives > 1 && avecChrono()) {
+      zone.append(creer("p", { class: "aide-jeu", texte: `Tentative ${memoire.n3tentatives} : vous avez ${Math.round((facteurTemps() / 1.5 - 1) * 100)} % de temps en plus pour lire.` }));
+    }
+    prevision();
+  }
 
   function prevision() {
     arreter(); bande.textContent = "";
@@ -59,7 +74,7 @@ export function niveau3(jeu, termine) {
         creer("span", { class: "env-tri-site" }, [creer("strong", { texte: adresse })]),
         creer("span", { class: "env-tri-contenu doux", texte: "Enveloppe pas encore examinée." }),
       ]), boutons);
-    if (avecChrono()) { const duree = Math.max(n.vitesse.minimum, n.vitesse.depart - index * n.vitesse.acceleration) * 1000; bande.append(lancerChrono(duree, () => reveler(null))); }
+    if (avecChrono()) { const duree = Math.max(n.vitesse.minimum, n.vitesse.depart - index * n.vitesse.acceleration) * 1000 * facteurTemps(); bande.append(lancerChrono(duree, () => reveler(null))); }
     boutons.querySelector("button").focus({ preventScroll: true });
   }
 
@@ -68,6 +83,7 @@ export function niveau3(jeu, termine) {
     const paquet = n.paquets[index], serveur = serveurDe(paquet);
     const lisible = serveur.protocole === "http", estFacture = Boolean(paquet.facture);
     const juste = choix === (lisible ? "lisible" : "scelle");
+    son(juste ? "ok" : "ko");
     if (juste) bonsTri++;
     const regle = lisible ? "http (sans S) : contenu lisible" : "https : contenu scellé";
     const verdict = choix === null ? `Trop tard. C'était ${regle}.` : (juste ? `Bien vu. ${regle[0].toUpperCase() + regle.slice(1)}.` : `Raté. C'était ${regle}.`);
@@ -84,7 +100,7 @@ export function niveau3(jeu, termine) {
         lisible ? creer("span", { class: "env-tri-contenu", texte: typographie(paquet.contenu || "") }) : creer("span", { class: "env-tri-contenu doux", texte: "(contenu chiffré, illisible)" }),
         creer("span", { class: "verdict " + (juste ? "bon" : "mauvais"), texte: (juste ? "✓ " : "✗ ") + verdict }),
       ]), actions);
-    if (avecChrono()) bande.append(lancerChrono((lisible ? n.revelation.lisible : n.revelation.scelle) * 1000, suivante));
+    if (avecChrono()) bande.append(lancerChrono((lisible ? n.revelation.lisible : n.revelation.scelle) * 1000 * facteurTemps(), suivante));
     actions.lastChild.focus({ preventScroll: true });
   }
 
@@ -128,9 +144,9 @@ export function niveau4(jeu, termine) {
     const diff = Boolean(ligne.difference);
     const b = creer("button", { type: "button", class: "ligne-facture ligne-cliquable", texte: typographie(ligne.texte) });
     b.addEventListener("click", () => {
-      if (!diff) { b.classList.add("non-diff"); annonce("Cette ligne est identique à l'originale."); return; }
+      if (!diff) { son("clic"); b.classList.add("non-diff"); annonce("Cette ligne est identique à l'originale."); return; }
       if (trouvees.has(ligne.id)) return;
-      trouvees.add(ligne.id); b.classList.add("diff-trouvee");
+      trouvees.add(ligne.id); b.classList.add("diff-trouvee"); son("ok");
       b.append(creer("span", { class: "diff-note", texte: " — " + typographie(ligne.difference) }));
       annonce(`Différence trouvée : ${trouvees.size} sur ${nbDifferences}.`);
       if (trouvees.size === nbDifferences) reussite();

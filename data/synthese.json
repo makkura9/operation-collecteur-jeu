@@ -205,7 +205,7 @@
   },
   "quiz": {
     "titre": "Quiz final",
-    "intro": "Dix questions pour valider votre dossier. Chaque réponse est expliquée. Le certificat est délivré à tous les binômes qui terminent le quiz.",
+    "intro": "Dix questions pour valider votre dossier. Chaque réponse est expliquée. Le certificat est délivré dès que le quiz est terminé.",
     "questions": [
       {
         "question": "Pourquoi la story « Trésorier officiel du voyage » a-t-elle intéressé le Collecteur ?",
@@ -330,11 +330,11 @@
     "messages_score": [
       {
         "minimum": 9,
-        "texte": "Remarquable, analystes : la Cellule ARGOS est fière de vous."
+        "texte": "Remarquable, analyste : la Cellule ARGOS est fière de vous."
       },
       {
         "minimum": 7,
-        "texte": "Très bon travail, analystes : vos réflexes sont solides."
+        "texte": "Très bon travail, analyste : vos réflexes sont solides."
       },
       {
         "minimum": 5,
@@ -350,11 +350,10 @@
     "titre": "Analyste cyber",
     "organisme": "Cellule ARGOS",
     "verrou": "Le certificat est délivré quand le quiz final est terminé.",
-    "consigne": "Saisissez vos prénoms, vérifiez l'aperçu, puis imprimez votre certificat.",
-    "confidentialite": "Vos prénoms ne sont ni enregistrés ni envoyés : ils disparaissent dès que vous quittez cette page.",
+    "consigne": "Saisissez votre prénom, vérifiez l'aperçu, puis imprimez votre certificat.",
+    "confidentialite": "Votre prénom n'est ni enregistré ni envoyé : il disparaît dès que vous quittez cette page.",
     "formule": "La Cellule ARGOS certifie que",
     "texte_un": "a mené à bien l'enquête « Opération Collecteur » et contribué à sauver le voyage de la classe 2M7, en démontrant les compétences suivantes :",
-    "texte_deux": "ont mené à bien l'enquête « Opération Collecteur » et contribué à sauver le voyage de la classe 2M7, en démontrant les compétences suivantes :",
     "competences": [
       "repérer ce qu'un profil public révèle (OSINT) ;",
       "démasquer un mail de phishing et un faux domaine ;",

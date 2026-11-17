@@ -1,5 +1,5 @@
 // Dossier 2 — Historique de navigation : retrouver le clic fatal du 17 février à 21 h 06.
-// Le binôme clique la ligne : seule celle qui mène à un domaine frauduleux est la bonne.
+// L'élève clique la ligne : seule celle qui mène à un domaine frauduleux est la bonne.
 
 import { h, ico, T, esc } from "../noyau/outils.js";
 import { D } from "../noyau/donnees.js";

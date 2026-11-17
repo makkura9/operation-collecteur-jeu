@@ -5,7 +5,7 @@
 // l'enquête côté jeu : pour chaque dossier, ses étapes (une suite de mini-jeux), les notions du
 // mémo et le débriefing d'Iris. Les étapes pointent vers les données par des identifiants.
 //
-// Une réponse que le binôme doit trouver seul (date déduite, clé, lieu…) n'est jamais écrite ici :
+// Une réponse que l'élève doit trouver seul (date déduite, clé, lieu…) n'est jamais écrite ici :
 // seule son empreinte de contrôle l'est (voir js/noyau/codes.js et outils/empreintes.mjs).
 
 export const SITE = {
@@ -138,11 +138,11 @@ export const DOSSIERS = [
       {
         id: "partello", type: "app", app: "partello", notion: "osint",
         titre: "Enquête sur Partello",
-        consigne: "Explorez les profils de <em>Robin</em>, de <em>Léa</em> et de la <em>classe</em>. Épinglez chaque indice utile, puis complétez votre fiche cible (10 champs).",
+        consigne: "Explorez les profils de <em>Robin</em>, de <em>Léa</em> et de la <em>classe</em>, puis complétez votre fiche cible (10 champs).",
         pepite: "Dix champs remplis uniquement avec des infos publiques : c’est exactement la fiche que le Collecteur a dressée.",
       },
       {
-        id: "osint-def", type: "qcm", notion: "osint",
+        id: "osint-def", type: "qcm", titre: "Le mot juste", notion: "osint",
         q: "Vous venez de rassembler des infos <em>publiques</em> et de les recouper. Comment appelle-t-on cette méthode ?",
         options: [
           { t: "L’OSINT : le renseignement en sources ouvertes", ok: true },
@@ -153,7 +153,7 @@ export const DOSSIERS = [
         fb: "OSINT : rassembler des informations librement accessibles. Aucune effraction, et c’est redoutable.",
       },
       {
-        id: "utile-escroc", type: "pick", notion: "osint",
+        id: "utile-escroc", type: "pick", titre: "Ce qui intéresse un escroc", notion: "osint",
         q: "Dans ce que Robin publie, qu’est-ce qui <em>intéresse un escroc</em> ? Trouvez les 4.",
         options: [
           { t: "Il est le trésorier du voyage de classe", ok: true, fb: "La story « Trésorier officiel » désigne la bonne cible : c’est lui qui gère l’argent." },
@@ -166,7 +166,7 @@ export const DOSSIERS = [
         fb: "Rôle, animal, pseudo, fournisseur : des détails publics et anodins qui, mis bout à bout, dessinent une cible.",
       },
       {
-        id: "metadonnees", type: "qcm", notion: "metadonnees",
+        id: "metadonnees", type: "qcm", titre: "Ce que cache une photo", notion: "metadonnees",
         q: "Dans les « infos de la photo » du balcon de Robin, vous avez vu une <em>position GPS</em>. D’où vient-elle ?",
         options: [
           { t: "L’appareil l’a enregistrée dans le fichier de la photo, au moment de la prise", ok: true },
@@ -178,7 +178,7 @@ export const DOSSIERS = [
       },
       {
         id: "sortie", type: "sortie",
-        consigne: "Le code de sortie est le <em>nom de l’agence de voyage</em>. Léa en a partagé une capture dans ses stories.",
+        consigne: "Le code de sortie est le <em>nom de l’agence de voyage</em>.",
       },
     ],
   },
@@ -207,7 +207,7 @@ export const DOSSIERS = [
         pepite: "Un message peut sembler suspect et être vrai (le mail « URGENT » de M. Favre)… et l’inverse est encore plus dangereux.",
       },
       {
-        id: "faux-vrai", type: "qcm", notion: "phishing",
+        id: "faux-vrai", type: "qcm", titre: "Suspect, mais vrai", notion: "phishing",
         q: "Le mail de M. Favre intitulé « URGENT : autorisation parentale » a l’air alarmant. Pourtant il est <em>légitime</em>. Pourquoi ?",
         options: [
           { t: "Son adresse est bien celle du gymnase, sans lien ni demande sensible", ok: true },
@@ -272,7 +272,7 @@ export const DOSSIERS = [
         pepite: "Une connexion en pleine nuit, depuis un appareil inconnu. Le mot de passe a suffi : il manquait une seconde preuve.",
       },
       {
-        id: "double-q", type: "qcm", notion: "double",
+        id: "double-q", type: "qcm", titre: "La seconde preuve", notion: "double",
         q: "Le Collecteur avait le mot de passe. Qu’est-ce qui l’aurait <em>encore</em> arrêté ?",
         options: [
           { t: "La double authentification : un code en plus, sur le téléphone de Robin", ok: true },
@@ -313,7 +313,7 @@ export const DOSSIERS = [
         pepite: "Base64 n’est pas un chiffrement : c’est juste une autre écriture. N’importe qui peut la lire.",
       },
       {
-        id: "encodage-q", type: "qcm", notion: "encodage",
+        id: "encodage-q", type: "qcm", titre: "Encoder n’est pas chiffrer", notion: "encodage",
         q: "Base64, c’est donc…",
         options: [
           { t: "Un encodage : on change d’écriture, sans secret ni clé", ok: true },
@@ -326,7 +326,7 @@ export const DOSSIERS = [
       {
         id: "cesar", type: "app", app: "cesar", notion: "cesar",
         titre: "La roue de César",
-        consigne: "Le deuxième message est en 12 fragments, chiffrés par <em>décalage</em>. Déchiffrez le vôtre (par votre numéro de binôme), puis la classe remet les fragments dans l’ordre.",
+        consigne: "Le deuxième message est en 12 fragments, chiffrés par <em>décalage</em>. Déchiffrez le vôtre (avec votre numéro), puis la classe remet les fragments dans l’ordre.",
         pepite: "25 décalages possibles, pas un de plus : on les essaie tous jusqu’à lire du français. C’est la force brute.",
       },
       {
@@ -360,7 +360,7 @@ export const DOSSIERS = [
         pepite: "Une facture en HTTP, et l’IBAN change en route sans que personne le voie. En HTTPS, c’était impossible.",
       },
       {
-        id: "https-q", type: "qcm", notion: "https",
+        id: "https-q", type: "qcm", titre: "Ce que voit l’espion", notion: "https",
         q: "Sur un faux Wi-Fi, Robin ouvre un site en <em>HTTPS</em>. Que voit l’espion au milieu ?",
         options: [
           { t: "Le nom du site, mais ni la page ni son contenu", ok: true },
