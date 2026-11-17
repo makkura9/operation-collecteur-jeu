@@ -1,0 +1,624 @@
+% !TEX program = lualatex
+% =====================================================================
+%  OPÉRATION COLLECTEUR — Le mémo de l'analyste (support de cours)
+%  Une feuille A4 recto-verso qui résume toutes les notions de la séquence.
+%
+%  Deux versions sont produites à partir de ce même fichier :
+%    • version complète      : lualatex synthese.tex
+%    • version à compléter   : lualatex --jobname=synthese-a-completer \
+%                                "\def\ACOMPLETER{}\input{synthese}"
+%  Le script compiler.sh fait les deux d'un coup.
+%
+%  Dans le texte, \trou{mot} marque un mot clé : surligné dans la version
+%  complète, remplacé par une ligne à remplir dans la version à compléter.
+%
+%  Polices : celles du site (Bricolage Grotesque, Lexend, DM Mono), en
+%  version statique dans polices/ (licence SIL OFL 1.1).
+% =====================================================================
+\RequirePackage{fix-cm}
+\documentclass[a4paper]{article}
+
+\usepackage[a4paper, top=8mm, bottom=7mm, left=9mm, right=9mm]{geometry}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{svg.path, backgrounds, calc, arrows.meta, decorations.pathreplacing}
+\usepackage[most]{tcolorbox}
+\usepackage{tabularx, array}
+\usepackage{ragged2e}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Opération Collecteur – Le mémo de l’analyste},
+  pdfsubject={Support de cours : synthèse des notions de la séquence},
+  pdfkeywords={OSINT, phishing, mots de passe, chiffrement, Wi-Fi, HTTPS},
+  pdflang={fr-CH}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% ---------------------------------------------------------------------
+%  Version complète ou à compléter
+% ---------------------------------------------------------------------
+\newif\ifacompleter
+\ifdefined\ACOMPLETER \acompletertrue \fi
+% Nombre de lignes du carnet de notes (page 1, sous le dossier 3)
+\newcommand{\nblignes}{5}
+
+% ---------------------------------------------------------------------
+%  Polices du site
+% ---------------------------------------------------------------------
+\defaultfontfeatures{Path=polices/}
+\setmainfont{Lexend-Regular.ttf}[
+  BoldFont = Lexend-SemiBold.ttf,
+  ItalicFont = Lexend-Regular.ttf, ItalicFeatures = {FakeSlant=0.16},
+  BoldItalicFont = Lexend-SemiBold.ttf, BoldItalicFeatures = {FakeSlant=0.16}]
+\setmonofont{DMMono-Medium.ttf}
+\newfontfamily\fdisplay{BricolageGrotesque-ExtraBold-Etroit.ttf}
+\newfontfamily\fkicker{DMMono-Medium.ttf}[LetterSpace=12]
+\newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont}
+
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{8.25pt}{10.05pt}}
+\renewcommand\small{\@setfontsize\small{7.4pt}{8.9pt}}
+\renewcommand\footnotesize{\@setfontsize\footnotesize{6.8pt}{8.1pt}}
+\renewcommand\scriptsize{\@setfontsize\scriptsize{6.2pt}{7.3pt}}
+\makeatother
+\normalsize
+
+\RaggedRight
+\setlength{\RaggedRightRightskip}{0pt plus 3em}
+\emergencystretch=1.5em
+\frenchsetup{og=«, fg=»}
+\hyphenpenalty=600
+
+% ---------------------------------------------------------------------
+%  Couleurs du site
+% ---------------------------------------------------------------------
+\definecolor{ink}{HTML}{14132B}
+\definecolor{night}{HTML}{12112A}
+\definecolor{night2}{HTML}{1D1C40}
+\definecolor{night3}{HTML}{2B2A5A}
+\definecolor{mute}{HTML}{A9ABCF}
+\definecolor{soft}{HTML}{5A5B78}
+\definecolor{ligne}{HTML}{DDDEEA}
+\definecolor{paper2}{HTML}{F4F4FB}
+\definecolor{gold}{HTML}{FFD23F}
+\definecolor{goldd}{HTML}{C99A00}
+\definecolor{argos}{HTML}{3DD6C6}
+\definecolor{argosd}{HTML}{1A9C8F}
+\definecolor{ok}{HTML}{2CCB83}
+\definecolor{okd}{HTML}{159A5C}
+\definecolor{ko}{HTML}{FF6B5E}
+\definecolor{kod}{HTML}{C4392E}
+\definecolor{kobg}{HTML}{FFE3E0}
+\definecolor{koink}{HTML}{A1251D}
+% Dossiers : couleur, teinte claire, version foncée (texte)
+\definecolor{d1}{HTML}{6C9BFF}\definecolor{d1t}{HTML}{E3ECFF}\definecolor{d1f}{HTML}{2B56C2}
+\definecolor{d2}{HTML}{2ED3A6}\definecolor{d2t}{HTML}{D9F8EE}\definecolor{d2f}{HTML}{0F7F60}
+\definecolor{d3}{HTML}{FFA940}\definecolor{d3t}{HTML}{FFEBD1}\definecolor{d3f}{HTML}{A85A00}
+\definecolor{d4}{HTML}{B197FF}\definecolor{d4t}{HTML}{ECE5FF}\definecolor{d4f}{HTML}{6447C9}
+\definecolor{d5}{HTML}{FF85B0}\definecolor{d5t}{HTML}{FFE3ED}\definecolor{d5f}{HTML}{B8336A}
+\definecolor{d6}{HTML}{FFD23F}\definecolor{d6t}{HTML}{FFF4CC}\definecolor{d6f}{HTML}{8A6600}
+\definecolor{d7}{HTML}{FF6B5E}\definecolor{d7t}{HTML}{FFE3E0}\definecolor{d7f}{HTML}{A1251D}
+\definecolor{d8}{HTML}{3DD6C6}\definecolor{d8t}{HTML}{D9F7F3}\definecolor{d8f}{HTML}{12796F}
+
+% Couleur « courante » (celle du dossier en cours)
+\colorlet{cD}{d1}\colorlet{cT}{d1t}\colorlet{cF}{d1f}\colorlet{cS}{d1!45!white}
+\newcommand{\setdossier}[1]{%
+  \colorlet{cD}{d#1}\colorlet{cT}{d#1t}\colorlet{cF}{d#1f}%
+  \ifnum#1=6 \colorlet{cS}{d6!85!white}\else\colorlet{cS}{d#1!42!white}\fi}
+
+% ---------------------------------------------------------------------
+%  Icônes du site (mêmes tracés SVG, grille 48 × 48)
+% ---------------------------------------------------------------------
+\makeatletter
+\def\ico@oeil{%
+  \filldraw[fill=white] svg {M3 24c5-9 12-14 21-14s16 5 21 14c-5 9-12 14-21 14S8 33 3 24z};
+  \filldraw[fill=icoB] (24,24) circle (8.5);
+  \fill[ink] (24,24) circle (3.6);}
+\def\ico@hook{%
+  \filldraw[fill=white, rounded corners=3.5*\ico@s pt] (4,20) rectangle (32,41);
+  \draw svg {M5.5 22.5L18 32l12.5-9.5};
+  \draw svg {M38 3v9};
+  \draw[line width=4.2*\ico@s pt] svg {M38 12v15a6.5 6.5 0 0 1-9 6};
+  \filldraw[fill=icoB] (38,5) circle (2.8);}
+\def\ico@key{%
+  \draw[line width=4.2*\ico@s pt] svg {M22 22l19 19M33.5 33.5l5.5-5.5M38.5 38.5l4.5-4.5};
+  \filldraw[fill=icoB] (15.5,15.5) circle (10);
+  \filldraw[fill=white] (13,13) circle (3);}
+\def\ico@wheel{%
+  \filldraw[fill=white] (24,24) circle (19.5);
+  \draw svg {M24 4.5v8M24 35.5v8M4.5 24h8M35.5 24h8M10.2 10.2l5.7 5.7M32.1 32.1l5.7 5.7M37.8 10.2l-5.7 5.7M15.9 32.1l-5.7 5.7};
+  \filldraw[fill=icoB] (24,24) circle (10.5);
+  \fill[ink] (24,24) circle (2.6);}
+\def\ico@wifi{%
+  \draw[line width=4.2*\ico@s pt] svg {M5 19a27 27 0 0 1 38 0M12 26.5a17 17 0 0 1 24 0M18.5 33.5a8 8 0 0 1 11 0};
+  \filldraw[fill=icoB] (24,40) circle (3.2);}
+\def\ico@shield{%
+  \filldraw[fill=icoB] svg {M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z};
+  \draw[line width=4.2*\ico@s pt] svg {M16.5 23.5l5.5 5.5 10-11};}
+\def\ico@phone{%
+  \filldraw[fill=white, rounded corners=5*\ico@s pt] (13,4) rectangle (35,44);
+  \fill[icoB, rounded corners=2*\ico@s pt] (17,10) rectangle (31,33);
+  \draw svg {M21.5 38.5h5};}
+\def\ico@laptop{%
+  \filldraw[fill=white, rounded corners=3*\ico@s pt] (9,8) rectangle (39,30);
+  \fill[icoB, rounded corners=1.5*\ico@s pt] (13,12) rectangle (35,26);
+  \filldraw[fill=white] svg {M4 34h40l-3 6H7z};}
+\def\ico@server{%
+  \foreach \y in {4,18,32} {\filldraw[fill=white, rounded corners=3*\ico@s pt] (8,\y) rectangle (40,\y+12);
+    \fill[icoB] (14.5,\y+6) circle (2.2); \draw (26,\y+6) -- (34,\y+6);}}
+\def\ico@lock{%
+  \draw[line width=4.2*\ico@s pt] svg {M15 21v-6a9 9 0 0 1 18 0v6};
+  \filldraw[fill=icoB, rounded corners=5*\ico@s pt] (8.5,21) rectangle (39.5,43);
+  \fill[ink] (24,30) circle (3);
+  \draw[line width=4.2*\ico@s pt] (24,31) -- (24,36);}
+\def\ico@mail{%
+  \filldraw[fill=white, rounded corners=4*\ico@s pt] (5,10) rectangle (43,38);
+  \draw svg {M6.5 13L24 27l17.5-14};}
+\def\ico@chain{%
+  \draw[line width=4.2*\ico@s pt] svg {M21 29.5a9 9 0 0 1-12.5-12.8l5.5-5.5a9 9 0 0 1 12.7 0M27 18.5a9 9 0 0 1 12.5 12.8l-5.5 5.5a9 9 0 0 1-12.7 0};
+  \draw[line width=4.2*\ico@s pt] svg {M18.5 29.5l11-11};}
+\def\ico@bank{%
+  \filldraw[fill=icoB] svg {M4 18L24 5l20 13z};
+  \filldraw[fill=white] svg {M9 18h6v17H9zM21 18h6v17h-6zM33 18h6v17h-6z};
+  \draw[line width=4.2*\ico@s pt] (4,41) -- (44,41);}
+\def\ico@cloud{%
+  \filldraw[fill=white, shift={(-12,0)}] svg {M14 42h46a10 10 0 0 0 1.6-19.9A14 14 0 0 0 34.6 16a11.5 11.5 0 0 0-20.8 5.6A10.3 10.3 0 0 0 14 42z};}
+\def\ico@envok{%
+  \filldraw[fill=white, rounded corners=4*\ico@s pt] (4,11) rectangle (44,39);
+  \draw svg {M5.5 14L24 28l18.5-14};
+  \filldraw[fill=icoB] (24,29) circle (8);
+  \draw svg {M21 26.5v-2a3 3 0 0 1 6 0v2M20 26.5h8v6h-8z};}
+\def\ico@envopen{%
+  \filldraw[fill=icoB] svg {M4 21L24 5l20 16};
+  \filldraw[fill=white] svg {M10 24V12h28v12};
+  \draw svg {M15 17h18M15 22h12};
+  \filldraw[fill=white] svg {M4 21v19a3 3 0 0 0 3 3h34a3 3 0 0 0 3-3V21L24 34z};}
+\def\ico@iris{%
+  \draw (24,10) -- (24,5.5);
+  \filldraw[fill=gold] (24,4.8) circle (2.7);
+  \filldraw[fill=gold, rounded corners=3*\ico@s pt] (2.5,21.5) rectangle (8.5,31.5);
+  \filldraw[fill=gold, rounded corners=3*\ico@s pt] (39.5,21.5) rectangle (45.5,31.5);
+  \filldraw[fill=argos] (24,26.5) circle (16.5);
+  \filldraw[fill=white] (24,24.5) ellipse (10 and 9);
+  \fill[ink] (25,25) circle (4.7);
+  \fill[white] (26.8,23.2) circle (1.6);
+  \draw svg {M19.5 37.5q4.5 2.8 9 0};}
+\def\ico@bulb{%
+  \filldraw[fill=icoB] svg {M24 5a13 13 0 0 0-7.5 23.6c1.5 1.1 2.5 2.8 2.5 4.9h10c0-2.1 1-3.8 2.5-4.9A13 13 0 0 0 24 5z};
+  \draw[line width=4.2*\ico@s pt] svg {M19.5 38.5h9M21.5 43h5};}
+\def\ico@star{%
+  \filldraw[fill=icoB] svg {M24 3.5l6.3 12.8 14.1 2-10.2 10 2.4 14L24 35.7l-12.6 6.6 2.4-14-10.2-10 14.1-2z};}
+\def\ico@check{\draw[line width=4.6*\ico@s pt] svg {M9 25l10 10 20-22};}
+\def\ico@cross{\draw[line width=4.6*\ico@s pt] svg {M12 12l24 24M36 12L12 36};}
+\def\ico@warn{\draw[line width=4.2*\ico@s pt] svg {M24 5L44 41H4zM24 19v11M24 35v1};}
+
+% \pic{ico={nom}{taille}{couleur de remplissage}} : icône centrée sur le point
+\tikzset{pics/ico/.style n args={3}{code={%
+  \pgfmathsetmacro\ico@s{#2/48}%
+  \colorlet{icoB}{#3}%
+  \begin{scope}[x=1pt, y=1pt, scale=\ico@s, yscale=-1, shift={(-24,-24)},
+      line width=2.5*\ico@s pt, draw=ink, line cap=round, line join=round]
+    \csname ico@#1\endcsname
+  \end{scope}}}}
+% \ico{nom}{taille}{couleur} : la même icône, dans le texte
+\newcommand{\ico}[3]{\tikz[baseline={(0,-0.32*#2)}]{\useasboundingbox (-#2/2,-#2/2) rectangle (#2/2,#2/2);\pic{ico={#1}{#2}{#3}};}}
+\makeatother
+
+% Petits symboles absents des polices
+\newcommand{\fl}{\unskip\hspace{0.28em}\tikz[baseline=-0.6ex]\draw[-{Stealth[length=2.6pt,width=3pt]}, line width=0.6pt, cF] (0,0) -- (1.05em,0);\hspace{0.28em}\ignorespaces}
+\newcommand{\flb}{\unskip\hspace{0.28em}\tikz[baseline=-0.6ex]\draw[-{Stealth[length=2.6pt,width=3pt]}, line width=0.6pt, ink] (0,0) -- (0.9em,0);\hspace{0.28em}\ignorespaces}
+\newcommand{\oui}{\ico{check}{1.05em}{white}}
+\newcommand{\ok}{\textcolor{okd}{\tikz[baseline=-0.1ex]\draw[okd, line width=0.95pt, line cap=round, line join=round] (0,0.32em) -- (0.25em,0.07em) -- (0.68em,0.6em);}}
+\newcommand{\ko}{\tikz[baseline=-0.1ex]\draw[kod, line width=0.95pt, line cap=round] (0,0.05em) -- (0.52em,0.57em) (0,0.57em) -- (0.52em,0.05em);}
+\newcommand{\nonegal}{\ooalign{\hfil/\hfil\cr=}}
+\newcommand{\env}{\ensuremath{\approx}}
+\newcommand{\sexp}[1]{\textsuperscript{#1}}
+\newcommand{\caseacocher}{\tikz[baseline=-0.15ex]\draw[ink, line width=0.6pt, rounded corners=0.8pt] (0,0) rectangle (0.78em,0.78em);}
+
+% ---------------------------------------------------------------------
+%  Mots clés : surlignés (version complète) ou à compléter
+% ---------------------------------------------------------------------
+\newdimen\trouL
+\newcommand{\motcle}[1]{\begingroup\setbox0\hbox{\bfseries #1}\trouL=\wd0
+  \tikz[baseline=0pt]{\fill[cS, rounded corners=0.6pt] (-0.7pt,-0.42ex) rectangle (\trouL+0.7pt,0.66ex);
+    \node[anchor=base west, inner sep=0pt, outer sep=0pt] at (0,0) {\box0};}\endgroup}
+\newcommand{\trou}[1]{%
+  \ifacompleter
+    \begingroup\setbox0\hbox{\bfseries #1}%
+    \trouL=\dimexpr\wd0*4/3+0.8em\relax
+    \ifdim\trouL<3.2em \trouL=3.2em\fi
+    \tikz[baseline=0pt]{\useasboundingbox (0,-0.5ex) rectangle (\trouL,1.5ex);
+      \draw[soft!60, line width=0.5pt, line cap=round] (0.08em,-0.45ex) -- (\trouL-0.08em,-0.45ex);}%
+    \endgroup
+  \else\motcle{#1}\fi}
+
+% ---------------------------------------------------------------------
+%  Cartes « dossier » (cartes blanches à bord coloré, comme sur le site)
+% ---------------------------------------------------------------------
+\newcommand{\entete}[3]{% #1 surtitre, #2 titre, #3 icône
+  \begin{tikzpicture}[baseline=(t.base)]
+    \fill[cD] (0,-0.25mm) circle (3.9mm);
+    \draw[ink, line width=0.8pt] (0,0) circle (3.9mm);
+    \pic at (0,0) {ico={#3}{5.6mm}{white}};
+    \node[anchor=south west, inner sep=0pt, font=\fkicker\fs{5.9}{6}, text=cF] (k) at (5.4mm,0.9mm) {#1};
+    \node[anchor=north west, inner sep=0pt, font=\fdisplay\fs{12.2}{12.5}, text=ink] (t) at (5.3mm,0.25mm) {#2};
+  \end{tikzpicture}}
+
+% \begin{carte}{couleur 1-7}{surtitre}{titre}{icône}
+\newtcolorbox{carte}[4]{%
+  enhanced, code={\setdossier{#1}},
+  colback=white, colframe=cD, boxrule=0.75pt, arc=2.8mm,
+  left=2.3mm, right=2.3mm, top=1.3mm, bottom=1.6mm, boxsep=0pt,
+  before skip=0pt, after skip=3.3mm,
+  colbacktitle=cT, coltitle=ink, titlerule=0pt,
+  toptitle=1.5mm, bottomtitle=1.3mm, lefttitle=1.9mm,
+  title={\entete{#2}{#3}{#4}},
+  before upper={\RaggedRight},
+  shadow={0mm}{-1.05mm}{0mm}{cD}}
+% \begin{dossier}{numéro}{mot clé}{titre}{icône}
+\newenvironment{dossier}[4]{\begin{carte}{#1}{DOSSIER #1 · \MakeUppercase{#2}}{#3}{#4}}{\end{carte}}
+
+% Définition : terme (police des titres du site) + explication
+\newcommand{\defi}[2]{%
+  \par\vspace{0.95mm}%
+  {\tikz[baseline=-0.62ex]\fill[cD, rounded corners=0.5pt] (0,-1.05pt) rectangle (2.1pt,1.05pt);}\hspace{0.32em}%
+  {\fdisplay\fs{9.4}{10}\color{cF}#1}\hspace{0.45em}#2\par}
+
+% Encadré « bon réflexe » (petite bulle blanche, comme les bulles d'Iris)
+\newcommand{\reflexe}[1]{%
+  \par\vspace{1.2mm}%
+  \begin{tcolorbox}[enhanced, colback=cT, frame hidden, arc=2mm, boxsep=0pt,
+      left=1.6mm, right=1.6mm, top=1mm, bottom=1mm, before skip=0pt, after skip=0pt, before upper={\RaggedRight}]
+    \ico{shield}{1.25em}{ok}\hspace{0.35em}{\fdisplay\fs{8.9}{9}\color{okd}Bon réflexe}\hspace{0.45em}#1
+  \end{tcolorbox}}
+
+% Petite étiquette (comme les « chips » du site)
+\newcommand{\chip}[1]{\tikz[baseline=(c.base)]\node[draw=cD, line width=0.6pt, fill=white, rounded corners=1.6mm,
+  inner xsep=1.15mm, inner ysep=0.55mm, font=\small] (c) {#1};}
+\newcommand{\chips}[1]{{\setlength{\baselineskip}{12.6pt}#1\par}}
+\newcommand{\sep}{\hspace{0.9mm plus 1.5mm}}
+
+% Lignes d'écriture (carnet de notes) : \lignes{nombre}
+\newcommand{\lignes}[1]{\par\begin{tikzpicture}\foreach \i in {1,...,#1} \draw[mute, line width=0.5pt, dash pattern=on 0.5pt off 1.7pt, line cap=round] (0,-\i*6.3mm) -- (\linewidth,-\i*6.3mm);\useasboundingbox (0,0) rectangle (\linewidth,-#1*6.3mm-0.8mm);\end{tikzpicture}\par}
+
+% Note discrète
+\newcommand{\note}[1]{\par\vspace{0.8mm}{\small\color{soft}#1}\par}
+
+% Sous-titre interne
+\newcommand{\soustitre}[1]{\par\vspace{1.3mm}{\fdisplay\fs{9.4}{10}\color{cF}#1}\par\vspace{0.5mm}}
+
+% Pastille numérotée d'un dossier (tableau des failles)
+\newcommand{\pastille}[1]{\tikz[baseline=-0.62ex]{\fill[d#1] (0,0) circle (1.55mm); \draw[ink, line width=0.5pt] (0,0) circle (1.55mm); \node[font=\fdisplay\fs{6.4}{6.4}, inner sep=0pt] at (0,0) {#1};}}
+% Étape numérotée (encadré « Si vous êtes victime »)
+\newcommand{\etape}[2]{\par\vspace{0.8mm}\hangindent=5.6mm\hangafter=1
+  \makebox[5.6mm][l]{\tikz[baseline=-0.72ex]{\fill[ko] (0,0) circle (2.05mm);\node[text=white, font=\fdisplay\fs{8.4}{9}, inner sep=0pt] at (0,0) {#1};}}#2\par}
+% Domaine surligné dans une adresse
+\newcommand{\dom}[1]{{\setlength{\fboxsep}{0.7pt}\colorbox{gold}{#1}}}
+
+% Bulle d'Iris (comme les bulles du site)
+\newcommand{\bulleiris}[1]{%
+  \begin{tcolorbox}[enhanced, colback=white, colframe=argos, boxrule=0.75pt, arc=3mm, boxsep=0pt,
+      left=13.5mm, right=2.6mm, top=1.9mm, bottom=1.9mm, before skip=0pt, after skip=3.3mm,
+      shadow={0mm}{-1.05mm}{0mm}{argos}, before upper={\RaggedRight},
+      overlay={\pic at ([xshift=7mm]frame.west) {ico={iris}{9.6mm}{white}};}]
+    #1
+  \end{tcolorbox}}
+% Trois étoiles à colorier pour un dossier
+\newcommand{\etoiles}[1]{\pastille{#1}\hspace{0.6mm}\ico{star}{0.95em}{white}\hspace{0.1mm}\ico{star}{0.95em}{white}\hspace{0.1mm}\ico{star}{0.95em}{white}}
+% Parade du tableau du dossier 6 : texte (corrigé) ou deux lignes à remplir (version élève)
+\newcommand{\parade}[1]{\ifacompleter\leavevmode\remplir\par\vspace{1.5mm}\leavevmode\remplir\else#1\fi}
+% Ligne pointillée à remplir sur la fin de la ligne
+\newcommand{\remplir}{\leavevmode\leaders\hbox to 2.2pt{\hss\textcolor{mute}{.}\hss}\hfill\null}
+
+% Colonne de mise en page (alignée en haut, texte en drapeau)
+\newenvironment{colonne}{\begin{minipage}[t]{93.5mm}\vspace{0pt}\RaggedRight}{\end{minipage}}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}[1]{>{\Centering\arraybackslash}p{#1}}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+% =====================================================================
+\begin{document}
+% =====================================================================
+
+% ---------------------------------------------------------------------
+%  EN-TÊTE (page 1)
+% ---------------------------------------------------------------------
+\noindent\begin{tikzpicture}
+  \fill[night, rounded corners=4mm] (0,0) rectangle (\textwidth,25mm);
+  % Logo du site : OPÉRATION / COLLECTEUR (bloc doré incliné, ombre turquoise)
+  \node[anchor=north west, inner sep=0pt, text=white, font=\fdisplay\fs{16}{16}] at (5.5mm,20.3mm) {OPÉRATION};
+  \begin{scope}[shift={(5mm,8.6mm)}, rotate=-3]
+    \node[anchor=west, fill=argos, rounded corners=1.1mm, inner xsep=1.7mm, inner ysep=1.15mm,
+      text=argos, font=\fdisplay\fs{21}{21}] at (0.75mm,-0.75mm) {COLLECTEUR};
+    \node[anchor=west, fill=gold, rounded corners=1.1mm, inner xsep=1.7mm, inner ysep=1.15mm,
+      text=ink, font=\fdisplay\fs{21}{21}] at (0,0) {COLLECTEUR};
+  \end{scope}
+  % Titre
+  \node[anchor=north west, inner sep=0pt, text=mute, font=\fkicker\fs{6.3}{7}] at (62mm,20.6mm) {CELLULE ARGOS · SUPPORT DE COURS};
+  \node[anchor=north west, inner sep=0pt, text=white, font=\fdisplay\fs{19.5}{20}] at (61.6mm,17.2mm) {Le mémo de l’analyste};
+  \node[anchor=north west, inner sep=0pt, text width=60mm, text=mute, font=\fs{7.4}{9}, align=left] at (62mm,9.3mm)
+    {\ifacompleter Toutes les notions de l’enquête. Complétez les mots clés au fil des dossiers.\else Toutes les notions de l’enquête, sur une seule feuille, pour réviser et garder une trace.\fi};
+  % Iris et sa bulle
+  \node[anchor=east, fill=white, rounded corners=2.4mm, inner xsep=2.2mm, inner ysep=1.6mm, text width=38mm,
+    font=\fs{7.2}{8.6}, text=ink, align=left] (b) at ([xshift=-19.5mm]\textwidth,12.5mm)
+    {\ifacompleter Le jeu se passe sur le site. Ici, vous notez l’essentiel : à la fin, tout tient sur cette feuille !\else Le jeu se passe sur le site. Ici, on garde l’essentiel : relisez-le avant chaque dossier !\fi};
+  \fill[white] ([yshift=1.6mm]b.east) -- ++(2.6mm,-1.6mm) -- ++(-2.6mm,-1.6mm) -- cycle;
+  \pic at ([xshift=-9.6mm]\textwidth,12.6mm) {ico={iris}{15mm}{white}};
+\end{tikzpicture}
+
+\vspace{2.2mm}
+% Identité de l'élève
+\noindent{\fs{7.8}{9}\color{soft}%
+Prénom et nom\hspace{1mm}\tikz[baseline=-0.5ex]\draw[soft, line width=0.45pt] (0,-0.4ex) -- (62mm,-0.4ex);%
+\hfill Classe\hspace{1mm}\tikz[baseline=-0.5ex]\draw[soft, line width=0.45pt] (0,-0.4ex) -- (22mm,-0.4ex);%
+\hfill Date\hspace{1mm}\tikz[baseline=-0.5ex]\draw[soft, line width=0.45pt] (0,-0.4ex) -- (26mm,-0.4ex);}
+
+\vspace{2.6mm}
+% ---------------------------------------------------------------------
+%  LE FIL ROUGE : une chaîne de six maillons
+% ---------------------------------------------------------------------
+\noindent\begin{tcolorbox}[enhanced, colback=paper2, frame hidden, arc=2.8mm, boxsep=0pt,
+    left=2.6mm, right=2.6mm, top=1.8mm, bottom=1.8mm, before skip=0pt, after skip=3.3mm]
+\begin{minipage}[c]{58mm}\RaggedRight
+  {\fdisplay\fs{10.5}{11}L’affaire}\par\vspace{0.6mm}
+  {\fs{7.6}{9.2}Robin, trésorier du voyage de classe, a payé la facture de l’agence… qui n’a jamais reçu l’argent. Derrière, le Collecteur : pas de piratage spectaculaire, mais une chaîne de petites failles. Chaque dossier éclaire \textbf{un maillon} de l’affaire, et la parade qui l’aurait arrêtée.\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{124mm}
+\begin{tikzpicture}[x=1mm, y=1mm]
+  \foreach \i/\ic/\t/\m in {1/oeil/Profil public/OSINT, 2/hook/Faux mail/Phishing, 3/key/Mot de passe/Fuite,
+      4/wheel/Messages cachés/Chiffrement, 5/wifi/Faux Wi-Fi/Interception, 6/shield/Réagir/Réflexes} {
+    \pgfmathsetmacro\x{(\i-1)*21.6+9}
+    \ifnum\i<6
+      \begin{scope}[shift={(\x+10.8,0)}]
+        \draw[soft, line width=0.9pt, rounded corners=1.25mm] (-3.4,-1.25) rectangle (0.6,1.25);
+        \draw[soft, line width=0.9pt, rounded corners=1.25mm] (-0.6,-1.25) rectangle (3.4,1.25);
+      \end{scope}
+    \fi
+    \fill[d\i] (\x,-0.35) circle (4.7);
+    \draw[ink, line width=0.85pt] (\x,0) circle (4.7);
+    \pic at (\x,0) {ico={\ic}{6.7mm}{white}};
+    \fill[ink] (\x+3.6,3.6) circle (1.75);
+    \node[text=white, font=\fdisplay\fs{6.6}{6.6}, inner sep=0pt] at (\x+3.6,3.6) {\i};
+    \node[anchor=north, inner sep=0pt, font=\fdisplay\fs{8.6}{9}, text=ink] at (\x,-6.2) {\t};
+    \node[anchor=north, inner sep=0pt, font=\fkicker\fs{5.4}{6}, text=d\i f] at (\x,-9.6) {\MakeUppercase{\m}};
+  }
+\end{tikzpicture}
+\end{minipage}
+\end{tcolorbox}
+
+% ---------------------------------------------------------------------
+%  PAGE 1, COLONNE GAUCHE : dossiers 1 et 2
+% ---------------------------------------------------------------------
+\noindent\begin{colonne}
+\begin{dossier}{1}{OSINT}{Ce que l’on montre au monde}{oeil}
+\defi{Traces publiques (OSINT)}{Tout ce qui est \trou{public} (photos, légendes, lieux, dates, centres d’intérêt) peut être rassemblé et \trou{recoupé} par un inconnu. C’est l’\trou{OSINT}, le renseignement en sources ouvertes : aucune effraction, et c’est redoutable.}
+\defi{Empreinte numérique}{L’ensemble des \trou{traces} qu’on laisse sur soi en ligne : publications, commentaires, photos, comptes. Elle dure : ce qui est publié peut être copié, capturé, partagé.}
+\defi{Métadonnées d’une photo}{Informations cachées dans le fichier : \trou{date}, \trou{appareil}, parfois le \trou{lieu} (GPS) de la prise de vue. On peut les retirer avant de partager.}
+\note{\textbf{Ce qui intéresse un escroc :} le rôle de la personne (qui gère l’argent ?), le nom de l’animal, les dates, les pseudos, à qui l’on paie… Des détails anodins qui, mis bout à bout, désignent une cible et inspirent des mots de passe.}
+\reflexe{Compte en \trou{privé}, et une question avant de publier : « Qu’est-ce qu’un inconnu pourrait en faire ? »}
+\end{dossier}
+
+\begin{dossier}{2}{Phishing}{La boîte de réception piégée}{hook}
+\defi{Hameçonnage (phishing)}{Faux message (mail, SMS, réseau social) qui \trou{imite} un organisme de confiance pour vous faire saisir vos \trou{identifiants} ou votre carte sur une fausse page. Il joue sur l’\trou{urgence}, la peur ou la curiosité.}
+\defi{Arnaque}{Une demande d’\trou{argent} ou une promesse de \trou{gain} (cartes cadeau, faux remboursement, concours, « job facile »), sans forcément de fausse page.}
+\defi{Nom de domaine}{La partie de l’adresse qui désigne \trou{vraiment} le site. Il se lit juste avant le \trou{premier « / »} après \texttt{https://}, et ce sont les \trou{deux derniers} blocs du nom. Ce qui est à gauche se choisit librement… même par un escroc.}
+
+\par\vspace{1.4mm}
+{\centering
+\begin{tikzpicture}[every node/.style={inner xsep=0.9mm, inner ysep=0.8mm, outer sep=0pt, anchor=base west, font=\ttfamily\fs{7.6}{8}, rounded corners=0.9mm}]
+  \node[fill=paper2] (p) at (0,0) {https://};
+  \node[fill=paper2] (s) at ([xshift=1.4mm]p.base east) {moodle.};
+  \node[fill=gold] (d) at ([xshift=1.4mm]s.base east) {gymnase-montrive.ch};
+  \node[fill=paper2] (c) at ([xshift=1.4mm]d.base east) {/cours};
+  \begin{scope}[every node/.style={font=\fs{6.3}{7}, text=soft, inner sep=0pt, anchor=north}]
+    \foreach \n/\t in {p/protocole, s/sous-domaine, c/chemin}
+      \draw[soft, line width=0.5pt, decorate, decoration={brace, mirror, amplitude=1.2mm}] ([yshift=-0.5mm]\n.south west) -- ([yshift=-0.5mm]\n.south east) node[midway, below=1.6mm] {\t};
+    \draw[ink, line width=0.6pt, decorate, decoration={brace, mirror, amplitude=1.2mm}] ([yshift=-0.5mm]d.south west) -- ([yshift=-0.5mm]d.south east) node[midway, below=1.4mm, text=ink, font=\fdisplay\fs{8.4}{8.6}] {le domaine};
+  \end{scope}
+\end{tikzpicture}\par}
+
+\par\vspace{1.3mm}
+{\small
+\begin{tabular}{@{}l@{\hspace{1.2mm}}l@{}}
+\ko & \texttt{gymnase-montrive.ch.\dom{connexion-eleves.net}/login}\\[0.3mm]
+ & {\color{soft}Le vrai domaine est connexion-eleves.net : un piège.}\\[0.6mm]
+\ko & \texttt{\dom{gymnase-montrive.co}/login}\hspace{1mm}{\color{soft}.co \nonegal{} .ch : un autre site.}\\
+\end{tabular}\par}
+
+\defi{Vérifier un lien}{Avant de cliquer, \trou{survoler} le lien (ou appui long) pour voir sa vraie adresse. Mieux : taper \trou{soi-même} l’adresse du site, ou passer par l’appli officielle.}
+
+\soustitre{Six signaux d’alerte}
+\chips{\chip{Expéditeur douteux}\sep\chip{Lien vers un autre domaine}\sep\chip{Urgence, peur, curiosité}\sep\chip{On demande vos identifiants ou votre carte}\sep\chip{Offre trop belle}\sep\chip{On demande de l’argent, des cartes cadeau, un IBAN}}
+\note{Un message alarmant peut être vrai, un message soigné peut être faux : on juge l’\textbf{expéditeur}, le \textbf{lien réel} et la \textbf{demande}, pas le ton ni l’orthographe.}
+\end{dossier}
+\end{colonne}\hfill
+% ---------------------------------------------------------------------
+%  PAGE 1, COLONNE DROITE : dossier 3
+% ---------------------------------------------------------------------
+\begin{colonne}
+\begin{dossier}{3}{Fuite}{Le maillon le plus faible}{key}
+\defi{Hachage (empreinte)}{Une fonction comme SHA-256 transforme un mot de passe en \trou{empreinte}. C’est à \trou{sens unique} : impossible de revenir au mot de passe. Une seule lettre changée, et l’empreinte change du tout au tout. Un site sérieux ne garde que l’empreinte.}
+
+\par\vspace{0.9mm}
+{\small\ttfamily\hspace{2.5mm}chat\hspace{1.1em}\flb 31e06f7d89feb99a0e6c…\par
+\hspace{2.5mm}chats\hspace{0.45em}\flb e3c260f121aa83828564…\par}
+
+\defi{Attaque par dictionnaire}{Une empreinte ne se « déchiffre » pas : on calcule celle de milliers de \trou{candidats} probables (mots courants, prénoms, dates, nom du chat…) et on compare. Un mot de passe \trou{prévisible} tombe en quelques secondes.}
+\defi{Fuite de données}{Quand un site est piraté, ses comptes (adresses et empreintes) circulent. Un mot de passe \trou{réutilisé} ouvre alors tous vos autres comptes. D’où la règle : un mot de passe \trou{différent} par site.}
+\defi{Mot de passe solide}{\trou{Long}, unique et imprévisible : une \trou{phrase de passe} de plusieurs mots tirés au hasard bat un mot court « compliqué ». Un \trou{gestionnaire} de mots de passe les retient pour vous.}
+
+\par\vspace{1.4mm}
+{\small
+\renewcommand{\arraystretch}{1.28}%
+\setlength{\tabcolsep}{1.1mm}%
+\begin{tabularx}{\linewidth}{@{}Y>{\ttfamily}l>{\bfseries}r@{}}
+\rowcolor{cT}\textbf{Mot de passe} & \normalfont\textbf{Combinaisons} & Temps moyen* \\
+8 lettres minuscules & 26\sexp{8} \env{} 2·10\sexp{11} & 10 secondes \\
+8 signes variés (a-z, A-Z, 0-9, ?!…) & 92\sexp{8} \env{} 5·10\sexp{15} & 3 jours \\
+\rowcolor{cT!55}5 mots tirés au hasard\sexp{1} & 7776\sexp{5} \env{} 3·10\sexp{19} & 45 ans \\
+\rowcolor{cT!55}6 mots tirés au hasard & 7776\sexp{6} \env{} 2·10\sexp{23} & 350\,000 ans \\
+\end{tabularx}\par}
+\note{* Pour un attaquant qui teste 10 milliards d’empreintes par seconde après une fuite. Combinaisons = (nombre de signes possibles)\sexp{longueur} ; en moyenne, on trouve après la moitié des essais. \sexp{1} Mots tirés d’une liste de 7776. Attention : ce calcul suppose un choix au hasard. Un mot de passe prévisible tombe tout de suite, quelle que soit sa longueur.}
+
+\defi{Double authentification (2FA)}{Une \trou{deuxième preuve} en plus du mot de passe : un code sur le téléphone, une appli. Même volé, le mot de passe \trou{seul} ne suffit plus pour entrer.}
+\reflexe{Un mot de passe \trou{unique} par compte (dans un gestionnaire) et la 2FA activée, à commencer par la \trou{messagerie} : elle permet de réinitialiser tous les autres comptes.}
+\end{dossier}
+
+\begin{carte}{8}{CARNET}{Mes notes d’analyste}{bulb}
+{\small\color{soft}Une question, un exemple vu en classe, un mot à retenir : notez-le ici.}
+\lignes{\nblignes}
+\end{carte}
+\end{colonne}
+
+\vfill
+\noindent{\scriptsize\color{soft}Opération Collecteur · Le mémo de l’analyste\hfill\textbf{1/2} · la suite au verso \flb}
+
+\newpage
+% ---------------------------------------------------------------------
+%  EN-TÊTE (page 2)
+% ---------------------------------------------------------------------
+\noindent\begin{tikzpicture}
+  \fill[night, rounded corners=2.6mm] (0,0) rectangle (\textwidth,8.4mm);
+  \node[anchor=west, inner sep=0pt, text=white, font=\fdisplay\fs{10.5}{11}] at (4.5mm,4.2mm) {OPÉRATION};
+  \begin{scope}[shift={(23.4mm,4.1mm)}, rotate=-3]
+    \node[anchor=west, fill=argos, rounded corners=0.7mm, inner xsep=1mm, inner ysep=0.6mm, text=argos, font=\fdisplay\fs{11.5}{12}] at (0.45mm,-0.45mm) {COLLECTEUR};
+    \node[anchor=west, fill=gold, rounded corners=0.7mm, inner xsep=1mm, inner ysep=0.6mm, text=ink, font=\fdisplay\fs{11.5}{12}] at (0,0) {COLLECTEUR};
+  \end{scope}
+  \node[anchor=west, inner sep=0pt, text=mute, font=\fkicker\fs{6.3}{7}] at (54mm,4.2mm) {LE MÉMO DE L’ANALYSTE · SUITE};
+  \pic at ([xshift=-6.5mm]\textwidth,4.3mm) {ico={iris}{7.4mm}{white}};
+\end{tikzpicture}
+
+\vspace{3mm}
+% ---------------------------------------------------------------------
+%  PAGE 2, COLONNE GAUCHE : dossiers 4 et 5
+% ---------------------------------------------------------------------
+\noindent\begin{colonne}
+\begin{dossier}{4}{Chiffrement}{Encoder, chiffrer, hacher}{wheel}
+{\small
+\renewcommand{\arraystretch}{1.25}%
+\setlength{\tabcolsep}{1.05mm}%
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}L{12.5mm}YYY@{}}
+\rowcolor{cT} & \textbf{Encoder} & \textbf{Chiffrer} & \textbf{Hacher} \\
+Exemple & Base64 & César, Vigenère, HTTPS & SHA-256 \\
+Secret ? & aucun & \textbf{une clé} & aucun \\
+Retour ? & oui, pour tout le monde & oui, avec la clé & jamais : sens unique \\
+Sert à & écrire autrement & protéger un message & vérifier sans garder \\
+\end{tabularx}\par}
+
+\defi{Encodage (Base64)}{Changer d’écriture sans \trou{secret} : « Salut » devient \texttt{U2FsdXQ=}. Cela a l’air illisible, mais \trou{n’importe qui} peut le décoder : aucune protection.}
+\defi{Chiffre de César}{Chaque lettre est \trou{décalée} du même nombre de rangs. Il n’y a que \trou{25} décalages possibles : on les essaie tous, c’est la \trou{force brute}.}
+
+\par\vspace{1.2mm}
+{\centering
+\begin{tikzpicture}[x=3.02mm, y=1mm, every node/.style={inner sep=0pt, font=\ttfamily\fs{6.9}{7}}]
+  \fill[paper2, rounded corners=0.8mm] (-0.55,-1.9) rectangle (25.55,1.9);
+  \fill[cT, rounded corners=0.8mm] (-0.55,-6.1) rectangle (25.55,-2.3);
+  \foreach \k in {0,11,18,19,20} {\fill[gold, rounded corners=0.6mm] (\k-0.45,-5.9) rectangle (\k+0.45,1.7);}
+  \foreach \i in {0,...,25} {
+    \pgfmathtruncatemacro\a{\i+65}\pgfmathtruncatemacro\b{mod(\i+3,26)+65}
+    \node at (\i,0) {\char\a};
+    \node[text=cF] at (\i,-4.2) {\char\b};
+  }
+  \node[anchor=east, font=\fs{6.2}{7}, text=soft] at (-0.9,0) {clair};
+  \node[anchor=east, font=\fs{6.2}{7}, text=soft] at (-0.9,-4.2) {chiffré};
+\end{tikzpicture}\par}
+\par\vspace{0.4mm}
+{\small\color{soft}Décalage de 3 : A\fl D, B\fl E… \quad \textcolor{ink}{\texttt{SALUT}} \fl \textcolor{cF}{\texttt{VDOXW}}\par}
+
+\defi{Chiffre de Vigenère}{Un \trou{mot-clé} répété donne un décalage différent à chaque lettre. Avec la clé \texttt{CLE}, \texttt{BALLE} \fl \texttt{DLPNP} : les deux L deviennent P puis N. Plus solide que César ; sans la clé, on tente l’analyse des \trou{fréquences} (en français, le E est la lettre la plus fréquente).}
+\note{Les chiffrements modernes, comme celui d’HTTPS, utilisent des clés si longues qu’aucune force brute n’en vient à bout : toute la sécurité repose sur le \textbf{secret de la clé}.}
+\end{dossier}
+
+\begin{dossier}{5}{Interception}{Le piège du Wi-Fi public}{wifi}
+\par\vspace{0.8mm}
+{\centering
+\begin{tikzpicture}[x=1mm, y=1mm]
+  \foreach \x/\ic/\col/\t in {7.5/phone/d5/Votre téléphone, 25.5/wifi/ko/{Faux point d’accès\\\textcolor{koink}{\ttfamily\fs{5.3}{6.6}Gare\_Free\_WiFi}}, 43.5/laptop/ko/{Ordinateur du pirate\\\textcolor{koink}{voit et modifie}}, 61.5/cloud/white/Internet, 79.5/server/d5/Le site} {
+    \pic at (\x,0) {ico={\ic}{7.6mm}{\col}};
+    \node[anchor=north, inner sep=0pt, font=\fs{6.1}{6.8}, text=ink, align=center, text width=16mm] at (\x,-5) {\t};
+  }
+  \foreach \a/\b in {7.5/25.5, 25.5/43.5, 43.5/61.5, 61.5/79.5} {\draw[-{Stealth[length=1.8mm,width=1.6mm]}, soft, line width=0.75pt] (\a+5.3,0) -- (\b-5.3,0);}
+\end{tikzpicture}\par}
+
+\defi{Interception}{Tout ce que votre téléphone envoie passe par le \trou{point d’accès} Wi-Fi. Celui qui le contrôle peut \trou{voir}, voire \trou{modifier}, ce qui circule en clair : c’est l’attaque de l’intermédiaire.}
+\defi{Faux point d’accès}{Un Wi-Fi piège qui copie le \trou{nom} d’un réseau connu. Avec la connexion \trou{automatique}, le téléphone s’y relie tout seul.}
+\defi{HTTP et HTTPS}{En HTTP, tout voyage comme une carte postale : \trou{lisible} et \trou{modifiable} en route. En HTTPS, le contenu est \trou{chiffré}, et toute modification est détectée (intégrité). Seul le nom du site reste en général visible.}
+
+\par\vspace{1mm}
+{\small
+\begin{tabularx}{\linewidth}{@{}c@{\hspace{1.4mm}}Y@{\hspace{2mm}}c@{\hspace{1.4mm}}Y@{}}
+\ico{envopen}{2.05em}{ko} & \textbf{HTTP} : enveloppe ouverte. Le pirate lit tout… et peut même modifier ce qui passe. &
+\ico{envok}{2.05em}{ok} & \textbf{HTTPS} : enveloppe scellée. Le pirate ne voit que le nom du site. \\
+\end{tabularx}\par}
+
+\defi{Le cadenas}{Il protège le \trou{trajet}, pas la \trou{destination} : un faux site peut, lui aussi, afficher un cadenas. Vérifiez toujours le domaine.}
+\defi{Défense en profondeur}{Plusieurs parades, à des étapes \trou{différentes} de l’attaque : si l’une échoue, une autre prend le relais.}
+\note{\textbf{Vraies parades :} données mobiles, Wi-Fi automatique coupé, VPN de confiance, HTTPS et bon domaine, IBAN confirmé par téléphone au numéro habituel. \textbf{Fausses bonnes idées :} antivirus, mot de passe plus long, historique effacé, mode sombre.}
+\end{dossier}
+
+\bulleiris{{\fdisplay\fs{9.6}{10}Le mot d’Iris}\par\vspace{0.3mm}{\small La sécurité n’est pas une affaire de génie de l’informatique : quelques bons réflexes suffisent à casser la chaîne. Partagez-les autour de vous !}}
+\end{colonne}\hfill
+% ---------------------------------------------------------------------
+%  PAGE 2, COLONNE DROITE : dossier 6
+% ---------------------------------------------------------------------
+\begin{colonne}
+\begin{dossier}{6}{Réflexes}{Casser la chaîne}{shield}
+\defi{Chaîne de sécurité}{Une attaque est une \trou{chaîne} : chaque faille prépare la suivante. C’est le maillon le plus \trou{faible} qui compte… et il suffit d’en casser \trou{un seul} pour tout arrêter.}
+
+\soustitre{Six failles, six parades\ifacompleter{} (à compléter au dossier 6)\fi}
+{\small
+\renewcommand{\arraystretch}{1.22}%
+\setlength{\tabcolsep}{1mm}%
+\begin{tabularx}{\linewidth}{@{}c Y Y c@{}}
+\rowcolor{cT} & \textbf{La faille} & \textbf{La parade} & \scriptsize\textbf{Je le fais} \\
+\pastille{1} & Un profil public qui en dit trop (rôle, dates, habitudes) & \parade{Compte privé, rien de sensible en public} & \caseacocher \\
+\pastille{2} & Un clic sur le lien d’un mail piégé & \parade{Vérifier le domaine, taper soi-même l’adresse} & \caseacocher \\
+\pastille{3} & Le même mot de passe partout, facile à deviner & \parade{Un mot de passe long et unique par site, dans un gestionnaire} & \caseacocher \\
+\pastille{3} & Le mot de passe suffit pour entrer & \parade{Activer la double authentification} & \caseacocher \\
+\pastille{5} & Connexion automatique à un Wi-Fi public & \parade{Données mobiles, Wi-Fi automatique coupé} & \caseacocher \\
+\pastille{5} & Un paiement vers un nouvel IBAN, sans vérifier & \parade{Appeler le destinataire au numéro habituel} & \caseacocher \\
+\end{tabularx}\par}
+
+\defi{Mule financière}{Une personne qui prête son \trou{compte} bancaire pour faire \trou{transiter} de l’argent d’origine criminelle, contre une commission. C’est ce que cache souvent un « job facile ».}
+
+\soustitre{Signaux d’alerte d’un « job facile »}
+\chips{\chip{Gain facile}\sep\chip{Ni entretien ni contrat}\sep\chip{On demande votre IBAN ou votre carte}\sep\chip{L’argent doit « transiter »}\sep\chip{Secret exigé}\sep\chip{Urgence}}
+
+\soustitre{Ce que dit la loi (Code pénal suisse)}
+\begin{tabularx}{\linewidth}{@{}>{\fdisplay\fs{8.6}{9}\color{cF}}l@{\hspace{1.6mm}}Y@{}}
+Art. 305\textsuperscript{bis} & Faire circuler par son compte de l’argent d’origine criminelle peut constituer du \trou{blanchiment} d’argent, même si l’on \textbf{devait seulement s’en douter} : « je ne savais pas » ne suffit pas toujours.\\[0.8mm]
+Art. 143\textsuperscript{bis} & Entrer sans droit dans un compte protégé par un mot de passe peut être puni comme \trou{accès indu} à un système informatique.\\
+\end{tabularx}
+\reflexe{Un inconnu veut « emprunter » votre compte ? On \trou{refuse} et on en parle à un adulte.}
+\end{dossier}
+
+% ---------------------------------------------------------------------
+%  SI VOUS ÊTES VICTIME
+% ---------------------------------------------------------------------
+\begin{carte}{7}{EN CAS DE PROBLÈME}{Si vous êtes victime : agissez vite}{warn}
+\etape{1}{Prévenez votre \trou{banque} immédiatement : plus c’est tôt, plus on a de chances de bloquer l’argent.}
+\etape{2}{Changez vos \trou{mots de passe}, messagerie d’abord, et activez la double authentification.}
+\etape{3}{Portez \trou{plainte} à la police, avec les preuves : mails, captures d’écran, relevés.}
+\etape{4}{Signalez l’incident à l’\trou{OFCS}, l’Office fédéral de la cybersécurité.}
+\etape{5}{Parlez-en à un \trou{adulte} de confiance : parent, enseignant, proche.}
+\end{carte}
+
+\begin{carte}{8}{BILAN}{Mon bilan d’analyste}{star}
+{\small\color{soft}Coloriez les étoiles gagnées sur le site (3 par dossier).}\par\vspace{1mm}
+\etoiles{1}\hfill\etoiles{2}\hfill\etoiles{3}\hfill\etoiles{4}\hfill\etoiles{5}\hfill\etoiles{6}\par\vspace{1.4mm}
+{\small Total :\hspace{0.5mm}\makebox[9mm]{\remplir}\,/\,18\hspace{4mm}Mon rang :\hspace{0.5mm}\remplir}\par\vspace{1.3mm}
+{\small Notions signalées « à revoir » :\hspace{0.5mm}\remplir}\par\vspace{2.2mm}
+{\small\remplir}\par
+\end{carte}
+\end{colonne}
+
+\vfill
+\noindent{\scriptsize\color{soft}Opération Collecteur · Cellule ARGOS. L’enquête et ses personnages sont fictifs ; les notions et les réflexes, eux, sont bien réels.\hfill\textbf{2/2}}
+
+\end{document}

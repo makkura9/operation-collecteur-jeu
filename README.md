@@ -96,6 +96,34 @@ puis ouvrir <http://localhost:8000>.
   écrites en clair : seules leurs **empreintes de contrôle** le sont. Pour les recalculer après
   une modification : `node outils/empreintes.mjs`.
 
+## Support de cours (à imprimer)
+
+Le jeu reste sur le site ; le **mémo de l’analyste** est la trace écrite. Il résume les
+20 notions de la séquence sur **une feuille A4 recto-verso**, aux couleurs du site (mêmes
+polices, couleurs des dossiers, Iris).
+
+| Fichier | Pour qui |
+| --- | --- |
+| [`cours/synthese-a-completer.pdf`](cours/synthese-a-completer.pdf) | **Élèves** : 63 mots clés à compléter au fil des dossiers |
+| [`cours/synthese.pdf`](cours/synthese.pdf) | Corrigé, élèves absents, révisions avant l’évaluation |
+
+Contenu : l’affaire et la chaîne des six maillons ; une carte par dossier (définitions, schémas,
+bon réflexe) ; le tableau des failles et parades (avec une case « Je le fais ») ; ce que dit la
+loi (art. 305<sup>bis</sup> et 143<sup>bis</sup> CP) ; que faire si l’on est victime ; un carnet de
+notes et un bilan (étoiles du site, rang, notions signalées « à revoir »).
+
+Le document ne donne aucun code de sortie et ne raconte pas la fin de l’enquête. Dans la version
+élève, la colonne « parade » du tableau est à compléter : la feuille ne donne donc pas les
+réponses de l’activité « Failles et parades » du dossier 6. On peut la distribuer dès la première
+séance. Elle s’imprime aussi en noir et blanc.
+
+**Modifier le texte** : tout est dans `cours/synthese.tex` (LuaLaTeX). Un mot écrit
+`\trou{…}` est surligné dans le corrigé et remplacé par une ligne dans la version élève. Après
+modification, `cours/compiler.sh` régénère les deux PDF ; vérifiez qu’ils tiennent toujours sur
+deux pages. Paquets Debian/Ubuntu nécessaires : `texlive-luatex`, `texlive-latex-extra`,
+`texlive-pictures`, `texlive-lang-french`. Sur Overleaf, choisissez le compilateur LuaLaTeX et
+importez le dossier `cours/` (avec `polices/`).
+
 ## Organisation des fichiers
 
 ```
@@ -117,6 +145,7 @@ data/                 CONTENU pédagogique (JSON) — repris tel quel de la 1re 
 assets/fonts|img|audio  polices, illustrations et briefings (hébergés avec le site)
 vendor/qrcode.js      générateur de QR code (hors ligne)
 outils/empreintes.mjs recalcule les empreintes de contrôle
+cours/                support de cours LaTeX (source, PDF, polices du site en TTF)
 ```
 
 Le site est en HTML, CSS et JavaScript simples : **pas d’installation, pas d’étape de
@@ -125,7 +154,8 @@ compilation, aucune ressource chargée depuis un service externe.**
 ## Crédits
 
 - Polices : Bricolage Grotesque, Lexend et DM Mono, sous licence SIL Open Font License 1.1
-  (textes dans `assets/fonts/`).
+  (textes dans `assets/fonts/` ; versions TTF statiques pour LaTeX dans `cours/polices/`,
+  générées par `cours/polices/generer-polices.py`).
 - QR code : [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) de Kazuhiko
   Arase, licence MIT.
 - Empreintes SHA-256 : implémentation JavaScript intégrée (aucune dépendance).

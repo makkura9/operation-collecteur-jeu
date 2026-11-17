@@ -1,0 +1,4 @@
+# Fichiers intermédiaires de LaTeX
+cours/*.aux
+cours/*.log
+cours/*.out
