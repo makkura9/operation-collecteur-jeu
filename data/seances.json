@@ -1,0 +1,322 @@
+{
+  "_images": "Images facultatives : tant qu'un fichier manque dans assets/img/, il n'est simplement pas affiché. Le portrait du Collecteur n'apparaît qu'à partir du dossier 5 : il montre son symbole, que les élèves doivent découvrir eux-mêmes au dossier 4.",
+  "cadrage": "Dossier d'entraînement : une affaire simulée, datée du printemps 2027.",
+  "banniere_qg": "qg/banniere-qg.jpg",
+  "portraits": {
+    "keller": {
+      "image": "personnages/keller.jpg",
+      "alt": "La Commandante Keller, la cinquantaine, posée et complice, dans la salle de contrôle de la Cellule ARGOS.",
+      "legende": "Commandante Keller, directrice de la Cellule ARGOS"
+    },
+    "favre": {
+      "image": "personnages/favre.jpg",
+      "alt": "M. Favre, maître de classe, quarante-cinq ans, lunettes et gilet, dans une salle de classe.",
+      "legende": "M. Favre, maître de classe de la 2M7 : c'est lui qui a alerté la Cellule ARGOS"
+    },
+    "collecteur": {
+      "image": "personnages/collecteur.jpg",
+      "alt": "Le Collecteur : une silhouette à capuche, de dos, devant des écrans, une tirelire posée sur le bureau.",
+      "legende": "Le Collecteur : identité inconnue"
+    }
+  },
+  "seances": [
+    {
+      "numero": 1,
+      "titre": "Ce que Robin montre au monde",
+      "accroche": "Que peut apprendre un inconnu sur Robin, rien qu'en regardant ce qu'il publie ?",
+      "bandeau": "seances/entete-1.jpg",
+      "audio": "briefing-1.mp3",
+      "portraits": [
+        "keller",
+        "favre"
+      ],
+      "briefing": [
+        "Analystes de la Cellule ARGOS, merci d'être là. Nous avons un problème, et il est urgent.",
+        "La classe 2M7 du Gymnase de Montrive devait partir à Barcelone le 5 avril. Mais l'agence de voyage affirme n'avoir jamais reçu le paiement de quatorze mille trois cents francs. Le trésorier de la classe, Robin Dupont, jure l'avoir effectué. L'argent est parti… mais où ? Et comment ?",
+        "Précision importante : ceci est un dossier d'entraînement. L'affaire est simulée et datée du printemps 2027. Les méthodes, elles, sont bien réelles.",
+        "Votre première mission : penser comme l'escroc. Que peut apprendre un inconnu sur Robin, rien qu'en regardant ce qu'il publie ? Explorez les profils, puis remplissez votre fiche cible, champ par champ. Même le détail le plus anodin peut compter.",
+        "Remontez la piste, faille après faille, avant que l'argent ne disparaisse pour de bon. Bonne enquête, analystes."
+      ],
+      "mission": [
+        "Explorez les profils de Robin, de Léa et de la classe sur Partello.",
+        "Remplissez votre fiche cible (10 champs) : pour chaque information, notez où vous l'avez trouvée.",
+        "Bonus pour les plus rapides : retrouvez l'ancien pseudo de jeu de Robin.",
+        "Règle de la Cellule : vous enquêtez ici sur des profils fictifs. N'appliquez jamais ces méthodes à de vraies personnes."
+      ],
+      "pieces": [
+        {
+          "titre": "Partello",
+          "texte": "Les profils de Robin, de Léa et de la classe 2M7.",
+          "url": "partello/",
+          "dispo": true
+        }
+      ],
+      "sortie": {
+        "consigne": "Le code de sortie est le nom de l'agence de voyage."
+      }
+    },
+    {
+      "numero": 2,
+      "titre": "La boîte de Robin",
+      "accroche": "Vingt-cinq messages, des vrais et des pièges : lequel a coûté cher à Robin ?",
+      "bandeau": "seances/entete-2.jpg",
+      "audio": "briefing-2.mp3",
+      "portraits": [
+        "keller"
+      ],
+      "briefing": [
+        "Analystes, merci à vous : votre fiche cible nous a montré tout ce que le Collecteur pouvait savoir sur Robin. Reste à comprendre comment il s'en est servi pour l'approcher.",
+        "Nous avons obtenu l'accès à la messagerie de Robin : vingt-cinq messages dans sa boîte de réception. Certains sont authentiques, d'autres sont des pièges. Attention : l'un d'eux a l'air suspect, et pourtant il est vrai.",
+        "Votre mission : classer chaque message, légitime, phishing ou arnaque, et justifier votre choix par un indice précis. Puis consultez l'historique de navigation de Robin : il a cliqué sur un lien, le 17 février à vingt et une heures six. Retrouvez le message coupable, et le nom de domaine du piège.",
+        "Robin prétend avoir tapé un faux mot de passe. À vous de voir si cela suffit… Bon courage, analystes."
+      ],
+      "mission": [
+        "Ouvrez la messagerie de Robin et lisez les vingt-cinq messages de sa boîte de réception.",
+        "Survolez les liens avant de cliquer : l'adresse réelle s'affiche en bas de la fenêtre.",
+        "Dans la grille de classement, rangez chaque message (légitime, phishing ou arnaque) et choisissez l'indice qui justifie votre choix.",
+        "Consultez l'historique de navigation de Robin et retrouvez le clic du 17 février à 21 h 06."
+      ],
+      "pieces": [
+        {
+          "titre": "MontriveMail",
+          "texte": "La boîte de réception de Robin (25 messages).",
+          "url": "montrivemail/",
+          "dispo": true
+        },
+        {
+          "titre": "Grille de classement",
+          "texte": "Classez chaque message et justifiez votre choix.",
+          "url": "montrivemail/classement.html",
+          "dispo": true
+        },
+        {
+          "titre": "Historique de navigation",
+          "texte": "Les pages visitées par Robin dans la soirée du 17 février.",
+          "url": "montrivemail/historique.html",
+          "dispo": true
+        },
+        {
+          "titre": "Site de l'agence",
+          "texte": "Le vrai site de l'agence de voyage, pour comparer avec ses copies.",
+          "url": "horizons/",
+          "dispo": true
+        }
+      ],
+      "sortie": {
+        "consigne": "Le code de sortie est le nom de domaine frauduleux sur lequel Robin a cliqué (l'adresse du site, sans « https:// »)."
+      }
+    },
+    {
+      "numero": 3,
+      "titre": "Le maillon le plus faible",
+      "accroche": "Robin a tapé un faux mot de passe. Alors comment le Collecteur est-il entré ?",
+      "bandeau": "seances/entete-3.jpg",
+      "audio": "briefing-3.mp3",
+      "portraits": [
+        "keller"
+      ],
+      "briefing": [
+        "Analystes, un détail nous trouble. La police a saisi le journal du kit de phishing du Collecteur. Il montre que Robin a bien saisi un mot de passe sur la fausse page… mais un faux : azerty123. Robin disait vrai. Et pourtant, dans la nuit du 17 au 18 février, quelqu'un s'est connecté à sa messagerie. Comment le Collecteur est-il entré ?",
+        "Un indice : un ancien pseudo de jeu de Robin, RobinPxl. Et une fuite de données qui date de 2023.",
+        "Votre mission : comprendre comment un mot de passe est protégé, comment il se devine, et pourquoi la manière de le choisir compte plus que sa longueur apparente. Utilisez les outils du dossier, puis comparez par le calcul.",
+        "Le maillon le plus faible de la chaîne est peut-être plus ancien que vous ne le pensez."
+      ],
+      "mission": [
+        "Lisez le journal du kit de phishing : qu'a vraiment saisi Robin ?",
+        "Craquez la fuite de données avec le dictionnaire des mots de passe courants : combien de comptes tombent ?",
+        "Construisez un dictionnaire personnalisé à partir de votre fiche cible, puis recommencez.",
+        "Avec le calculateur, comparez le temps de recherche de plusieurs mots de passe.",
+        "Consultez le journal de connexion : que remarquez-vous ?",
+        "Rappel : ces outils ne servent qu'à cette enquête. Entrer sans droit dans le compte d'une autre personne est puni par la loi."
+      ],
+      "pieces": [
+        {
+          "titre": "Journal du kit de phishing",
+          "texte": "Ce que Robin a réellement saisi sur la fausse page.",
+          "url": "outils/journal-kit.html",
+          "dispo": true
+        },
+        {
+          "titre": "Fuite de données ArenaZone",
+          "texte": "Une liste de comptes, avec l'empreinte de chaque mot de passe.",
+          "url": "outils/fuite.html",
+          "dispo": true
+        },
+        {
+          "titre": "Outil de craquage",
+          "texte": "Testez des mots de passe contre la fuite.",
+          "url": "outils/craquage.html",
+          "dispo": true
+        },
+        {
+          "titre": "Dictionnaire personnalisé",
+          "texte": "Fabriquez une liste de mots de passe probables.",
+          "url": "outils/dictionnaire.html",
+          "dispo": true
+        },
+        {
+          "titre": "Calculateur de temps de recherche",
+          "texte": "Comparez la solidité de plusieurs mots de passe.",
+          "url": "outils/calculateur.html",
+          "dispo": true
+        },
+        {
+          "titre": "Journal de connexion",
+          "texte": "Les connexions à la messagerie et au cloud de Robin.",
+          "url": "montrivemail/journal-connexion.html",
+          "dispo": true
+        }
+      ],
+      "sortie": {
+        "consigne": "Le code de sortie est le mot de passe de Robin."
+      }
+    },
+    {
+      "numero": 4,
+      "titre": "Les brouillons du Collecteur",
+      "accroche": "Des messages que Robin n'a jamais écrits dorment dans son dossier Brouillons.",
+      "bandeau": "seances/entete-4.jpg",
+      "audio": "briefing-4.mp3",
+      "portraits": [
+        "keller"
+      ],
+      "briefing": [
+        "Analystes, grâce à vous, nous avons accès à la messagerie de Robin. Et nous avons trouvé quelque chose d'étrange : son dossier Brouillons contient des messages que Robin n'a jamais écrits.",
+        "Le Collecteur utilise cette boîte comme une boîte aux lettres morte : lui et son complice écrivent dans des brouillons, sans jamais rien envoyer. Aucun message ne circule, donc rien à intercepter. Mais les messages sont brouillés.",
+        "Il y en a trois. Le premier est un simple encodage. Le deuxième est un puzzle que toute la classe devra reconstituer ensemble, chaque binôme déchiffrant un fragment. Le troisième est plus solide, et il contient une information capitale : où et quand frappera le Collecteur.",
+        "Déchiffrez-les. Au travail, analystes."
+      ],
+      "mission": [
+        "Ouvrez le dossier Brouillons de la messagerie de Robin.",
+        "Décodez le premier message, puis reconstituez le deuxième avec toute la classe, fragment par fragment.",
+        "Déchiffrez le troisième message avec la clé que vous aurez trouvée.",
+        "Bonus : essayez l'analyseur de fréquences."
+      ],
+      "pieces": [
+        {
+          "titre": "Brouillons",
+          "texte": "Le dossier Brouillons de la messagerie de Robin.",
+          "url": "montrivemail/brouillons.html",
+          "dispo": true
+        },
+        {
+          "titre": "Décodeur Base64",
+          "texte": "Pour lire un texte encodé.",
+          "url": "outils/base64.html",
+          "dispo": true
+        },
+        {
+          "titre": "Roue de César",
+          "texte": "Pour essayer tous les décalages.",
+          "url": "outils/cesar.html",
+          "dispo": true
+        },
+        {
+          "titre": "Déchiffreur de Vigenère",
+          "texte": "Pour déchiffrer avec une clé.",
+          "url": "outils/vigenere.html",
+          "dispo": true
+        },
+        {
+          "titre": "Analyseur de fréquences",
+          "texte": "Bonus : compter les lettres d'un message.",
+          "url": "outils/frequences.html",
+          "dispo": true
+        }
+      ],
+      "sortie": {
+        "consigne": "Le code de sortie est le lieu où le Collecteur doit frapper."
+      }
+    },
+    {
+      "numero": 5,
+      "titre": "Reconstitution",
+      "accroche": "Rejouez la scène : qui a pu se glisser entre le téléphone de Robin et le site de l'agence ?",
+      "bandeau": "seances/entete-5.jpg",
+      "audio": "briefing-5.mp3",
+      "portraits": [
+        "keller",
+        "collecteur"
+      ],
+      "briefing": [
+        "Analystes, la police a retrouvé un ordinateur portable abandonné près de la gare de Montrive. Le Collecteur a disparu, mais son ordinateur contient l'enregistrement de tout ce qui a transité par le réseau de la gare, le lundi premier mars, à sept heures douze.",
+        "Nous allons rejouer la scène, minute par minute. Sur la carte du réseau, vous verrez circuler les messages de Robin comme des enveloppes. Certaines sont scellées. D'autres sont grandes ouvertes.",
+        "Votre mission : comprendre comment un inconnu a pu se glisser entre le téléphone de Robin et le site de l'agence, ce qu'il pouvait voir, ce qu'il pouvait modifier, et à quel moment l'attaque aurait pu être arrêtée.",
+        "Cinq niveaux vous attendent. Chaque faille que vous comprenez est une parade que vous pourrez appliquer vous-même. Concentrez-vous, analystes."
+      ],
+      "mission": [
+        "Rejouez la scène sur la carte du réseau, niveau par niveau.",
+        "Repérez le faux point d'accès, observez ce que voit un intermédiaire, puis choisissez les bonnes parades.",
+        "Bonus : le cadenas peut-il tromper ?"
+      ],
+      "pieces": [
+        {
+          "titre": "Carte du réseau",
+          "texte": "La reconstitution en cinq niveaux (conçue pour ordinateur).",
+          "url": "reseau/",
+          "dispo": true
+        }
+      ],
+      "sortie": {
+        "consigne": "Le code de sortie est formé des quatre derniers chiffres de l'IBAN du compte qui a reçu l'argent."
+      }
+    },
+    {
+      "numero": 6,
+      "titre": "Sauver le voyage",
+      "accroche": "Le compte à rebours est lancé : votre rapport doit convaincre les banques d'agir.",
+      "bandeau": "seances/entete-6.jpg",
+      "audio": "briefing-6.mp3",
+      "portraits": [
+        "keller",
+        "collecteur"
+      ],
+      "briefing": [
+        "Analystes, nous y sommes. Vendredi 19 mars, le complice du Collecteur doit lui renvoyer l'argent. Après cela, il sera trop tard. Il vous reste peu de temps.",
+        "Pour que les banques bloquent le compte, votre rapport doit être irréprochable : la chaîne complète de l'attaque, dans l'ordre, et pour chaque faille, la parade qui aurait pu l'arrêter.",
+        "Vous allez remettre les événements dans l'ordre, relier chaque faille à sa parade, découvrir comment l'affaire se termine, puis écrire vos propres réflexes de sécurité. Un quiz final validera votre dossier, et vous recevrez votre certificat d'analyste.",
+        "Souvenez-vous : la sécurité est une chaîne, et c'est le maillon le plus faible qui compte. Bonne chance, analystes."
+      ],
+      "mission": [
+        "Remettez la chronologie de l'attaque dans l'ordre.",
+        "Reliez chaque faille à sa parade.",
+        "Découvrez le dénouement de l'affaire.",
+        "Rédigez vos cinq réflexes de sécurité sur votre fiche.",
+        "Répondez au quiz final pour obtenir votre certificat."
+      ],
+      "pieces": [
+        {
+          "titre": "Frise chronologique",
+          "texte": "Remettez les dix événements dans l'ordre.",
+          "url": "synthese/frise.html",
+          "dispo": true
+        },
+        {
+          "titre": "Failles et parades",
+          "texte": "Reliez chaque faille à sa parade.",
+          "url": "synthese/parades.html",
+          "dispo": true
+        },
+        {
+          "titre": "Dénouement",
+          "texte": "Le sort de l'affaire (débloqué par la frise).",
+          "url": "synthese/denouement.html",
+          "dispo": true
+        },
+        {
+          "titre": "Quiz final",
+          "texte": "Dix questions pour valider votre dossier.",
+          "url": "synthese/quiz.html",
+          "dispo": true
+        },
+        {
+          "titre": "Certificat",
+          "texte": "Votre certificat d'analyste, à imprimer.",
+          "url": "synthese/certificat.html",
+          "dispo": true
+        }
+      ],
+      "sortie": null
+    }
+  ]
+}

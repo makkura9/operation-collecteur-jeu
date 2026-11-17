@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Dossier 5 — jeu réseau « Reconstitution à la gare » (conçu pour grand écran)
+   ========================================================================== */
+.jeu-reseau { display: grid; gap: 14px; }
+.jeu-avert { display: flex; align-items: center; gap: 8px; border-left: 4px solid var(--gold); background: var(--mid-bg); color: var(--mid-ink); padding: 8px 12px; border-radius: 0 10px 10px 0; font-size: 13.5px; font-weight: 600; }
+.jeu-avert .ico { width: 18px; height: 18px; flex: none; }
+.jeu-barre { display: flex; align-items: center; gap: 14px; }
+.jeu-barre strong { white-space: nowrap; font: 800 15px var(--f-display); }
+.jr-jauge { flex: 1; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .14); overflow: hidden; }
+.jr-jauge > span { display: block; height: 100%; width: 0; background: var(--c); transition: width .4s; }
+
+.jeu-grille { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+.carte-zone { background: var(--night-2); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 18px; padding: 8px; position: sticky; top: 8px; }
+#jr-svg { width: 100%; height: auto; display: block; }
+.panneau-zone { background: var(--night-2); border: 1.5px solid rgba(255, 255, 255, .14); border-radius: 18px; padding: 16px 18px; min-width: 0; }
+.panneau-zone .faux-nav { min-width: 0; max-width: 100%; }
+@media (max-width: 900px) { .jeu-grille { grid-template-columns: 1fr; } .carte-zone { position: static; } }
+
+/* Carte SVG */
+.lien { stroke: rgba(255, 255, 255, .22); stroke-width: 3; }
+.lien.actif { stroke: var(--c); stroke-width: 5; }
+.noeud .forme { fill: var(--night-3); stroke: rgba(255, 255, 255, .3); stroke-width: 2; }
+.noeud.actif .forme { stroke: var(--c); stroke-width: 3; filter: drop-shadow(0 0 6px rgba(255, 210, 63, .5)); }
+.noeud-acces-faux .forme, .noeud-pirate .forme { stroke: var(--ko); }
+.noeud-emoji { font-size: 26px; }
+.noeud-label { fill: var(--text); font-size: 17px; font-weight: 600; font-family: var(--f-body); }
+.noeud-sous { fill: var(--mute); font-size: 13px; font-family: var(--f-body); }
+.enveloppe .env-corps { fill: #fff; stroke: #1b2230; stroke-width: 1.5; }
+.enveloppe .env-rabat { fill: none; stroke: #1b2230; stroke-width: 1.5; }
+.enveloppe.scellee .env-corps { fill: #d7f5ee; stroke: #0a7f73; }
+.enveloppe.ouverte .env-corps { fill: #ffe7cc; stroke: #a8560f; }
+.env-icone { font-size: 12px; }
+.pastille-proto text { font-size: 13px; font-weight: 800; fill: #fff; font-family: var(--f-body); }
+.pastille-proto.https rect { fill: #1b6b3a; }
+.pastille-proto.http rect { fill: #a8560f; }
+.noeud.arrivee .forme { stroke: var(--gold); stroke-width: 4; filter: drop-shadow(0 0 8px rgba(255, 210, 63, .7)); }
+.noeud.alerte .forme { stroke: var(--ko); stroke-width: 3; filter: drop-shadow(0 0 7px rgba(255, 107, 94, .6)); }
+.noeud.bloque .forme { stroke: var(--ok); stroke-width: 4; filter: drop-shadow(0 0 8px rgba(44, 203, 131, .7)); }
+
+/* Panneau */
+.niveau-entete h2 { font: 800 22px var(--f-display); margin: 2px 0 8px; }
+.aide-jeu { color: var(--mute); font-size: 14px; }
+.zone-jeu { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); }
+.score-jeu { font: 800 20px var(--f-display); color: var(--c); margin-bottom: 4px; }
+.bon { color: var(--ok); } .mauvais { color: var(--ko); }
+.bascule { border-left: 4px solid var(--gold); padding-left: 10px; margin-top: 8px; }
+.notion { margin-top: 12px; padding: 14px 16px; border-radius: 14px; background: rgba(61, 214, 198, .12); border: 1px solid var(--argos); display: grid; gap: 10px; }
+.notion strong { color: #fff; }
+.barre-boutons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+
+/* Niveau 1 : paquets */
+.paquets { list-style: none; margin: 12px 0; display: grid; gap: 8px; }
+.paquet { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px; padding: 10px 12px; }
+.paquet-num { font-weight: 700; min-width: 5rem; }
+.paquet-champs { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.paquet-champs select { padding: 7px 28px 7px 10px; }
+.oui-non { display: inline-flex; gap: 12px; }
+.oui-non label { display: inline-flex; align-items: center; gap: 4px; }
+.paquet-resultat { font-size: 12.5px; font-family: var(--f-mono); flex-basis: 100%; }
+.paquet-resultat.bon { color: var(--ok); } .paquet-resultat.mauvais { color: var(--ko); }
+
+/* Niveau 2 : fiches réseau */
+.fiches-reseau { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+@media (max-width: 560px) { .fiches-reseau { grid-template-columns: 1fr; } }
+.fiche-reseau { display: block; background: rgba(255, 255, 255, .05); border: 2px solid rgba(255, 255, 255, .14); border-radius: 14px; padding: 12px 14px; cursor: pointer; }
+.fiche-reseau:hover { border-color: var(--c); }
+.fiche-reseau:has(input:checked) { border-color: var(--c); background: rgba(255, 255, 255, .1); }
+.fiche-tete { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.fiche-tete strong { font: 800 16px var(--f-display); }
+.fiche-champs { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 13.5px; }
+.fiche-champs dt { color: var(--mute); } .fiche-champs dd { margin: 0; }
+
+/* Niveau 3 : tri des enveloppes */
+.option-jeu { margin: 4px 0 8px; }
+.option-jeu label { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+.bande-tri { margin: 12px 0; min-height: 2rem; }
+.compteur-tri { font-family: var(--f-mono); color: var(--mute); margin-bottom: 8px; font-size: 13px; }
+.env-tri { display: grid; gap: 5px; background: #fff; color: #1b2230; border-radius: 12px; padding: 14px 16px; border: 2px solid #1b2230; }
+.env-tri.fermee { background: #f1efe9; }
+.env-tri.ouverte { background: #ffe7cc; border-color: #a8560f; }
+.env-tri.scellee { background: #d7f5ee; border-color: #0a7f73; }
+.env-tri-icone { font-size: 1.5rem; }
+.env-tri-site { font-family: var(--f-mono); font-size: 15px; word-break: break-all; }
+.env-tri-contenu { font-size: 14.5px; }
+.env-tri-contenu.doux { color: #51607a; font-style: italic; }
+.env-tri .verdict { font-weight: 700; font-size: 14px; }
+.env-tri .verdict.bon { color: #0a6b3a; } .env-tri .verdict.mauvais { color: #a3261f; }
+.barre-temps { display: block; height: 7px; background: rgba(255, 255, 255, .14); border-radius: 99px; overflow: hidden; margin-top: 10px; }
+.barre-temps > span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--ok), var(--gold)); }
+.tri-boutons { margin-top: 10px; }
+
+/* Niveau 4 : comparaison des factures */
+.comparaison-factures { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+@media (max-width: 720px) { .comparaison-factures { grid-template-columns: 1fr; } }
+.facture { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px; padding: 12px; }
+.facture h3 { font: 800 15px var(--f-display); margin-bottom: 8px; color: var(--c); }
+.ligne-facture { display: block; width: 100%; text-align: left; font-size: 13.5px; margin-bottom: 6px; padding: 8px 10px; border-radius: 8px; line-height: 1.4; }
+.facture-envoyee .ligne-facture { color: var(--mute); }
+button.ligne-cliquable { background: rgba(255, 255, 255, .05); color: var(--text); border: 1px solid rgba(255, 255, 255, .16); cursor: pointer; font: inherit; }
+button.ligne-cliquable:hover { border-color: var(--c); }
+.ligne-cliquable.non-diff { opacity: .55; }
+.ligne-cliquable.diff-trouvee { border-color: var(--gold); background: rgba(255, 210, 63, .16); color: #fff; }
+.diff-note { display: block; font-size: 12.5px; color: var(--gold); margin-top: 4px; }
+.message-https { border-left: 4px solid var(--ok); background: rgba(44, 203, 131, .12); padding: 10px 12px; border-radius: 0 8px 8px 0; margin: 10px 0; }
+
+/* Niveau 5 : cartes de défense */
+.compteur-cartes { font-weight: 700; margin: 8px 0; }
+.grille-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
+.carte-defense { display: grid; gap: 4px; text-align: left; align-content: start; min-height: 6.2rem; cursor: pointer; background: rgba(255, 255, 255, .05); color: var(--text); border: 2px solid rgba(255, 255, 255, .14); border-radius: 14px; padding: 12px; font: inherit; }
+.carte-defense:hover:not([disabled]) { border-color: var(--c); }
+.carte-defense.choisie { border-color: var(--c); background: rgba(255, 210, 63, .14); box-shadow: 0 0 0 2px rgba(255, 210, 63, .35); }
+.carte-defense[disabled] { opacity: .45; cursor: not-allowed; }
+.carte-symbole { font-size: 1.3rem; }
+.carte-titre { font-size: 14px; font-weight: 600; line-height: 1.3; }
+.etapes-attaque { margin-top: 14px; padding-left: 1.3rem; display: grid; gap: 6px; }
+.etape.passe { color: var(--ko); } .etape.bloquee { color: var(--ok); }
+.etape-parade { color: var(--mute); }
+.detail-cartes { margin: 10px 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 14px; }
+.detail-cartes li.bon strong { color: var(--ok); } .detail-cartes li.mauvais strong { color: var(--ko); }
+
+/* Bonus : le cadenas trompeur */
+.apercu-faux-site { padding: 16px 18px; background: #fff8ef; color: #1d2433; display: grid; gap: 6px; max-width: 360px; border-radius: 0 0 10px 10px; }
+.afs-marque { font-weight: 800; color: #1f3b73; }
+.afs-titre { font-size: 1.2rem; font-weight: 700; margin-bottom: 4px; }
+.afs-champ { border: 1px solid #cdbfa8; border-radius: 6px; padding: 8px 10px; color: #7a7f8c; background: #fff; }
+.afs-bouton { background: #d9701a; color: #fff; font-weight: 700; border-radius: 8px; padding: 8px 12px; text-align: center; }
+.affirmations { border: 1px solid rgba(255, 255, 255, .14); border-radius: 12px; padding: 12px 16px; margin-top: 14px; display: grid; gap: 10px; }
+.affirmations legend { font-weight: 700; padding: 0 4px; }
+.affirmation label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.affirmation input { margin-top: 4px; }
+.retour-aff { display: block; font-size: 13px; margin: 2px 0 0 1.6rem; }
+.retour-aff.bon { color: var(--ok); } .retour-aff.mauvais { color: #FFC1BB; }

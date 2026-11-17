@@ -1,0 +1,604 @@
+{
+  "noeuds": [
+    {
+      "id": "phone",
+      "label": "Téléphone de Robin",
+      "type": "appareil",
+      "x": 95,
+      "y": 300,
+      "emoji": "📱"
+    },
+    {
+      "id": "ap_vrai",
+      "label": "Point d'accès de la gare",
+      "sous": "Gare_Free_WiFi",
+      "type": "acces",
+      "x": 330,
+      "y": 215,
+      "emoji": "📶"
+    },
+    {
+      "id": "ap_faux",
+      "label": "Faux point d'accès",
+      "sous": "Gare_Free_WiFi",
+      "type": "acces-faux",
+      "x": 330,
+      "y": 430,
+      "emoji": "📶",
+      "cache": true
+    },
+    {
+      "id": "collecteur",
+      "label": "Ordinateur du Collecteur",
+      "type": "pirate",
+      "x": 520,
+      "y": 470,
+      "emoji": "💻",
+      "cache": true
+    },
+    {
+      "id": "internet",
+      "label": "Internet",
+      "type": "nuage",
+      "x": 580,
+      "y": 230,
+      "emoji": "🌐"
+    },
+    {
+      "id": "partello",
+      "label": "Partello",
+      "type": "serveur",
+      "protocole": "https",
+      "x": 860,
+      "y": 75,
+      "emoji": "📷",
+      "domaine": "partello.ch"
+    },
+    {
+      "id": "montrivemail",
+      "label": "MontriveMail",
+      "type": "serveur",
+      "protocole": "https",
+      "x": 860,
+      "y": 185,
+      "emoji": "✉️",
+      "domaine": "montrivemail.ch"
+    },
+    {
+      "id": "banque",
+      "label": "Banque de Montrive",
+      "type": "serveur",
+      "protocole": "https",
+      "x": 860,
+      "y": 295,
+      "emoji": "🏦",
+      "domaine": "banque-montrive.ch"
+    },
+    {
+      "id": "portail",
+      "label": "portail.horizons-jeunesse.ch",
+      "sous": "ancien portail",
+      "type": "serveur",
+      "protocole": "http",
+      "x": 860,
+      "y": 405,
+      "emoji": "🧾",
+      "domaine": "portail.horizons-jeunesse.ch"
+    },
+    {
+      "id": "meteo",
+      "label": "Météo du lac",
+      "type": "serveur",
+      "protocole": "http",
+      "x": 860,
+      "y": 515,
+      "emoji": "⛅",
+      "domaine": "meteolac.ch"
+    }
+  ],
+  "liaisons_normal": [
+    [
+      "phone",
+      "ap_vrai"
+    ],
+    [
+      "ap_vrai",
+      "internet"
+    ],
+    [
+      "internet",
+      "partello"
+    ],
+    [
+      "internet",
+      "montrivemail"
+    ],
+    [
+      "internet",
+      "banque"
+    ],
+    [
+      "internet",
+      "portail"
+    ],
+    [
+      "internet",
+      "meteo"
+    ]
+  ],
+  "liaisons_attaque": [
+    [
+      "phone",
+      "ap_faux"
+    ],
+    [
+      "ap_faux",
+      "collecteur"
+    ],
+    [
+      "collecteur",
+      "internet"
+    ],
+    [
+      "internet",
+      "partello"
+    ],
+    [
+      "internet",
+      "montrivemail"
+    ],
+    [
+      "internet",
+      "banque"
+    ],
+    [
+      "internet",
+      "portail"
+    ],
+    [
+      "internet",
+      "meteo"
+    ]
+  ],
+  "niveaux": {
+    "n1": {
+      "titre": "Qui parle à qui ?",
+      "consigne": "Sur un réseau, tout ce que votre téléphone envoie passe par le point d'accès avant d'atteindre un serveur. Voici 8 paquets captés. Pour chacun : vers quel serveur va-t-il, et son contenu est-il lisible par un intermédiaire ?",
+      "aide": "Indice : une enveloppe scellée (cadenas) protège le contenu (HTTPS) ; une enveloppe ouverte laisse tout voir (HTTP).",
+      "paquets": [
+        {
+          "id": "p1",
+          "vers": "partello",
+          "chemin": [
+            "phone",
+            "ap_vrai",
+            "internet",
+            "partello"
+          ]
+        },
+        {
+          "id": "p2",
+          "vers": "meteo",
+          "chemin": [
+            "phone",
+            "ap_vrai",
+            "internet",
+            "meteo"
+          ]
+        },
+        {
+          "id": "p3",
+          "vers": "montrivemail",
+          "chemin": [
+            "phone",
+            "ap_vrai",
+            "internet",
+            "montrivemail"
+          ]
+        },
+        {
+          "id": "p4",
+          "vers": "portail",
+          "chemin": [
+            "phone",
+            "ap_vrai",
+            "internet",
+            "portail"
+          ]
+        },
+        {
+          "id": "p5",
+          "vers": "banque",
+          "chemin": [
+            "phone",
+            "ap_vrai",
+            "internet",
+            "banque"
+          ]
+        },
+        {
+          "id": "p6",
+          "vers": "partello",
+          "chemin": [
+            "phone",
+            "ap_vrai",
+            "internet",
+            "partello"
+          ]
+        },
+        {
+          "id": "p7",
+          "vers": "meteo",
+          "chemin": [
+            "phone",
+            "ap_vrai",
+            "internet",
+            "meteo"
+          ]
+        },
+        {
+          "id": "p8",
+          "vers": "montrivemail",
+          "chemin": [
+            "phone",
+            "ap_vrai",
+            "internet",
+            "montrivemail"
+          ]
+        }
+      ],
+      "notion": "Tout passe par le point d'accès. En HTTPS, le contenu est scellé ; en HTTP, il est à découvert."
+    },
+    "n2": {
+      "titre": "Le jumeau maléfique",
+      "consigne": "Un deuxième réseau « Gare_Free_WiFi » vient d'apparaître, avec exactement le même nom. L'un est le vrai point d'accès de la gare, l'autre est un piège. Comparez les deux fiches et désignez le faux.",
+      "reseaux": [
+        {
+          "id": "A",
+          "nom": "Gare_Free_WiFi",
+          "signal": 3,
+          "emetteur": "Borne officielle « Gare_Montrive_01 »",
+          "position": "Fixée au plafond du hall",
+          "chiffrement": "Ouvert, sans mot de passe",
+          "faux": false
+        },
+        {
+          "id": "B",
+          "nom": "Gare_Free_WiFi",
+          "signal": 4,
+          "emetteur": "Ordinateur portable",
+          "position": "Sur un banc, près des quais",
+          "chiffrement": "Ouvert, sans mot de passe",
+          "faux": true
+        }
+      ],
+      "champs": [
+        [
+          "nom",
+          "Nom du réseau"
+        ],
+        [
+          "signal",
+          "Force du signal"
+        ],
+        [
+          "emetteur",
+          "Appareil qui émet"
+        ],
+        [
+          "position",
+          "Position"
+        ],
+        [
+          "chiffrement",
+          "Sécurité"
+        ]
+      ],
+      "explication": "Le nom ne prouve rien : n'importe qui peut le copier, et un Wi-Fi public est ouvert à tous. Ce qui trahit le faux, ici, c'est l'émetteur (un ordinateur portable, pas une borne), sa position (un banc, pas une installation fixe) et un signal plus fort, car plus proche.",
+      "bascule": "Le téléphone de Robin était réglé pour se connecter tout seul au réseau le plus fort portant un nom connu. Il bascule donc vers le faux point d'accès, sans que Robin s'en aperçoive.",
+      "notion": "Un faux point d'accès copie le nom d'un réseau de confiance. Avec la connexion automatique, le téléphone s'y relie seul s'il est plus fort.",
+      "realite": "Attention : dans la réalité, votre téléphone n'affiche ni l'appareil qui émet ni sa position. Deux réseaux de même nom s'y confondent : vous ne pouvez pas les distinguer. La protection vient d'ailleurs : vous la choisirez au niveau 5."
+    },
+    "n3": {
+      "titre": "Au milieu",
+      "consigne": "Rejouons l'enregistrement retrouvé sur l'ordinateur du Collecteur : chaque enveloppe qui y est passée défile, de plus en plus vite. Vous ne voyez d'abord que son adresse. À vous de prévoir : son contenu était-il exposé (« lisible ») ou protégé (« scellé ») ? L'enveloppe montre ensuite ce que le Collecteur a vu. Et quand la facture de l'agence apparaît, signalez-la !",
+      "aide": "Indice : regardez comment commence chaque adresse. Le nom du site, lui, reste en général visible dans les deux cas.",
+      "vitesse": {
+        "depart": 7,
+        "minimum": 2.5,
+        "acceleration": 0.35
+      },
+      "paquets": [
+        {
+          "vers": "partello"
+        },
+        {
+          "vers": "meteo",
+          "contenu": "Prévisions pour Montrive : brouillard le matin, 4 °C."
+        },
+        {
+          "vers": "montrivemail"
+        },
+        {
+          "vers": "banque"
+        },
+        {
+          "vers": "portail",
+          "contenu": "Page d'accueil du portail client : « Connectez-vous pour voir vos factures »."
+        },
+        {
+          "vers": "partello"
+        },
+        {
+          "vers": "meteo",
+          "contenu": "Alerte : verglas possible sur les routes ce matin."
+        },
+        {
+          "vers": "montrivemail"
+        },
+        {
+          "vers": "portail",
+          "contenu": "Portail client : liste des factures disponibles."
+        },
+        {
+          "vers": "banque"
+        },
+        {
+          "vers": "portail",
+          "facture": true,
+          "contenu": "Facture n° HJ-2027-0312 — voyage à Barcelone — 14 300 CHF — IBAN CH58 0788 1000 0624 1135 9"
+        },
+        {
+          "vers": "partello"
+        },
+        {
+          "vers": "meteo",
+          "contenu": "Lever du soleil à Montrive : 7 h 03."
+        },
+        {
+          "vers": "montrivemail"
+        },
+        {
+          "vers": "banque"
+        },
+        {
+          "vers": "partello"
+        }
+      ],
+      "notion": "Un intermédiaire voit en général le nom des sites visités. En HTTPS, il ne voit ni la page précise ni le contenu ; en HTTP, il voit tout, y compris une facture et son IBAN.",
+      "revelation": {
+        "lisible": 4,
+        "scelle": 1.5
+      },
+      "_revelation": "Durée d'affichage, en secondes, de ce que le Collecteur a vu (mode avec chronomètre)."
+    },
+    "n4": {
+      "titre": "L'enveloppe modifiée",
+      "consigne": "Voici la facture telle que l'agence l'a envoyée, et telle que Robin l'a reçue sur son téléphone. Elle est passée par l'ordinateur du Collecteur, en HTTP. Trouvez les 2 différences en cliquant sur les lignes de la facture reçue.",
+      "envoyee": [
+        {
+          "id": "entete",
+          "texte": "Horizons Jeunesse — Voyages scolaires et séjours de groupe"
+        },
+        {
+          "id": "numero",
+          "texte": "Facture n° HJ-2027-0312 — 26 février 2027"
+        },
+        {
+          "id": "client",
+          "texte": "Client : Gymnase de Montrive, classe 2M7 — à l'attention de Robin Dupont"
+        },
+        {
+          "id": "objet",
+          "texte": "Voyage d'études à Barcelone, du 5 au 9 avril 2027"
+        },
+        {
+          "id": "montant",
+          "texte": "22 participants × 650 CHF = 14 300 CHF"
+        },
+        {
+          "id": "echeance",
+          "texte": "À payer au plus tard le vendredi 12 mars 2027"
+        },
+        {
+          "id": "beneficiaire",
+          "texte": "Bénéficiaire : Horizons Jeunesse, Montrive"
+        },
+        {
+          "id": "iban",
+          "texte": "IBAN : CH58 0788 1000 0624 1135 9"
+        }
+      ],
+      "recue": [
+        {
+          "id": "entete",
+          "texte": "Horizons Jeunesse — Voyages scolaires et séjours de groupe"
+        },
+        {
+          "id": "numero",
+          "texte": "Facture n° HJ-2027-0312 — 26 février 2027"
+        },
+        {
+          "id": "client",
+          "texte": "Client : Gymnase de Montrive, classe 2M7 — à l'attention de Robin Dupont"
+        },
+        {
+          "id": "objet",
+          "texte": "Voyage d'études à Barcelone, du 5 au 9 avril 2027"
+        },
+        {
+          "id": "montant",
+          "texte": "22 participants × 650 CHF = 14 300 CHF"
+        },
+        {
+          "id": "echeance",
+          "texte": "À payer au plus tard le vendredi 12 mars 2027"
+        },
+        {
+          "id": "ajout",
+          "texte": "Veuillez noter nos nouvelles coordonnées bancaires.",
+          "difference": "Phrase ajoutée en route, pour que Robin ne s'étonne pas du changement d'IBAN."
+        },
+        {
+          "id": "beneficiaire",
+          "texte": "Bénéficiaire : Horizons Jeunesse, Montrive"
+        },
+        {
+          "id": "iban",
+          "texte": "IBAN : CH47 0643 1000 0731 8247 2",
+          "difference": "IBAN remplacé : c'est maintenant celui du compte de la mule. Le nom du bénéficiaire, lui, n'a pas changé."
+        }
+      ],
+      "explication": "La facture circulait en HTTP, sans protection : le Collecteur a pu la lire ET la modifier en route. Robin a reçu une facture qui avait l'air authentique… avec l'IBAN d'un autre compte.",
+      "https": {
+        "bouton": "Tenter d'ouvrir l'enveloppe HTTPS",
+        "message": "Contenu protégé. Cette enveloppe est chiffrée : le Collecteur ne peut pas la lire. Et s'il modifiait un seul caractère en route, le navigateur de Robin le détecterait et refuserait la page.",
+        "nuance": "À une condition : ne jamais ignorer un avertissement de sécurité du navigateur."
+      },
+      "notion": "En HTTP, un intermédiaire peut lire ET modifier ce qui passe. HTTPS protège la confidentialité et l'intégrité : toute modification en route est détectée."
+    },
+    "n5": {
+      "titre": "Contre-attaque",
+      "consigne": "Vous pouvez rejouer la scène… avec des protections. Choisissez exactement 3 cartes de défense parmi 9, puis rejouez : l'animation montre à quelle étape l'attaque est arrêtée. Attention : certaines cartes sont de fausses bonnes idées. Pour valider le niveau, vos trois cartes doivent être de vraies parades.",
+      "budget": 3,
+      "etapes": [
+        {
+          "id": "connexion",
+          "texte": "Le téléphone de Robin se connecte tout seul au faux Wi-Fi.",
+          "chemin": [
+            "phone",
+            "ap_faux"
+          ],
+          "noeud": "ap_faux"
+        },
+        {
+          "id": "lecture",
+          "texte": "Le Collecteur lit le trafic qui traverse son ordinateur.",
+          "chemin": [
+            "ap_faux",
+            "collecteur"
+          ],
+          "noeud": "collecteur"
+        },
+        {
+          "id": "modification",
+          "texte": "Il modifie la facture, qui circule en HTTP.",
+          "chemin": [
+            "portail",
+            "internet",
+            "collecteur"
+          ],
+          "noeud": "collecteur"
+        },
+        {
+          "id": "paiement",
+          "texte": "Robin paie sur l'IBAN de la mule, sans vérifier.",
+          "chemin": [
+            "banque"
+          ],
+          "noeud": "banque"
+        }
+      ],
+      "cartes": [
+        {
+          "id": "donnees",
+          "titre": "Données mobiles plutôt que le Wi-Fi public",
+          "bonne": true,
+          "bloque": "connexion",
+          "explication": "Le téléphone passe par le réseau mobile : il ne rejoint jamais le faux point d'accès de la gare."
+        },
+        {
+          "id": "auto",
+          "titre": "Oublier les réseaux publics et désactiver la connexion automatique",
+          "bonne": true,
+          "bloque": "connexion",
+          "explication": "Le téléphone ne se connecte plus tout seul à un réseau qui porte un nom connu : le faux Wi-Fi n'est pas rejoint."
+        },
+        {
+          "id": "vpn",
+          "titre": "Utiliser un VPN de confiance",
+          "bonne": true,
+          "bloque": "lecture",
+          "explication": "Tout le trafic quitte le téléphone scellé dans un tunnel chiffré : le Collecteur ne voit passer qu'une enveloppe fermée. « De confiance », car le fournisseur du VPN, lui, voit passer le trafic."
+        },
+        {
+          "id": "https",
+          "titre": "HTTPS sur le portail de l'agence",
+          "bonne": true,
+          "bloque": "modification",
+          "explication": "La facture voyage scellée : impossible de la lire, et toute modification en route serait détectée. Cette parade dépend de l'agence, pas de Robin… mais elle aurait tout changé."
+        },
+        {
+          "id": "appel",
+          "titre": "Appeler l'agence au numéro connu pour confirmer l'IBAN",
+          "bonne": true,
+          "bloque": "paiement",
+          "explication": "Même avec une facture modifiée, une vérification par un autre canal révèle le faux IBAN. Le numéro doit venir d'une source sûre (site officiel, ancien document), jamais de la facture suspecte."
+        },
+        {
+          "id": "antivirus",
+          "titre": "Installer un antivirus",
+          "bonne": false,
+          "explication": "Utile contre les logiciels malveillants, mais ici rien n'est installé sur le téléphone : l'attaque se joue sur le réseau."
+        },
+        {
+          "id": "motdepasse",
+          "titre": "Choisir un mot de passe plus long",
+          "bonne": false,
+          "explication": "Bonne habitude en général, mais ni le faux Wi-Fi ni la facture modifiée ne dépendent du mot de passe de Robin."
+        },
+        {
+          "id": "historique",
+          "titre": "Effacer l'historique du navigateur",
+          "bonne": false,
+          "explication": "Effacer ses traces après coup n'empêche pas le trafic d'être intercepté."
+        },
+        {
+          "id": "sombre",
+          "titre": "Activer le mode sombre",
+          "bonne": false,
+          "explication": "C'est un simple réglage d'affichage : il ne protège de rien."
+        }
+      ],
+      "notion": "Une bonne parade agit sur une étape précise de l'attaque. Plusieurs parades à des étapes différentes se complètent : si l'une échoue, une autre prend le relais (défense en profondeur)."
+    },
+    "bonus": {
+      "titre": "Le cadenas trompeur",
+      "consigne": "Le faux site de la séance 2, horizons-jeunesse.co, affiche lui aussi un cadenas. Que garantit vraiment ce cadenas ? Cochez toutes les affirmations vraies, puis vérifiez.",
+      "url": "https://horizons-jeunesse.co/espace-client",
+      "affirmations": [
+        {
+          "id": "a1",
+          "texte": "Les échanges avec ce site sont chiffrés : un intermédiaire sur le réseau ne peut ni les lire ni les modifier.",
+          "vrai": true,
+          "explication": "C'est exactement ce que garantit HTTPS : le trajet est protégé."
+        },
+        {
+          "id": "a2",
+          "texte": "Ce site est bien celui de l'agence Horizons Jeunesse.",
+          "vrai": false,
+          "explication": "Non : le cadenas ne dit rien de l'identité de l'agence. Le domaine est horizons-jeunesse.co, pas horizons-jeunesse.ch."
+        },
+        {
+          "id": "a3",
+          "texte": "Le serveur contrôle bien le nom affiché dans la barre d'adresse (horizons-jeunesse.co).",
+          "vrai": true,
+          "explication": "Oui : le certificat atteste ce nom de domaine… et seulement lui."
+        },
+        {
+          "id": "a4",
+          "texte": "Ce site est honnête.",
+          "vrai": false,
+          "explication": "Non : un escroc peut obtenir un cadenas pour son propre domaine, comme n'importe qui."
+        },
+        {
+          "id": "a5",
+          "texte": "Ce que je tape ici ne peut pas tomber entre de mauvaises mains.",
+          "vrai": false,
+          "explication": "Non : vos données arrivent chiffrées… directement chez l'escroc qui gère le site."
+        }
+      ],
+      "notion": "Le cadenas protège le trajet, pas la destination. Vérifiez toujours le nom de domaine : un site frauduleux peut afficher un cadenas."
+    }
+  }
+}

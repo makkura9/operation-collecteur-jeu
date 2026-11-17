@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Opération Collecteur · Cellule ARGOS</title>
+  <meta name="description" content="Six dossiers d'enquête pour apprendre la sécurité informatique : profils publics, phishing, mots de passe, chiffrement, réseaux et bons réflexes. Site pédagogique fictif.">
+  <meta name="theme-color" content="#12112A">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lexend.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/ecrans.css">
+  <link rel="stylesheet" href="css/jeux.css">
+  <link rel="stylesheet" href="css/apps.css">
+  <link rel="stylesheet" href="css/reseau.css">
+  <link rel="stylesheet" href="css/enquetes.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <a class="evitement" href="#app">Aller au contenu</a>
+
+  <!-- Bibliothèque d'icônes (réutilisées partout avec <use>) -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <!-- Iris, la petite sonde de la Cellule ARGOS -->
+    <symbol id="i-iris" viewBox="0 0 48 48">
+      <path class="i-sk" d="M24 10V5.500"/>
+      <circle class="i-sk i-iris-dot" cx="24" cy="4.800" r="2.700"/>
+      <rect class="i-sk i-iris-dot" x="2.500" y="21.500" width="6" height="10" rx="3"/>
+      <rect class="i-sk i-iris-dot" x="39.500" y="21.500" width="6" height="10" rx="3"/>
+      <circle class="i-sk i-iris-body" cx="24" cy="26.500" r="16.500"/>
+      <ellipse class="i-sk i-w" cx="24" cy="24.500" rx="10" ry="9"/>
+      <circle class="i-d" cx="25" cy="25" r="4.700"/>
+      <circle class="i-w" cx="26.800" cy="23.200" r="1.600"/>
+      <path class="i-sk" d="M19.500 37.500q4.500 2.800 9 0"/>
+    </symbol>
+    <!-- La tirelire, symbole du Collecteur -->
+    <symbol id="i-tirelire" viewBox="0 0 48 48">
+      <path class="i-sk" d="M7.500 24.500c-2.800-.200-4.500-2-4.300-4.500"/>
+      <path class="i-sk i-b" d="M7.500 26c0-8 7.500-13.500 17-13.500 2.600 0 4.900.400 6.900 1.200l5.100-3.700v6.800c1.900 1.700 3.200 3.700 3.800 5.700H44v8.500h-4.200c-1 1.800-2.400 3.300-4.300 4.500V41h-6.500v-3.200c-1.400.300-2.900.400-4.500.400s-3.100-.100-4.500-.400V41h-6.500v-5.500c-3.800-2.300-6-5.700-6-9.500z"/>
+      <path class="i-sk" d="M19.500 18h8.500"/>
+      <circle class="i-d" cx="34.500" cy="23.500" r="1.800"/>
+    </symbol>
+    <symbol id="i-oeil" viewBox="0 0 48 48">
+      <path class="i-sk i-a" d="M3 24c5-9 12-14 21-14s16 5 21 14c-5 9-12 14-21 14S8 33 3 24z"/>
+      <circle class="i-sk i-b" cx="24" cy="24" r="8.500"/>
+      <circle class="i-d" cx="24" cy="24" r="3.600"/>
+    </symbol>
+    <symbol id="i-phone" viewBox="0 0 48 48">
+      <rect class="i-sk i-a" x="13" y="4" width="22" height="40" rx="5"/>
+      <rect class="i-b" x="17" y="10" width="14" height="23" rx="2"/>
+      <path class="i-sk" d="M21.500 38.500h5"/>
+    </symbol>
+    <symbol id="i-laptop" viewBox="0 0 48 48">
+      <rect class="i-sk i-a" x="9" y="8" width="30" height="22" rx="3"/>
+      <rect class="i-b" x="13" y="12" width="22" height="14" rx="1.500"/>
+      <path class="i-sk i-a" d="M4 34h40l-3 6H7z"/>
+    </symbol>
+    <symbol id="i-server" viewBox="0 0 48 48">
+      <rect class="i-sk i-a" x="8" y="4" width="32" height="12" rx="3"/>
+      <rect class="i-sk i-a" x="8" y="18" width="32" height="12" rx="3"/>
+      <rect class="i-sk i-a" x="8" y="32" width="32" height="12" rx="3"/>
+      <circle class="i-b" cx="14.500" cy="10" r="2.200"/><path class="i-sk" d="M26 10h8"/>
+      <circle class="i-b" cx="14.500" cy="24" r="2.200"/><path class="i-sk" d="M26 24h8"/>
+      <circle class="i-b" cx="14.500" cy="38" r="2.200"/><path class="i-sk" d="M26 38h8"/>
+    </symbol>
+    <symbol id="i-antenna" viewBox="0 0 48 48">
+      <path class="i-sk i-a" d="M24 15L14 44h20z"/>
+      <path class="i-sk" d="M19 30h10M16.500 37h15"/>
+      <circle class="i-sk i-b" cx="24" cy="11" r="3.600"/>
+      <path class="i-sk" d="M15 4.500a11 11 0 0 0 0 13M33 4.500a11 11 0 0 1 0 13"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 48 48">
+      <circle class="i-sk i-b" cx="24" cy="24" r="19"/>
+      <ellipse class="i-sk" cx="24" cy="24" rx="8.500" ry="19"/>
+      <path class="i-sk" d="M5 24h38M8.500 14h31M8.500 34h31"/>
+    </symbol>
+    <symbol id="i-browser" viewBox="0 0 48 48">
+      <rect class="i-sk i-a" x="4" y="7" width="40" height="34" rx="4"/>
+      <path class="i-sk" d="M4 16h40"/>
+      <circle class="i-d" cx="9.500" cy="11.500" r="1.500"/><circle class="i-d" cx="14.500" cy="11.500" r="1.500"/>
+      <rect class="i-b" x="9" y="21" width="30" height="6" rx="2"/>
+      <path class="i-sk" d="M9 32h19M9 36.500h12"/>
+    </symbol>
+    <symbol id="i-doc" viewBox="0 0 48 48">
+      <path class="i-sk i-a" d="M10 4h19l10 10v30H10z"/>
+      <path class="i-sk i-b" d="M29 4v10h10z"/>
+      <path class="i-sk" d="M16 23h16M16 29h16M16 35h10"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 48 48">
+      <circle class="i-sk i-b" cx="20" cy="20" r="13"/>
+      <path class="i-sk i-sk4" d="M30.500 30.500L43 43"/>
+      <path class="i-sk" d="M13 20a7 7 0 0 1 7-7"/>
+    </symbol>
+    <symbol id="i-flag" viewBox="0 0 48 48">
+      <path class="i-sk i-b" d="M13 8h25l-6 8 6 8H13z"/>
+      <path class="i-sk i-sk4" d="M13 44V6"/>
+    </symbol>
+    <symbol id="i-mail" viewBox="0 0 48 48">
+      <rect class="i-sk i-a" x="5" y="10" width="38" height="28" rx="4"/>
+      <path class="i-sk" d="M6.500 13L24 27l17.500-14"/>
+    </symbol>
+    <symbol id="i-hook" viewBox="0 0 48 48">
+      <rect class="i-sk i-a" x="4" y="20" width="28" height="21" rx="3.500"/>
+      <path class="i-sk" d="M5.500 22.500L18 32l12.500-9.500"/>
+      <path class="i-sk" d="M38 3v9"/>
+      <path class="i-sk i-sk4" d="M38 12v15a6.500 6.500 0 0 1-9 6"/>
+      <circle class="i-sk i-b" cx="38" cy="5" r="2.800"/>
+    </symbol>
+    <symbol id="i-cloud" viewBox="0 0 72 48">
+      <path class="i-sk i-a" d="M14 42h46a10 10 0 0 0 1.600-19.900A14 14 0 0 0 34.600 16a11.500 11.500 0 0 0-20.800 5.600A10.300 10.300 0 0 0 14 42z"/>
+    </symbol>
+    <symbol id="i-user" viewBox="0 0 48 48">
+      <path class="i-sk i-a" d="M7 43c0-9.500 7.500-15 17-15s17 5.500 17 15z"/>
+      <circle class="i-sk i-b" cx="24" cy="16" r="9.500"/>
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 48 48">
+      <path class="i-sk i-sk4" d="M15 21v-6a9 9 0 0 1 18 0v6"/>
+      <rect class="i-sk i-b" x="8.500" y="21" width="31" height="22" rx="5"/>
+      <circle class="i-d" cx="24" cy="30" r="3"/><path class="i-sk i-sk4" d="M24 31v5"/>
+    </symbol>
+    <symbol id="i-unlock" viewBox="0 0 48 48">
+      <path class="i-sk i-sk4" d="M15 21v-6a9 9 0 0 1 17.600-2.600"/>
+      <rect class="i-sk i-b" x="8.500" y="21" width="31" height="22" rx="5"/>
+      <circle class="i-d" cx="24" cy="30" r="3"/><path class="i-sk i-sk4" d="M24 31v5"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 48 48">
+      <path class="i-sk i-sk4" d="M22 22l19 19M33.500 33.500l5.500-5.500M38.500 38.500l4.500-4.500"/>
+      <circle class="i-sk i-b" cx="15.500" cy="15.500" r="10"/>
+      <circle class="i-sk i-a" cx="13" cy="13" r="3"/>
+    </symbol>
+    <symbol id="i-wheel" viewBox="0 0 48 48">
+      <circle class="i-sk i-a" cx="24" cy="24" r="19.500"/>
+      <path class="i-sk" d="M24 4.500v8M24 35.500v8M4.500 24h8M35.500 24h8M10.200 10.200l5.700 5.700M32.100 32.100l5.700 5.700M37.800 10.200l-5.700 5.700M15.900 32.100l-5.700 5.700"/>
+      <circle class="i-sk i-b" cx="24" cy="24" r="10.500"/>
+      <circle class="i-d" cx="24" cy="24" r="2.600"/>
+    </symbol>
+    <symbol id="i-wifi" viewBox="0 0 48 48">
+      <path class="i-sk i-sk4" d="M5 19a27 27 0 0 1 38 0M12 26.500a17 17 0 0 1 24 0M18.500 33.500a8 8 0 0 1 11 0"/>
+      <circle class="i-sk i-b" cx="24" cy="40" r="3.200"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 48 48">
+      <path class="i-sk i-b" d="M24 4l16 6v12c0 11-7 18-16 22C15 40 8 33 8 22V10z"/>
+      <path class="i-sk i-sk4" d="M16.500 23.500l5.500 5.500 10-11"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 48 48">
+      <path class="i-sk i-sk4" d="M24 27v16"/>
+      <path class="i-sk i-b" d="M17 5h14l-2.500 6.500v7.500l6.500 8H13l6.500-8v-7.500z"/>
+    </symbol>
+    <symbol id="i-photo" viewBox="0 0 48 48">
+      <rect class="i-sk i-a" x="5" y="8" width="38" height="32" rx="4"/>
+      <path class="i-sk i-b" d="M6.500 33l10-9 8 6 7.500-8.500L41.500 33v3.500a2 2 0 0 1-2 2h-31a2 2 0 0 1-2-2z"/>
+      <circle class="i-sk i-b" cx="16" cy="18" r="3.800"/>
+    </symbol>
+    <symbol id="i-empreinte" viewBox="0 0 48 48">
+      <circle class="i-sk i-a" cx="24" cy="24" r="20"/>
+      <path class="i-sk" d="M12.500 28c-.800-9 3.500-15.500 11.500-15.500S36.300 19 35.500 28M17.500 34.500c-1.300-9.500.700-15.500 6.500-15.500s7.800 6 6.500 15.500M23 38.500c-.800-6-.500-13 1-13s1.800 7 1 13"/>
+    </symbol>
+    <symbol id="i-bulb" viewBox="0 0 48 48">
+      <path class="i-sk i-b" d="M24 5a13 13 0 0 0-7.500 23.600c1.500 1.100 2.500 2.800 2.500 4.900h10c0-2.100 1-3.800 2.500-4.900A13 13 0 0 0 24 5z"/>
+      <path class="i-sk i-sk4" d="M19.500 38.500h9M21.500 43h5"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 48 48">
+      <circle class="i-sk i-a" cx="24" cy="24" r="19.500"/>
+      <path class="i-sk i-sk4" d="M24 12v12l8 5"/>
+    </symbol>
+    <symbol id="i-chain" viewBox="0 0 48 48">
+      <path class="i-sk i-sk4" d="M21 29.500a9 9 0 0 1-12.500-12.800l5.500-5.500a9 9 0 0 1 12.700 0M27 18.500a9 9 0 0 1 12.500 12.800l-5.500 5.500a9 9 0 0 1-12.700 0"/>
+      <path class="i-sk i-sk4" d="M18.500 29.500l11-11"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 48 48">
+      <path class="i-sk i-a" d="M5 8h38v25H23l-10 9v-9H5z"/>
+      <path class="i-sk" d="M13 17h22M13 24h14"/>
+    </symbol>
+    <symbol id="i-medal" viewBox="0 0 48 48">
+      <path class="i-sk i-a" d="M15 28l-5 16 8-4 6 5 6-5 8 4-5-16"/>
+      <circle class="i-sk i-b" cx="24" cy="19" r="14.500"/>
+      <path class="i-d" d="M24 10.500l2.600 5.300 5.900.900-4.200 4.100 1 5.800-5.300-2.800-5.300 2.800 1-5.800-4.200-4.100 5.900-.900z"/>
+    </symbol>
+    <symbol id="i-terminal" viewBox="0 0 48 48">
+      <rect class="i-sk i-d" x="4" y="7" width="40" height="34" rx="4.500"/>
+      <path class="i-skw" d="M12 18l7 6-7 6M23 31h12"/>
+    </symbol>
+    <symbol id="i-stamp" viewBox="0 0 48 48">
+      <path class="i-sk i-b" d="M19 5h10v7l-2.500 11h-5L19 12z"/>
+      <rect class="i-sk i-a" x="8" y="23" width="32" height="11" rx="3.500"/>
+      <path class="i-sk i-sk4" d="M7 42h34"/>
+    </symbol>
+    <symbol id="i-case" viewBox="0 0 48 48">
+      <path class="i-sk i-sk4" d="M17 14V9.500a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3V14"/>
+      <rect class="i-sk i-b" x="4" y="14" width="40" height="27" rx="4.500"/>
+      <path class="i-sk" d="M4 26h40M24 22.500v7"/>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 48 48">
+      <path class="i-sk i-b" d="M5 12a3 3 0 0 1 3-3h10l5 5h17a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/>
+      <path class="i-sk" d="M5 20h38"/>
+    </symbol>
+    <symbol id="i-bank" viewBox="0 0 48 48">
+      <path class="i-sk i-b" d="M4 18L24 5l20 13z"/>
+      <path class="i-sk i-a" d="M9 18h6v17H9zM21 18h6v17h-6zM33 18h6v17h-6z"/>
+      <path class="i-sk i-sk4" d="M4 41h40"/>
+    </symbol>
+    <symbol id="i-coin" viewBox="0 0 48 48">
+      <circle class="i-sk i-b" cx="24" cy="24" r="19.500"/>
+      <path class="i-sk i-sk4" d="M29.500 17.500c-1.300-2-3.200-3-5.500-3-3.300 0-5.500 1.800-5.500 4.500 0 6 11.500 3 11.500 9.500 0 2.800-2.400 4.800-6 4.800-2.700 0-4.900-1.200-6-3.300M24 10.500v27"/>
+    </symbol>
+    <symbol id="i-envelope-ok" viewBox="0 0 48 48">
+      <rect class="i-sk i-a" x="4" y="11" width="40" height="28" rx="4"/>
+      <path class="i-sk" d="M5.500 14L24 28l18.500-14"/>
+      <circle class="i-sk i-b" cx="24" cy="29" r="8"/>
+      <path class="i-sk" d="M21 26.500v-2a3 3 0 0 1 6 0v2M20 26.500h8v6h-8z"/>
+    </symbol>
+    <symbol id="i-envelope-open" viewBox="0 0 48 48">
+      <path class="i-sk i-b" d="M4 21L24 5l20 16"/>
+      <path class="i-sk i-a" d="M10 24V12h28v12"/>
+      <path class="i-sk" d="M15 17h18M15 22h12"/>
+      <path class="i-sk i-a" d="M4 21v19a3 3 0 0 0 3 3h34a3 3 0 0 0 3-3V21L24 34z"/>
+    </symbol>
+    <!-- Icônes d'interface (couleur du texte) -->
+    <symbol id="i-star" viewBox="0 0 48 48">
+      <path class="i-fill" d="M24 3.500l6.300 12.800 14.100 2-10.200 10 2.400 14L24 35.700l-12.600 6.600 2.400-14-10.200-10 14.100-2z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 48 48"><path class="i-ui" d="M9 25l10 10 20-22"/></symbol>
+    <symbol id="i-x" viewBox="0 0 48 48"><path class="i-ui" d="M12 12l24 24M36 12L12 36"/></symbol>
+    <symbol id="i-next" viewBox="0 0 48 48"><path class="i-ui" d="M8 24h32M27 11l13 13-13 13"/></symbol>
+    <symbol id="i-back" viewBox="0 0 48 48"><path class="i-ui" d="M40 24H8M21 11L8 24l13 13"/></symbol>
+    <symbol id="i-up" viewBox="0 0 48 48"><path class="i-ui" d="M24 40V8M11 21L24 8l13 13"/></symbol>
+    <symbol id="i-down" viewBox="0 0 48 48"><path class="i-ui" d="M24 8v32M11 27l13 13 13-13"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 48 48"><path class="i-ui" d="M9 24a15 15 0 1 0 5-11.200M9 7v9h9"/></symbol>
+    <symbol id="i-print" viewBox="0 0 48 48"><path class="i-ui" d="M14 17V6h20v11M14 35H8a3 3 0 0 1-3-3V20a3 3 0 0 1 3-3h32a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6M14 28h20v14H14z"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 48 48"><path class="i-ui" d="M6 6h14v14H6zM28 6h14v14H28zM6 28h14v14H6zM28 28h6v6h-6zM42 28v2M36 42h6v-6M28 40v2"/></symbol>
+    <symbol id="i-map" viewBox="0 0 48 48"><path class="i-ui" d="M5 11l12-5 14 5 12-5v31l-12 5-14-5-12 5zM17 6v31M31 11v31"/></symbol>
+    <symbol id="i-play" viewBox="0 0 48 48"><path class="i-fill" d="M15 6.500l25 17.500-25 17.500z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 48 48"><path class="i-fill" d="M11 7h9.500v34H11zM27.500 7H37v34h-9.500z"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 48 48"><path class="i-ui" d="M5 18h9l10-9v30l-10-9H5zM31.500 17a10 10 0 0 1 0 14M37 11a18 18 0 0 1 0 26"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 48 48"><path class="i-ui" d="M5 18h9l10-9v30l-10-9H5zM31 18l12 12M43 18L31 30"/></symbol>
+    <symbol id="i-padlock" viewBox="0 0 48 48"><path class="i-ui" d="M14.500 21v-6a9.500 9.500 0 0 1 19 0v6M9 21h30v21H9zM24 29v6"/></symbol>
+    <symbol id="i-hint" viewBox="0 0 48 48"><path class="i-ui" d="M24 5a13 13 0 0 0-7.500 23.600c1.500 1.100 2.500 2.800 2.500 4.900h10c0-2.100 1-3.800 2.500-4.900A13 13 0 0 0 24 5zM19.500 39h9M21.500 43.500h5"/></symbol>
+    <symbol id="i-pinui" viewBox="0 0 48 48"><path class="i-ui" d="M17 5h14l-2.500 6.500v7.500l6.500 8H13l6.500-8v-7.500zM24 27v16"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 48 48"><path class="i-fill" d="M24 42S5 30 5 17.500C5 11 10 7 15 7c4 0 7 2 9 5 2-3 5-5 9-5 5 0 10 4 10 10.500C43 30 24 42 24 42z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 48 48"><path class="i-ui" d="M24 22v13M24 13v1"/><circle class="i-ui" cx="24" cy="24" r="19"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 48 48"><rect class="i-ui" x="7" y="7" width="34" height="34" rx="7"/><circle class="i-fill" cx="16.500" cy="16.500" r="3.200"/><circle class="i-fill" cx="31.500" cy="16.500" r="3.200"/><circle class="i-fill" cx="24" cy="24" r="3.200"/><circle class="i-fill" cx="16.500" cy="31.500" r="3.200"/><circle class="i-fill" cx="31.500" cy="31.500" r="3.200"/></symbol>
+    <symbol id="i-grip" viewBox="0 0 48 48"><circle class="i-fill" cx="17" cy="11" r="3.600"/><circle class="i-fill" cx="31" cy="11" r="3.600"/><circle class="i-fill" cx="17" cy="24" r="3.600"/><circle class="i-fill" cx="31" cy="24" r="3.600"/><circle class="i-fill" cx="17" cy="37" r="3.600"/><circle class="i-fill" cx="31" cy="37" r="3.600"/></symbol>
+    <symbol id="i-loupe" viewBox="0 0 48 48"><circle class="i-ui" cx="20" cy="20" r="13"/><path class="i-ui" d="M30 30l13 13"/></symbol>
+    <symbol id="i-list" viewBox="0 0 48 48"><path class="i-ui" d="M16 12h26M16 24h26M16 36h26M6 12h1M6 24h1M6 36h1"/></symbol>
+    <symbol id="i-home" viewBox="0 0 48 48"><path class="i-ui" d="M6 22L24 6l18 16M11 19v22h26V19M20 41V29h8v12"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 48 48"><path class="i-ui" d="M8 30V23a16 16 0 0 1 32 0v7M8 27h7v13H8zM33 27h7v13h-7z"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 48 48"><path class="i-ui" d="M24 5L44 41H4zM24 19v11M24 35v1"/></symbol>
+    <symbol id="i-text" viewBox="0 0 48 48"><path class="i-ui" d="M8 10h32M8 20h32M8 30h32M8 40h18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 48 48"><path class="i-ui" d="M24 8v32M8 24h32"/></symbol>
+    <symbol id="i-left" viewBox="0 0 48 48"><path class="i-ui" d="M30 8L14 24l16 16"/></symbol>
+    <symbol id="i-right" viewBox="0 0 48 48"><path class="i-ui" d="M18 8l16 16-16 16"/></symbol>
+  </svg>
+
+  <main id="app" tabindex="-1">
+    <div class="demarrage" id="demarrage">
+      <svg class="ico demarrage-iris" viewBox="0 0 48 48" aria-hidden="true"><use href="#i-iris"/></svg>
+      <p>Connexion au QG de la Cellule ARGOS…</p>
+    </div>
+  </main>
+  <div id="print-sheet" aria-hidden="true"></div>
+
+  <noscript><p class="noscript">Ce site a besoin de JavaScript pour fonctionner. Activez-le dans votre navigateur, puis rechargez la page.</p></noscript>
+
+  <script src="vendor/qrcode.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

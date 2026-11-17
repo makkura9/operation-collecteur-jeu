@@ -1,0 +1,5 @@
+{
+  "titre": "Générateur de dictionnaire personnalisé",
+  "_commentaire": "Aucun mot n'est proposé d'avance : c'est aux élèves de saisir les mots et les dates tirés de leur fiche cible.",
+  "note": "À partir de quelques mots liés à la cible et de dates qui comptent pour elle, l'outil fabrique les variantes qu'un humain choisit souvent : minuscules, Majuscule initiale, MAJUSCULES, puis le mot suivi d'une année ou d'une date."
+}

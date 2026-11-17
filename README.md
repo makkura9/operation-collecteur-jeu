@@ -1,0 +1,117 @@
+# Opération Collecteur — édition « jeu »
+
+Site pédagogique fictif pour apprendre la sécurité informatique **par l’enquête**.
+Les élèves, en binôme, mènent six dossiers pour démasquer un escroc (« le Collecteur »)
+et, chemin faisant, découvrent les bons réflexes : traces publiques, hameçonnage, mots de
+passe, chiffrement, réseaux et arnaques.
+
+Cette version reprend tout le contenu et le scénario de la première (mêmes personnages,
+mêmes données, mêmes codes), mais avec une **refonte graphique et ludique** dans l’esprit du
+site « Requête Express » : une carte de progression animée, la sonde **Iris** qui guide le
+binôme, des mini-jeux, un score « du premier coup », des étoiles, des tampons, et une
+synthèse et un certificat à imprimer.
+
+> Environnement pédagogique fictif — toute ressemblance avec des personnes ou des services
+> réels serait fortuite. Aucune donnée n’est collectée : pas de serveur, pas de formulaire
+> envoyé, pas de traceur. Seul le navigateur mémorise la progression, sur l’ordinateur utilisé.
+
+## Les six dossiers
+
+| Dossier | Notion | Ce que fait le binôme |
+|---|---|---|
+| 1 · Ce que Robin montre au monde | Traces publiques (OSINT) | Explore **Partello**, remplit une **fiche cible** (10 champs) |
+| 2 · La boîte de Robin | Hameçonnage, lire un domaine | **Scanner d’adresses**, tri des **25 messages**, clic fatal dans l’historique |
+| 3 · Le maillon le plus faible | Fuite, mots de passe | Machine à **empreintes**, **craquage** de la fuite, dictionnaire sur mesure, banc d’essai |
+| 4 · Les brouillons du Collecteur | Chiffrement | **Base64**, **roue de César** (puzzle de classe), **Vigenère**, analyseur de fréquences |
+| 5 · Reconstitution à la gare | Interception, HTTPS | Jeu réseau en **5 niveaux + bonus** (conçu pour grand écran) |
+| 6 · Sauver le voyage | La chaîne de sécurité | **Frise**, failles & parades, dénouement, 5 réflexes, **quiz** final, **certificat** |
+
+Chaque dossier s’ouvre avec un **code d’entrée** remis par l’enseignant, et se clôt avec un
+**code de sortie** que les élèves trouvent en menant l’enquête. Ces codes sont **inchangés**
+par rapport à la première version (`data/codes.json` n’a pas été modifié) : les codes que vous
+utilisiez déjà fonctionnent toujours. Le **code maître** ouvre tous les dossiers pour l’onglet
+courant (projection en classe, ou poste dont le navigateur ne mémorise rien).
+
+## En classe
+
+- **Faire venir les élèves** : sur l’accueil, « Afficher le QR code du site » projette un grand
+  QR code.
+- **Nom de code** : chaque binôme saisit un nom d’équipe (apparaît sur la synthèse et le
+  certificat).
+- **Son** : les petits sons de l’interface sont **coupés par défaut** ; le bouton haut-parleur
+  (en haut de l’accueil et du QG) les active.
+- **Progression** : enregistrée dans le navigateur de l’ordinateur (`localStorage`). Le bouton
+  « Nouveau binôme » (au QG) l’efface. Si le navigateur refuse de mémoriser (navigation privée),
+  le site fonctionne quand même, mais le code d’entrée est redemandé et les tampons ne sont pas
+  conservés.
+- **Un ordinateur partagé par plusieurs binômes successifs dans la journée ?** Mettez
+  `"ouverture_par_onglet": true` dans `data/config.json` : le code d’entrée est alors redemandé
+  dans chaque nouvel onglet.
+- **Synthèse & certificat** : imprimables depuis le bilan et la fin du dossier 6. Sur téléphone,
+  la fenêtre d’impression permet d’« enregistrer au format PDF ».
+
+## Mettre le site en ligne (GitHub Pages)
+
+1. Fusionner la branche de travail dans `main`.
+2. Sur GitHub : **Settings → Pages → Build and deployment**, **Source : Deploy from a branch**,
+   **Branch : `main`**, dossier **`/ (root)`**, **Save**.
+3. Après une à deux minutes, le site est disponible à son adresse `…github.io/<dépôt>/`.
+
+Le lien et le QR code affichés dans le site reprennent automatiquement l’adresse à laquelle il
+est consulté.
+
+## Tester en local
+
+Ouvrir `index.html` suffit pour la plupart des pages, mais **le calcul des empreintes (codes,
+fuite) exige un contexte sécurisé** : servez le dossier par HTTP plutôt qu’en double-cliquant.
+
+```bash
+python3 -m http.server 8000
+```
+
+puis ouvrir <http://localhost:8000>.
+
+## Modifier le contenu
+
+- **Le scénario et les données** (profils Partello, 25 messages, journaux, fuite, messages
+  chiffrés, carte du réseau, synthèse…) sont dans **`data/*.json`** — identiques à la première
+  version.
+- **Le déroulé du jeu** (les étapes de chaque dossier, les notions du mémo, les textes d’Iris)
+  est dans **`js/contenu.js`**.
+- **Les réponses que les élèves doivent trouver eux-mêmes** (fiche cible, etc.) ne sont jamais
+  écrites en clair : seules leurs **empreintes de contrôle** le sont. Pour les recalculer après
+  une modification : `node outils/empreintes.mjs`.
+
+## Organisation des fichiers
+
+```
+index.html            page unique + bibliothèque d’icônes SVG
+css/base.css          variables, composants, effets
+css/ecrans.css        accueil, carte du QG, dossier, bilan, verrou
+css/jeux.css          moteur d’étape et mini-jeux (qcm, tri, paires…)
+css/apps.css          Partello, fiche cible, messagerie, outils mots de passe/crypto
+css/reseau.css        jeu réseau du dossier 5
+css/enquetes.css      pièces du dossier 6 (frise, parades, quiz, certificat)
+css/print.css         synthèse (A4) et certificat imprimables
+js/main.js            chargement, routeur, navigation entre écrans
+js/contenu.js         CONTENU : notions, dossiers et étapes
+js/noyau/             outils, état local, codes (SHA-256), données, effets, UI
+js/jeu/               parcours animé, moteur d’étape, mini-jeux, score, verrou, code de sortie
+js/ecrans/            accueil, QG, dossier, bilan
+js/apps/              les pièces d’enquête de chaque dossier
+data/                 CONTENU pédagogique (JSON) — repris tel quel de la 1re version
+assets/fonts|img|audio  polices, illustrations et briefings (hébergés avec le site)
+vendor/qrcode.js      générateur de QR code (hors ligne)
+outils/empreintes.mjs recalcule les empreintes de contrôle
+```
+
+Le site est en HTML, CSS et JavaScript simples : **pas d’installation, pas d’étape de
+compilation, aucune ressource chargée depuis un service externe.**
+
+## Crédits
+
+- Polices : Bricolage Grotesque, Lexend et DM Mono, sous licence SIL Open Font License 1.1
+  (textes dans `assets/fonts/`).
+- QR code : [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) de Kazuhiko
+  Arase, licence MIT.
+- Empreintes SHA-256 : implémentation JavaScript intégrée (aucune dépendance).
