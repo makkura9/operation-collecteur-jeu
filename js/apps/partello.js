@@ -241,7 +241,7 @@ export function partello(etape, ctx) {
     const c = D.partello.carte_fictive, b = c.bornes;
     const x = ((position.longitude - b.longitude_gauche) / (b.longitude_droite - b.longitude_gauche)) * 100;
     const y = ((b.latitude_haut - position.latitude) / (b.latitude_haut - b.latitude_bas)) * 100;
-    const fig = h(`<figure class="pt-carte"><div class="pt-carte-cadre"><img src="${image("../img/carte-montrive.svg")}" alt="Carte fictive de Montrive"><span class="pt-epingle" style="left:${x}%;top:${y}%" role="img" aria-label="${position.zone ? "Zone : " + esc(position.zone) : "Position"}"></span></div><figcaption class="pt-doux">${T(c.description)}</figcaption></figure>`);
+    const fig = h(`<figure class="pt-carte"><div class="pt-carte-cadre"><img src="${image("../img/carte-montrive.svg")}" alt="Carte fictive de Montrive"><span class="pt-epingle" data-css="left:${x}%;top:${y}%" role="img" aria-label="${position.zone ? "Zone : " + esc(position.zone) : "Position"}"></span></div><figcaption class="pt-doux">${T(c.description)}</figcaption></figure>`);
     // La carte est dans data/ via image(); corrige le chemin (carte au dossier assets/img/).
     fig.querySelector("img").src = image("carte-montrive.svg");
     return fig;

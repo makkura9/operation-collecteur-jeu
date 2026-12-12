@@ -13,7 +13,7 @@ export function denouement(etape, ctx) {
   el.querySelector(".syn-rebours").appendChild(compteARebours());
 
   if (!friseReussie()) {
-    el.appendChild(h(`<div class="deno-verrou carte sombre"><div class="verrou-cadenas" style="--c:var(--c)">${ico("padlock")}</div>
+    el.appendChild(h(`<div class="deno-verrou carte sombre"><div class="verrou-cadenas" data-css="--c:var(--c)">${ico("padlock")}</div>
       <h2>Dénouement verrouillé</h2><p>${T(d.verrou)}</p>
       <a class="btn couleur" href="#/d/synthese/frise">Aller à la frise ${ico("next")}</a></div>`));
     return el;

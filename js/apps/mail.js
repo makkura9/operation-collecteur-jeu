@@ -71,7 +71,7 @@ function creerPageFausse(def, surEnvoi) {
   }
   form.appendChild(h(`<button type="submit" class="pf-bouton">${T(def.bouton)}</button>`));
   form.addEventListener("submit", (e) => { e.preventDefault(); surEnvoi(); });
-  const site = h(`<div class="pf-site" style="--marque:${def.couleur}"></div>`);
+  const site = h(`<div class="pf-site" data-css="--marque:${def.couleur}"></div>`);
   site.appendChild(h(`<header class="pf-entete">${esc(def.marque)}</header>`));
   const contenu = h(`<div class="pf-contenu"><h1>${T(def.titre)}</h1></div>`);
   if (def.texte) contenu.appendChild(h(`<p>${T(def.texte)}</p>`));
@@ -91,7 +91,7 @@ export function ouvrirPageDuLien(lien) {
   let navigateur, securise = "https", titre = "Page simulée", contenu;
   if (lien.page === "legitime") {
     titre = pages.page_legitime.titre;
-    contenu = h(`<div class="pf-site" style="--marque:#4a5f8a"><header class="pf-entete">${esc(decouperAdresse(lien.reel).domaine)}</header>
+    contenu = h(`<div class="pf-site" data-css="--marque:#4a5f8a"><header class="pf-entete">${esc(decouperAdresse(lien.reel).domaine)}</header>
       <div class="pf-contenu"><h1>${T(pages.page_legitime.titre)}</h1><p>${T(pages.page_legitime.texte)}</p></div></div>`);
   } else if (lien.page === "portail-http") {
     securise = "http";

@@ -12,7 +12,7 @@ export function ecranVerrou(dossier, { surOuverture }) {
       <a class="icon-btn" href="#/qg" aria-label="Retour au QG">${ico("back")}</a>
       <div class="top-actions"></div>
     </div>
-    <div class="verrou-boite" style="--c:${dossier.couleur}">
+    <div class="verrou-boite" data-css="--c:${dossier.couleur}">
       <div class="verrou-cadenas">${ico("padlock")}</div>
       <p class="kicker">Dossier ${dossier.n} · ${T(dossier.lieu)}</p>
       <h1>Dossier verrouillé</h1>

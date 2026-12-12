@@ -19,7 +19,7 @@ export function ecranBilan() {
   const lignes = DOSSIERS.map((d) => {
     const b = bilanDossier(d);
     const fini = Etat.estClos(d.n);
-    return `<li style="--c:${d.couleur}"><a href="#/d/${d.id}">
+    return `<li data-css="--c:${d.couleur}"><a href="#/d/${d.id}">
       <span class="tk-n">${ico(d.icone)}</span>
       <span class="tk-t">${T(d.titre)}</span>
       ${fini ? starsSmall(b.etoiles) + `<span class="tk-s">${b.t ? b.e + "/" + b.t : "✓"}</span>`
@@ -87,7 +87,7 @@ function starsSmall(n) {
 }
 
 function memoComplet() {
-  return DOSSIERS.map((d) => `<section class="memo-g" style="--c:${d.couleur}">
+  return DOSSIERS.map((d) => `<section class="memo-g" data-css="--c:${d.couleur}">
     <h3><span>${d.n}</span>${T(d.titre)}</h3><dl>${d.memo.map((k) => NOTIONS[k]
       ? `<div><dt>${NOTIONS[k].t}</dt><dd>${NOTIONS[k].d}</dd></div>` : "").join("")}</dl></section>`).join("");
 }

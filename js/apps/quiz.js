@@ -30,7 +30,7 @@ export function quiz(etape, ctx) {
     const question = questions[index];
     const nom = `q-${index}`;
     const form = h(`<form class="quiz-form" novalidate>
-      <div class="quiz-prog"><strong>Question ${index + 1} sur ${questions.length}</strong><span class="quiz-jauge"><span style="width:${Math.round(index / questions.length * 100)}%"></span></span></div>
+      <div class="quiz-prog"><strong>Question ${index + 1} sur ${questions.length}</strong><span class="quiz-jauge"><span data-css="width:${Math.round(index / questions.length * 100)}%"></span></span></div>
       <fieldset class="quiz-q"><legend tabindex="-1">${T(question.question)}</legend><div class="quiz-choix"></div>
       <div class="quiz-retour" aria-live="polite"></div>
       <div class="quiz-actions"><button type="submit" class="btn couleur">Valider ma réponse</button></div></fieldset></form>`);

@@ -36,7 +36,7 @@ export function construireParcours(stations, { position = null, aria = "Parcours
     const corps = s.bloque
       ? `<button class="st-btn" type="button" data-bloque aria-disabled="true">${node}${info}</button>`
       : `<a class="st-btn" href="${s.href}">${node}${info}</a>`;
-    return `<li class="${classe}" style="--c:${s.couleur || "#FFD23F"}">${corps}</li>`;
+    return `<li class="${classe}" data-css="--c:${s.couleur || "#FFD23F"}">${corps}</li>`;
   }).join("");
 
   const el = h(`<div class="route" role="navigation" aria-label="${T(aria)}">

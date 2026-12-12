@@ -9,7 +9,7 @@ export function etoilesDossier(dossier) {
   let e = 0, t = 0;
   for (const et of dossier.etapes) {
     const f = Etat.etape(dossier.n, et.id);
-    if (f.fait) { e += f.e || 0; t += f.t || 0; }
+    if (f.fait) { e += Number(f.e) || 0; t += Number(f.t) || 0; }   // Number() : une valeur stockée falsifiée ne peut pas devenir du texte
   }
   return t === 0 ? 3 : etoilesPour(e, t);
 }
@@ -19,7 +19,7 @@ export function bilanDossier(dossier) {
   let e = 0, t = 0, faites = 0;
   for (const et of dossier.etapes) {
     const f = Etat.etape(dossier.n, et.id);
-    if (f.fait) { faites++; e += f.e || 0; t += f.t || 0; }
+    if (f.fait) { faites++; e += Number(f.e) || 0; t += Number(f.t) || 0; }
   }
   return { e, t, pct: t ? Math.round((e / t) * 100) : 0, etoiles: Etat.estClos(dossier.n) ? etoilesDossier(dossier) : 0, faites, total: dossier.etapes.length };
 }
