@@ -2,7 +2,7 @@
 // Le texte des brouillons vient de data/chiffrement.json. On ne donne jamais la solution :
 // les outils aident à lire, c'est à l'élève de reconnaître le français.
 
-import { h, ico, T, esc, melanger } from "../noyau/outils.js";
+import { h, ico, T, esc, melanger, appliquerStyles } from "../noyau/outils.js";
 import { D } from "../noyau/donnees.js";
 import { controle } from "../noyau/codes.js";
 import { bulle, toast } from "../noyau/ui.js";
@@ -201,8 +201,9 @@ export function vigenere_app(etape, ctx) {
     const maximum = Math.max(maxTexte, maxFr);
     freqEl.innerHTML = `<p class="note">Lettres comptées : <b>${total}</b>. En français, le E domine. Un César décale ce pic sans l’aplatir ; Vigenère, lui, « lisse » les fréquences.</p>` +
       liste.map((l) => `<div class="fq-l"><span class="fq-lettre">${l.lettre}</span>
-        <span class="fq-barres"><span class="fq-texte" style="width:${(l.pourcentage / maximum) * 100}%"></span><span class="fq-ref" style="width:${((FREQUENCES_FR[l.lettre] || 0) / maximum) * 100}%"></span></span>
+        <span class="fq-barres"><span class="fq-texte" data-css="width:${(l.pourcentage / maximum) * 100}%"></span><span class="fq-ref" data-css="width:${((FREQUENCES_FR[l.lettre] || 0) / maximum) * 100}%"></span></span>
         <span class="fq-val">${l.nombre ? l.pourcentage.toFixed(1) + " %" : "—"}</span></div>`).join("");
+    appliquerStyles(freqEl);
   }
   el.querySelector(".cr-bonus").addEventListener("toggle", majFreq);
   return el;

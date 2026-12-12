@@ -2,7 +2,7 @@
 // justifier par un indice. On n'affiche jamais la bonne réponse : le message se valide quand la
 // catégorie ET l'indice sont justes, sinon on invite à regarder l'adresse et le lien.
 
-import { h, ico, T, esc, dateCourte, pluriel } from "../noyau/outils.js";
+import { h, ico, T, esc, dateCourte, pluriel, appliquerStyles } from "../noyau/outils.js";
 import { D } from "../noyau/donnees.js";
 import { fenetre, toast } from "../noyau/ui.js";
 import { etincelles, son } from "../noyau/fx.js";
@@ -31,7 +31,8 @@ export function messagerie(etape, ctx) {
   function majBarre() {
     const ok = nbOk();
     barre.innerHTML = `<div class="mm-progress"><div class="mm-progress-txt">${ico("hook")} <b>${ok}</b> / ${mails.length} messages classés</div>
-      <div class="mm-jauge"><span style="width:${Math.round(ok / mails.length * 100)}%"></span></div></div>`;
+      <div class="mm-jauge"><span data-css="width:${Math.round(ok / mails.length * 100)}%"></span></div></div>`;
+    appliquerStyles(barre);
     fin.innerHTML = "";
     if (ok >= mails.length) {
       const b = h(`<button class="btn primary big" type="button">${ico("check")} Clore le tri des messages</button>`);

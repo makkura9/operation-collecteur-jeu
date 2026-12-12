@@ -24,6 +24,47 @@ let etat = vide();
 let ouverturesOnglet = {};
 let maitreMemoire = false;
 
+// Le localStorage est modifiable par l'utilisateur (et partagé par toute l'origine) : on ne lui
+// fait pas confiance. On ne relit que des valeurs du type et de la plage attendus. En particulier,
+// les scores (e, t) sont forcés à des entiers : une chaîne glissée là ne peut pas devenir du HTML.
+const entier = (v, min, max) => {
+  const n = Math.floor(Number(v));
+  return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : min;
+};
+const estObjet = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+
+function nettoyerEtape(e) {
+  if (!estObjet(e)) return { e: 0, fait: false, passe: false, indices: 0, rates: [], data: {} };
+  return {
+    e: entier(e.e, 0, 1000),
+    t: e.t === undefined ? undefined : entier(e.t, 0, 1000),
+    fait: Boolean(e.fait),
+    passe: Boolean(e.passe),
+    indices: entier(e.indices, 0, 1000),
+    rates: Array.isArray(e.rates) ? e.rates.filter((k) => typeof k === "string").slice(0, 200) : [],
+    data: estObjet(e.data) ? e.data : {},   // état de reprise des apps (réaffiché via .value ou esc())
+  };
+}
+
+function nettoyerEtat(sauve) {
+  if (!estObjet(sauve) || sauve.v !== VERSION || !estObjet(sauve.d)) return vide();
+  const net = vide();
+  net.equipe = String(sauve.equipe || "").trim().slice(0, 30);
+  net.sonChoisi = Boolean(sauve.sonChoisi);
+  net.son = net.sonChoisi ? Boolean(sauve.son) : true;
+  for (const [n, d] of Object.entries(sauve.d)) {
+    if (!/^\d{1,2}$/.test(n) || !estObjet(d)) continue;   // clés = numéros de dossier connus
+    const fiche = { ouvert: Boolean(d.ouvert), clos: Boolean(d.clos), brief: Boolean(d.brief), etapes: {} };
+    if (estObjet(d.etapes)) {
+      for (const [id, e] of Object.entries(d.etapes)) {
+        if (typeof id === "string" && id.length <= 40) fiche.etapes[id] = nettoyerEtape(e);
+      }
+    }
+    net.d[n] = fiche;
+  }
+  return net;
+}
+
 function lire(espace, cle) {
   try {
     const brut = window[espace].getItem(cle);
@@ -43,11 +84,8 @@ export const Etat = {
   /** À appeler une fois au démarrage, avec le contenu de data/config.json. */
   configurer(config) {
     parOnglet = Boolean(config && config.ouverture_par_onglet);
-    const sauve = lire("localStorage", CLE);
-    etat = sauve && sauve.v === VERSION && sauve.d ? { ...vide(), ...sauve } : vide();
-    // Ancien réglage « sons coupés par défaut » : tant que personne n'a choisi, on les active.
-    if (!etat.sonChoisi) etat.son = true;
-    ouverturesOnglet = lire("sessionStorage", CLE_OUVERTURES) || {};
+    etat = nettoyerEtat(lire("localStorage", CLE));   // relecture validée (voir nettoyerEtat)
+    ouverturesOnglet = estObjet(lire("sessionStorage", CLE_OUVERTURES)) ? lire("sessionStorage", CLE_OUVERTURES) : {};
   },
 
   sauver() {

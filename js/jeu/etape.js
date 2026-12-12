@@ -35,7 +35,7 @@ export function ouvrirEtape(dossier, etape) {
   const estApp = etape.type === "app";
   const estSortie = etape.type === "sortie";
 
-  const el = h(`<section class="etape" style="--c:${dossier.couleur};--ct:${dossier.teinte}">
+  const el = h(`<section class="etape" data-css="--c:${dossier.couleur};--ct:${dossier.teinte}">
     <header class="e-top">
       <a class="icon-btn" href="#/d/${dossier.id}" aria-label="Revenir au dossier">${ico("back")}</a>
       <span class="e-fil"><span class="e-fil-k">Dossier ${dossier.n}</span><span class="e-fil-t">${T(etape.titre || "Étape")}</span></span>

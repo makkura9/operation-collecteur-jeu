@@ -40,10 +40,37 @@ export function T(s) {
   return esc(typo(s == null ? "" : s));
 }
 
+// Propriétés CSS autorisées dans un attribut data-css (posées via le CSSOM, compatible CSP stricte).
+// Les variables personnalisées (--c, --ct, --marque…) ne peuvent rien exécuter ; on y ajoute
+// quelques propriétés de mise en page à valeur calculée (jamais une saisie de l'élève).
+const CSS_AUTORISEES = new Set(["width", "left", "top"]);
+
+/**
+ * Pose les styles déclarés en data-css="--c:#6C9BFF;width:40%" via le CSSOM.
+ * Remplace les attributs data-css="" inline, interdits par une CSP sans 'unsafe-inline'.
+ * À appeler sur toute racine dont le HTML a été posé par innerHTML.
+ */
+export function appliquerStyles(racine) {
+  if (!racine || !racine.querySelectorAll) return racine;
+  const cibles = racine.querySelectorAll("[data-css]");
+  for (const el of cibles) {
+    for (const regle of el.getAttribute("data-css").split(";")) {
+      const i = regle.indexOf(":");
+      if (i < 0) continue;
+      const prop = regle.slice(0, i).trim();
+      const val = regle.slice(i + 1).trim();
+      if (prop.startsWith("--") || CSS_AUTORISEES.has(prop)) el.style.setProperty(prop, val);
+    }
+    el.removeAttribute("data-css");
+  }
+  return racine;
+}
+
 /** Crée un élément à partir d'une chaîne HTML écrite par nous. */
 export function h(html) {
   const t = document.createElement("template");
   t.innerHTML = typoHtml(html.trim());
+  appliquerStyles(t.content);
   return t.content.firstElementChild;
 }
 
@@ -53,7 +80,7 @@ export function creer(balise, props = {}, enfants = []) {
   for (const [cle, val] of Object.entries(props)) {
     if (val === undefined || val === null || val === false) continue;
     if (cle === "texte") el.textContent = val;
-    else if (cle === "html") el.innerHTML = val;
+    else if (cle === "html") { el.innerHTML = val; appliquerStyles(el); }
     else if (cle.startsWith("on") && typeof val === "function") el.addEventListener(cle.slice(2), val);
     else el.setAttribute(cle, val === true ? "" : val);
   }

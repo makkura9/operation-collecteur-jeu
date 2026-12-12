@@ -74,7 +74,7 @@ function carnetDossier(dossier) {
     };
   });
 
-  const el = h(`<section class="dossier" style="--c:${dossier.couleur};--ct:${dossier.teinte}">
+  const el = h(`<section class="dossier" data-css="--c:${dossier.couleur};--ct:${dossier.teinte}">
     <div class="d-head"></div>
     <div class="d-bandeau"></div>
     <div class="d-titre">
